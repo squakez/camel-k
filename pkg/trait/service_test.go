@@ -817,12 +817,12 @@ func TestServiceNetworkPolicyDisabledByDefault(t *testing.T) {
 func TestServiceNetworkPolicyUsesCombinedSelectors(t *testing.T) {
 	trait := &serviceTrait{
 		ServiceTrait: traitv1.ServiceTrait{
-			Trait: traitv1.Trait{Enabled: ptr.To(true)},
-			Auto:  ptr.To(false),
+			Trait:                traitv1.Trait{Enabled: ptr.To(true)},
+			Auto:                 ptr.To(false),
 			NetworkPolicyEnabled: ptr.To(true),
 			NetworkPolicyNamespaceSelector: map[string]string{
 				"kubernetes.io/metadata.name": ServiceTestNamespace,
-				"environment":                "backend",
+				"environment":                 "backend",
 			},
 			NetworkPolicyPodSelector: map[string]string{
 				"app":  "client",
@@ -857,8 +857,8 @@ func TestServiceNetworkPolicyUsesCombinedSelectors(t *testing.T) {
 func TestServiceNetworkPolicyRequiresSelector(t *testing.T) {
 	trait := &serviceTrait{
 		ServiceTrait: traitv1.ServiceTrait{
-			Trait: traitv1.Trait{Enabled: ptr.To(true)},
-			Auto:  ptr.To(false),
+			Trait:                traitv1.Trait{Enabled: ptr.To(true)},
+			Auto:                 ptr.To(false),
 			NetworkPolicyEnabled: ptr.To(true),
 		},
 	}
@@ -885,4 +885,3 @@ func findNetworkPolicy(resources *kubernetes.Collection) *networkingv1.NetworkPo
 	})
 	return result
 }
-

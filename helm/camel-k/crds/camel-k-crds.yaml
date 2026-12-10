@@ -2747,6 +2747,254 @@ metadata:
     controller-gen.kubebuilder.io/version: v0.22.0
   labels:
     app: camel-k
+  name: integrationbuilds.camel.apache.org
+spec:
+  group: camel.apache.org
+  names:
+    categories:
+    - kamel
+    - camel
+    kind: IntegrationBuild
+    listKind: IntegrationBuildList
+    plural: integrationbuilds
+    shortNames:
+    - ib
+    singular: integrationbuild
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=="SourceType")].reason
+      name: Source type
+      type: string
+    - description: The container version
+      jsonPath: .spec.buildTask.imageDestinationVersion
+      name: Container version
+      type: string
+    - description: The runtime provider (if built from sources)
+      jsonPath: .spec.exportTask.runtimeProvider
+      name: Runtime provider
+      type: string
+    - description: The runtime version (if built from sources)
+      jsonPath: .spec.exportTask.runtimeVersion
+      name: Runtime version
+      type: string
+    - description: The build phase
+      jsonPath: .status.phase
+      name: Phase
+      type: string
+    - jsonPath: .status.conditions[?(@.type=="JobSucceded")].lastTransitionTime
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          IntegrationBuild is the Schema for the IntegrationBuild API. This resource takes care of building your Camel application and transforming into a
+          container pushed to a registry. The container image can be used to run the application on the cluster.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: IntegrationBuildSpec defines the desired state of an IntegrationBuild.
+            properties:
+              buildTask:
+                description: The task building the Maven project and pushing the container
+                  image (Maven JIB).
+                properties:
+                  allowInsecureRegistries:
+                    description: Whether pushing to insecure (plain HTTP or untrusted
+                      TLS) registries is allowed.
+                    type: boolean
+                  imageBaseSource:
+                    description: The base image the application image is built from.
+                    minLength: 1
+                    type: string
+                  imageContainerUser:
+                    description: The user ID the application container runs as.
+                    format: int32
+                    type: integer
+                  imageDestination:
+                    description: The container image repository the application image
+                      is pushed to.
+                    minLength: 1
+                    type: string
+                  imageDestinationVersion:
+                    description: The tag of the application image.
+                    minLength: 1
+                    type: string
+                  imageTask:
+                    description: The container image running the task (defaults to
+                      a Maven image).
+                    type: string
+                required:
+                - imageBaseSource
+                - imageDestination
+                - imageDestinationVersion
+                type: object
+              cloneTask:
+                description: The task cloning a Git project.
+                properties:
+                  git:
+                    description: the configuration of the project to build on Git
+                    properties:
+                      branch:
+                        description: the git branch to check out
+                        type: string
+                      commit:
+                        description: the git commit (full SHA) to check out
+                        type: string
+                      path:
+                        description: the path you want to use for your project. If
+                          provided, it must be an existing directory on the Git repository.
+                        type: string
+                      secret:
+                        description: the Kubernetes secret where token is stored
+                        type: string
+                      tag:
+                        description: the git tag to check out
+                        type: string
+                      url:
+                        description: the URL of the project
+                        minLength: 1
+                        type: string
+                      username:
+                        description: |-
+                          the username used to authenticate against the Git server, together with the token stored in `secret` (default `camel-k`).
+                          Some Git servers validate it, for example Bitbucket Cloud access tokens require `x-token-auth`.
+                        type: string
+                    type: object
+                required:
+                - git
+                type: object
+              exportTask:
+                description: The task exporting the sources into a Maven project (Camel
+                  JBang).
+                properties:
+                  gav:
+                    description: The Maven GAV (groupId:artifactId:version) of the
+                      exported project.
+                    type: string
+                  imageTask:
+                    description: The container image running the task (defaults to
+                      the Camel JBang image).
+                    type: string
+                  runtimeProvider:
+                    description: The Camel runtime to export to (i.e. quarkus).
+                    type: string
+                  runtimeVersion:
+                    description: The Camel runtime version.
+                    type: string
+                  sources:
+                    description: The names of the ConfigMaps containing the Camel
+                      sources.
+                    items:
+                      minLength: 1
+                      type: string
+                    minItems: 1
+                    type: array
+                required:
+                - sources
+                type: object
+              securityContextRunAsUser:
+                description: The user ID the build Pod runs as (Pod securityContext.runAsUser).
+                format: int32
+                type: integer
+            type: object
+          status:
+            description: IntegrationBuildStatus defines the observed state of an IntegrationBuild.
+            properties:
+              conditions:
+                description: a list of conditions occurred during the build.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              imageSha:
+                description: The digest (sha) of the container image produced.
+                type: string
+              phase:
+                description: The current phase of the build.
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.22.0
+  labels:
+    app: camel-k
   name: integrationkits.camel.apache.org
 spec:
   group: camel.apache.org

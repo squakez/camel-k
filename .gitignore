@@ -186,3 +186,5 @@ pkg/resources/resources.go
 # MAC OS files
 .DS_Store
 
+git-clone
+jib-profiler
