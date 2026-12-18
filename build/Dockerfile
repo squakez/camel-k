@@ -60,6 +60,8 @@ RUN chgrp -R 0 ${MVN_REPO} \
 USER 1001:0
 
 ADD build/_output/bin/kamel-${IMAGE_ARCH} /usr/local/bin/kamel
+ADD build/_output/bin/jib-profiler-${IMAGE_ARCH} /usr/local/bin/jib-profiler
+ADD build/_output/bin/git-clone-${IMAGE_ARCH} /usr/local/bin/git-clone
 
 FROM golang:1.25 AS go
 

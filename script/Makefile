@@ -61,7 +61,7 @@ BASE_IMAGE_NAME := eclipse-temurin
 BASE_IMAGE_VERSION := 17-jdk
 OFFICIAL_IMAGE_VERSION := 17-jdk
 BASE_IMAGE_SHA_VERSION := 17-jdk
-BASE_IMAGE_SHA := sha256:856cb055a80d60ce4277600291550129b1d000c7c86a2dcbea28d1e89a36a105
+BASE_IMAGE_SHA := sha256:1d0ac6d98a063ae0e3971141faa815077dbf7a76aff7759fd1123d7256307ca9
 BASE_IMAGE := $(BASE_IMAGE_NAME):$(BASE_IMAGE_VERSION)$(if $(filter $(BASE_IMAGE_VERSION),$(BASE_IMAGE_SHA_VERSION)),@$(BASE_IMAGE_SHA),)
 LOCAL_REPOSITORY := /etc/maven/m2
 OPENSHIFT_REGISTRY := image-registry.openshift-image-registry.svc:5000
@@ -242,9 +242,9 @@ codegen-tools-install:
 	go install k8s.io/code-generator/cmd/informer-gen@$(CODEGEN_VERSION)
 	go install sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_GEN_VERSION)
 
-build: codegen test build-kamel build-compile-integration-tests
+build: codegen test build-cmds build-compile-integration-tests
 
-build-platform: build build-kamel-platform
+build-platform: build build-cmds-platform
 
 ci-build: clean codegen set-version check-licenses dir-licenses build-kamel cross-compile
 
@@ -395,19 +395,39 @@ test-cert-manager: gotestfmt-install
 test-quarkus-native: gotestfmt-install
 	go test -timeout 180m -v ./e2e/native -tags=integration $(GOTESTFMT)
 
-build-kamel:
+build-kamel: build-cmds
+
+build-cmds:
 	@echo "####### Building kamel CLI for linux/$(IMAGE_ARCH) architecture..."
 	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/kamel-$(IMAGE_ARCH) ./cmd/kamel/*.go
 	# Symbolic link to a local CLI
 	ln -sf build/_output/bin/kamel-$(IMAGE_ARCH) ./kamel
+	@echo "####### Building jib-profiler CLI for linux/$(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./pkg/cmd/jib-profiler/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./jib-profiler
+	@echo "####### Building git-clone CLI for linux/$(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/git-clone-$(IMAGE_ARCH) ./pkg/cmd/git-clone/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/git-clone-$(IMAGE_ARCH) ./git-clone
 
-build-kamel-platform:
+build-kamel-platform: build-cmds-platform
+
+build-cmds-platform:
 # Perform only when running on OS other than linux
 ifneq ($(shell uname -s 2>/dev/null || echo Unknown),Linux)
 	@echo "####### Building platform specific kamel CLI for $(IMAGE_ARCH) architecture..."
 	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/kamel-$(IMAGE_ARCH) ./cmd/kamel/*.go
 	# Symbolic link to a local CLI
 	ln -sf build/_output/bin/kamel-$(IMAGE_ARCH) ./kamel
+	@echo "####### Building platform specific jib-profiler CLI for $(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./pkg/cmd/jib-profiler/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./jib-profiler
+	@echo "####### Building platform specific git-clone CLI for $(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/git-clone-$(IMAGE_ARCH) ./pkg/cmd/git-clone/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/git-clone-$(IMAGE_ARCH) ./git-clone
 endif
 
 build-compile-integration-tests:
@@ -427,6 +447,8 @@ clean:
 	GO111MODULE=off go clean
 	rm -f camel-k
 	rm -f kamel
+	rm -f jib-profiler
+	rm -f git-clone
 	rm -f *.test
 	rm -rf $(LOCALBIN)
 	rm -rf build/_maven_output
@@ -490,7 +512,7 @@ endif
 
 DOCKER_TAG := $(CUSTOM_IMAGE):$(CUSTOM_VERSION)-$(BASE_IMAGE_VERSION)-$(IMAGE_ARCH)
 
-images: build image-build build-kamel-platform
+images: build image-build build-cmds-platform
 
 image-build:
 	@echo "####### Building Camel K operator jdk $(BASE_IMAGE_VERSION) arch $(IMAGE_ARCH) container image..."
@@ -632,7 +654,7 @@ release-helm:
 	./script/set_version.sh ${VERSION}
 	./script/release_helm.sh ${VERSION}
 
-.PHONY: do-build build build-kamel build-kamel-platform dep codegen images images-push image-build test check clean release cross-compile package-examples set-version git-tag check-licenses release-helm release-staging release-nightly get-staging-repo get-version
+.PHONY: do-build build build-cmds build-cmds-platform build-kamel build-kamel-platform dep codegen images images-push image-build test check clean release cross-compile package-examples set-version git-tag check-licenses release-helm release-staging release-nightly get-staging-repo get-version
 .PHONY: kubectl kustomize operator-sdk opm
 
 kubectl:

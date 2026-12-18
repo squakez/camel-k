@@ -5,6 +5,10 @@
 # Binary files
 /kamel
 /kamel.*
+/git-clone
+/git-clone.*
+/jib-profiler
+/jib-profiler.*
 /license-check
 /**/platform-check
 bin/
@@ -185,4 +189,3 @@ pkg/resources/resources.go
 
 # MAC OS files
 .DS_Store
-
