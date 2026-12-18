@@ -29,17 +29,17 @@ import (
 // IntegrationKitTraits defines traits assigned to an `IntegrationKit`.
 type IntegrationKitTraitsApplyConfiguration struct {
 	// The builder trait is internally used to determine the best strategy to build and configure IntegrationKits.
-	Builder *trait.BuilderTrait `json:"builder,omitempty"`
+	Builder *trait.DeprecatedBuilderTrait `json:"builder,omitempty"`
 	// The Camel trait sets up Camel configuration.
-	Camel *trait.CamelTrait `json:"camel,omitempty"`
+	Camel *trait.DeprecatedCamelTrait `json:"camel,omitempty"`
 	// The Quarkus trait configures the Quarkus runtime.
 	// It's enabled by default.
 	// NOTE: Compiling to a native executable, requires at least 4GiB of memory, so the Pod running the native build must have enough memory available.
-	Quarkus *trait.QuarkusTrait `json:"quarkus,omitempty"`
+	Quarkus *trait.DeprecatedQuarkusTrait `json:"quarkus,omitempty"`
 	// The Registry trait sets up Maven to use the Image registry as a Maven repository (support removed since version 2.5.0).
 	//
 	// Deprecated: use jvm trait or read documentation.
-	Registry *trait.RegistryTrait `json:"registry,omitempty"`
+	Registry *trait.DeprecatedRegistryTrait `json:"registry,omitempty"`
 	// Deprecated: no longer in use.
 	Addons map[string]AddonTraitApplyConfiguration `json:"addons,omitempty"`
 }
@@ -53,7 +53,7 @@ func IntegrationKitTraits() *IntegrationKitTraitsApplyConfiguration {
 // WithBuilder sets the Builder field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Builder field is set to the value of the last call.
-func (b *IntegrationKitTraitsApplyConfiguration) WithBuilder(value trait.BuilderTrait) *IntegrationKitTraitsApplyConfiguration {
+func (b *IntegrationKitTraitsApplyConfiguration) WithBuilder(value trait.DeprecatedBuilderTrait) *IntegrationKitTraitsApplyConfiguration {
 	b.Builder = &value
 	return b
 }
@@ -61,7 +61,7 @@ func (b *IntegrationKitTraitsApplyConfiguration) WithBuilder(value trait.Builder
 // WithCamel sets the Camel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Camel field is set to the value of the last call.
-func (b *IntegrationKitTraitsApplyConfiguration) WithCamel(value trait.CamelTrait) *IntegrationKitTraitsApplyConfiguration {
+func (b *IntegrationKitTraitsApplyConfiguration) WithCamel(value trait.DeprecatedCamelTrait) *IntegrationKitTraitsApplyConfiguration {
 	b.Camel = &value
 	return b
 }
@@ -69,7 +69,7 @@ func (b *IntegrationKitTraitsApplyConfiguration) WithCamel(value trait.CamelTrai
 // WithQuarkus sets the Quarkus field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Quarkus field is set to the value of the last call.
-func (b *IntegrationKitTraitsApplyConfiguration) WithQuarkus(value trait.QuarkusTrait) *IntegrationKitTraitsApplyConfiguration {
+func (b *IntegrationKitTraitsApplyConfiguration) WithQuarkus(value trait.DeprecatedQuarkusTrait) *IntegrationKitTraitsApplyConfiguration {
 	b.Quarkus = &value
 	return b
 }
@@ -77,7 +77,7 @@ func (b *IntegrationKitTraitsApplyConfiguration) WithQuarkus(value trait.Quarkus
 // WithRegistry sets the Registry field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Registry field is set to the value of the last call.
-func (b *IntegrationKitTraitsApplyConfiguration) WithRegistry(value trait.RegistryTrait) *IntegrationKitTraitsApplyConfiguration {
+func (b *IntegrationKitTraitsApplyConfiguration) WithRegistry(value trait.DeprecatedRegistryTrait) *IntegrationKitTraitsApplyConfiguration {
 	b.Registry = &value
 	return b
 }

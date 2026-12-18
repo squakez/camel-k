@@ -66,48 +66,6 @@ func TestTraitsMerge(t *testing.T) {
 	assert.Equal(t, "*/5 * * * *", t1.Cron.Schedule)
 }
 
-func TestIntegrationKitTraitsMerge(t *testing.T) {
-	t1 := IntegrationKitTraits{
-		Builder: &trait.BuilderTrait{
-			Properties: []string{
-				"b1=value_b1",
-			},
-		},
-		Camel: &trait.CamelTrait{
-			RuntimeVersion: "0.99.0",
-			Properties: []string{
-				"c1=value_c1",
-			},
-		},
-	}
-	t2 := IntegrationKitTraits{
-		Builder: &trait.BuilderTrait{
-			Properties: []string{
-				"b2=value_b2",
-			},
-		},
-		Quarkus: &trait.QuarkusTrait{
-			NativeBaseImage: "quay.io/quarkus/quarkus-micro-image:2.0",
-		},
-	}
-
-	err := t1.Merge(t2)
-
-	require.NoError(t, err)
-
-	assert.NotNil(t, t1.Builder)
-	assert.Equal(t, 1, len(t1.Builder.Properties))
-	assert.Equal(t, "b2=value_b2", t1.Builder.Properties[0])
-
-	assert.NotNil(t, t1.Camel)
-	assert.Equal(t, "0.99.0", t1.Camel.RuntimeVersion)
-	assert.Equal(t, 1, len(t1.Camel.Properties))
-	assert.Equal(t, "c1=value_c1", t1.Camel.Properties[0])
-
-	assert.NotNil(t, t1.Quarkus)
-	assert.Equal(t, "quay.io/quarkus/quarkus-micro-image:2.0", t1.Quarkus.NativeBaseImage)
-}
-
 func TestDecodeValueSourceValid(t *testing.T) {
 	res, err := DecodeValueSource("configmap:my-configmap", "defaultkey")
 	require.NoError(t, err)

@@ -19,7 +19,6 @@ package util
 
 import (
 	"context"
-	"errors"
 	"maps"
 	"os"
 	"path/filepath"
@@ -32,9 +31,6 @@ import (
 	"github.com/apache/camel-k/v2/pkg/util/io"
 	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
 	"github.com/apache/camel-k/v2/pkg/util/sets"
-	git "github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing"
-	"github.com/go-git/go-git/v5/plumbing/transport/http"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -74,12 +70,6 @@ func EditIntegration(it *v1.Integration, kit *v1.IntegrationKit, toNamespace str
 		jvmTrait := dstIt.Spec.Traits.JVM
 		mergedClasspath := getClasspath(kit, jvmTrait)
 		jvmTrait.Classpath = mergedClasspath
-		// We must also set the runtime version so we pin it to the given catalog on which
-		// the container image was built
-		if dstIt.Spec.Traits.Camel == nil {
-			dstIt.Spec.Traits.Camel = &traitv1.CamelTrait{}
-		}
-		dstIt.Spec.Traits.Camel.RuntimeVersion = kit.Status.RuntimeVersion
 	}
 
 	return &dstIt
@@ -166,12 +156,6 @@ func EditPipe(kb *v1.Pipe, it *v1.Integration, kit *v1.IntegrationKit, toNamespa
 		jvmTrait := traits.JVM
 		mergedClasspath := getClasspath(kit, jvmTrait)
 		jvmTrait.Classpath = mergedClasspath
-		// We must also set the runtime version so we pin it to the given catalog on which
-		// the container image was built
-		if traits.Camel == nil {
-			traits.Camel = &traitv1.CamelTrait{}
-		}
-		traits.Camel.RuntimeVersion = kit.Status.RuntimeVersion
 	}
 	dst.SetTraits(traits)
 
@@ -356,11 +340,6 @@ func patchTraits(baseTraits v1.Traits) v1.Traits {
 	if baseTraits.Affinity != nil {
 		patchedTraits.Affinity = baseTraits.Affinity
 	}
-	if baseTraits.Camel != nil && baseTraits.Camel.Properties != nil {
-		patchedTraits.Camel = &traitv1.CamelTrait{
-			Properties: baseTraits.Camel.Properties,
-		}
-	}
 	if baseTraits.Container != nil && (baseTraits.Container.RequestCPU != "" || baseTraits.Container.RequestMemory != "" ||
 		baseTraits.Container.LimitCPU != "" || baseTraits.Container.LimitMemory != "") {
 		patchedTraits.Container = &traitv1.ContainerTrait{
@@ -480,64 +459,4 @@ func GitToken(ctx context.Context, c client.Client, namespace, secret string) (s
 	}
 
 	return "", nil
-}
-
-// CloneGitProject is in charge to clone the project from a given Git repo configuration,
-// authenticating with the given username and secretToken.
-// If no secretToken is provided, then, it is assumed the project is public.
-func CloneGitProject(gitConf v1.GitConfigSpec, dir, username, secretToken string) (*git.Repository, error) {
-	depth := 1
-	if gitConf.Commit != "" {
-		// only the commit checkout requires full git project history
-		depth = 0
-	}
-	gitCloneOptions := &git.CloneOptions{
-		URL:   gitConf.URL,
-		Depth: depth,
-	}
-
-	if gitConf.Branch != "" {
-		if gitConf.Tag != "" {
-			return nil, errors.New("illegal arguments: cannot specify both git branch and tag")
-		}
-		if gitConf.Commit != "" {
-			return nil, errors.New("illegal arguments: cannot specify both git branch and commit")
-		}
-		gitCloneOptions.ReferenceName = plumbing.NewBranchReferenceName(gitConf.Branch)
-		gitCloneOptions.SingleBranch = true
-	} else if gitConf.Tag != "" {
-		if gitConf.Commit != "" {
-			return nil, errors.New("illegal arguments: cannot specify both git tag and commit")
-		}
-		gitCloneOptions.ReferenceName = plumbing.NewTagReferenceName(gitConf.Tag)
-		gitCloneOptions.SingleBranch = true
-	}
-
-	if secretToken != "" {
-		gitCloneOptions.Auth = &http.BasicAuth{
-			Username: username,
-			Password: secretToken,
-		}
-	}
-
-	repo, err := git.PlainClone(dir, false, gitCloneOptions)
-	if err != nil {
-		return nil, err
-	}
-
-	if gitConf.Commit != "" {
-		worktree, err := repo.Worktree()
-		if err != nil {
-			return nil, err
-		}
-		commitHash := plumbing.NewHash(gitConf.Commit)
-		err = worktree.Checkout(&git.CheckoutOptions{
-			Hash: commitHash,
-		})
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	return repo, nil
 }

@@ -17,18 +17,13 @@ limitations under the License.
 
 package trait
 
-// WARNING: This trait is no longer in use.
-//
-
-// The Service Binding trait allows users to connect to Services in Kubernetes:
-// https://github.com/k8s-service-bindings/spec#service-binding
-// As the specification is still evolving this is subject to change.
+// No longer in use.
 //
 // +camel-k:trait=service-binding.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type ServiceBindingTrait struct {
+type DeprecatedServiceBindingTrait struct {
 	Trait `json:",inline" property:",squash"`
 
 	// List of Services in the form [[apigroup/]version:]kind:[namespace/]name

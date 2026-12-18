@@ -250,9 +250,7 @@ func mockEnvironment(catalog *camel.RuntimeCatalog) Environment {
 				Phase: v1.IntegrationKitPhaseReady,
 			},
 		},
-		Platform: platform.Platform{
-			BuildRuntimeVersion: catalog.GetRuntimeVersion(),
-		},
+		Platform:       platform.Platform{},
 		EnvVars:        make([]corev1.EnvVar, 0),
 		ExecutedTraits: make([]Trait, 0),
 		Resources:      kubernetes.NewCollection(),

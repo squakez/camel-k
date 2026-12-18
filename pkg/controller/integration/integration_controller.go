@@ -32,7 +32,6 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/builder"
 	ctrl "sigs.k8s.io/controller-runtime/pkg/client"
 	ctrlcontroller "sigs.k8s.io/controller-runtime/pkg/controller"
-	"sigs.k8s.io/controller-runtime/pkg/event"
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
@@ -41,6 +40,7 @@ import (
 	monitorv1alpha1 "github.com/camel-tooling/camel-monitor-operator/pkg/apis/camel/v1alpha1"
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
+	"github.com/apache/camel-k/v2/pkg/apis/camel/v1alpha1"
 	servingv1 "github.com/apache/camel-k/v2/pkg/apis/duck/knative/serving/v1"
 	"github.com/apache/camel-k/v2/pkg/client"
 	camelevent "github.com/apache/camel-k/v2/pkg/event"
@@ -74,11 +74,9 @@ func Add(ctx context.Context, mgr manager.Manager, c client.Client) error {
 }
 
 func newReconciler(mgr manager.Manager, c client.Client, camelMonitorAvailable bool) reconcile.Reconciler {
-	base := []Action{
-		NewInitializeAction(),
-		NewBuildAction(),
-		newBuildKitAction(),
-		NewBuildCompleteAction(),
+	actions := []Action{
+		NewIntegrationBuildMonitor(),
+		NewIntegrationDeployMonitor(),
 	}
 
 	return monitoring.NewInstrumentedReconciler(
@@ -86,7 +84,7 @@ func newReconciler(mgr manager.Manager, c client.Client, camelMonitorAvailable b
 			client:      c,
 			scheme:      mgr.GetScheme(),
 			recorder:    mgr.GetEventRecorder("camel-k-integration-controller"),
-			baseActions: append(append([]Action{}, base...), NewMonitorAction(camelMonitorAvailable)),
+			baseActions: actions,
 		},
 		schema.GroupVersionKind{
 			Group:   v1.SchemeGroupVersion.Group,
@@ -255,25 +253,7 @@ func add(mgr manager.Manager, c client.Client, r reconcile.Reconciler) error {
 			MaxConcurrentReconciles: platform.GetIntegrationMaxConcurrentReconciles(),
 		}).
 		// Watch for changes to primary resource Integration
-		For(&v1.Integration{}, builder.WithPredicates(
-			platform.FilteringFuncs[ctrl.Object]{
-				UpdateFunc: func(e event.UpdateEvent) bool {
-					old, ok := e.ObjectOld.(*v1.Integration)
-					if !ok {
-						return false
-					}
-					it, ok := e.ObjectNew.(*v1.Integration)
-					if !ok {
-						return false
-					}
-
-					return integrationUpdateFunc(old, it)
-				},
-				DeleteFunc: func(e event.DeleteEvent) bool {
-					// Evaluates to false if the object has been confirmed deleted
-					return !e.DeleteStateUnknown
-				},
-			}))
+		For(&v1.Integration{})
 
 	// Watch for all the resources
 	watchIntegrationResources(c, b)
@@ -365,7 +345,7 @@ func watchIntegrationResources(c client.Client, b *builder.Builder) {
 		// Watch for the owned Deployments
 		Owns(&appsv1.Deployment{}, builder.WithPredicates(StatusChangedPredicate{})).
 		// Watch for the owned Builds
-		Owns(&v1.Build{}, builder.WithPredicates(StatusChangedPredicate{}))
+		Owns(&v1alpha1.IntegrationBuild{}, builder.WithPredicates(StatusChangedPredicate{}))
 }
 
 func watchCronJobResources(b *builder.Builder) {
@@ -491,8 +471,6 @@ func (r *reconcileIntegration) Reconcile(ctx context.Context, request reconcile.
 		// handle one action at time so the resource
 		// is always at its latest state
 		camelevent.NotifyIntegrationUpdated(ctx, r.client, r.recorder, &instance, newTarget)
-
-		break
 	}
 
 	return reconcile.Result{}, nil

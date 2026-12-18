@@ -23,10 +23,10 @@ package defaults
 
 const (
 	// Version --
-	Version = "2.13.0-SNAPSHOT"
+	Version = "3.0.0-SNAPSHOT"
 
 	// DefaultRuntimeProvider --
-	DefaultRuntimeProvider = "plain-quarkus"
+	DefaultRuntimeProvider = "quarkus"
 
 	// DefaultRuntimeVersion --
 	DefaultRuntimeVersion = "4.0.2"

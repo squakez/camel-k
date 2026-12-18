@@ -192,13 +192,11 @@ func integrationProperties(e *Environment) map[string]string {
 	for _, prop := range e.collectConfigurationPairs("property") {
 		props[prop.Name] = prop.Value
 	}
-	if ct := e.Catalog.GetTrait(camelTraitID); ct != nil {
-		if camel, ok := ct.(*camelTrait); ok {
-			for _, prop := range camel.Properties {
-				k, v := property.SplitPropertyFileEntry(prop)
-				if k != "" {
-					props[k] = v
-				}
+	if e.Integration.Spec.Camel != nil {
+		for _, prop := range e.Integration.Spec.Camel.Properties {
+			k, v := property.SplitPropertyFileEntry(prop)
+			if k != "" {
+				props[k] = v
 			}
 		}
 	}

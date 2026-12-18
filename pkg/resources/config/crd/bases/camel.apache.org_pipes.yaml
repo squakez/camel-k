@@ -86,6 +86,36 @@ spec:
                   Integration is an optional integration used to specify custom parameters
                   Deprecated don't use this. Use trait annotations if you need to change any cluster configuration.
                 properties:
+                  camel:
+                    description: Camel configuration
+                    properties:
+                      camelVersion:
+                        description: |-
+                          The Camel core version to use. This may be only required by Spring Boot runtime where we
+                          need to provide both the runtime version and the Camel version to use.
+                        type: string
+                      properties:
+                        description: A list of application.properties to be exported
+                          within the build.
+                        items:
+                          type: string
+                        type: array
+                      runtimeProvider:
+                        description: The Camel runtime provider to export to (quarkus,
+                          spring-boot or main).
+                        enum:
+                        - quarkus
+                        - spring-boot
+                        - main
+                        type: string
+                      runtimeVersion:
+                        description: The Camel runtime version.
+                        type: string
+                      skipObservabilityServices:
+                        description: Whether to skip the default Camel Observability
+                          Services dependency
+                        type: boolean
+                    type: object
                   configuration:
                     description: |-
                       Deprecated:
@@ -117,6 +147,17 @@ spec:
                     items:
                       type: string
                     type: array
+                  deploy:
+                    description: refers to which build image to deploy
+                    properties:
+                      auto:
+                        description: Automatically use the latest available build
+                          ref
+                        type: boolean
+                      ref:
+                        description: Which build ref image to use
+                        type: string
+                    type: object
                   flows:
                     description: a source in YAML DSL language which contain the routes
                       to run
@@ -7554,7 +7595,7 @@ spec:
                     description: the traits needed to run this Integration
                     properties:
                       3scale:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           configuration:
                             description: TraitConfiguration parameters configuration
@@ -7569,7 +7610,7 @@ spec:
                             an addon trait.
                           type: object
                           x-kubernetes-preserve-unknown-fields: true
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         type: object
                       affinity:
                         description: The configuration of Affinity trait
@@ -7616,18 +7657,13 @@ spec:
                             type: array
                         type: object
                       builder:
-                        description: The configuration of Builder trait
+                        description: No longer in use
                         properties:
                           annotations:
                             additionalProperties:
                               type: string
-                            description: When using `pod` strategy, annotation to
-                              use for the builder pod.
                             type: object
                           baseImage:
-                            description: |-
-                              Specify a base image. In order to have the application working properly it must be a container image which has a Java JDK
-                              installed and ready to use on path (ie `/usr/bin/java`).
                             type: string
                           configuration:
                             description: |-
@@ -7640,89 +7676,62 @@ spec:
                             description: 'Deprecated: no longer in use.'
                             type: boolean
                           incrementalImageBuild:
-                            description: Use the incremental image build option, to
-                              reuse existing containers (default `true`)
                             type: boolean
                           limitCPU:
-                            description: 'Deprecated: no longer in use.'
                             type: string
                           limitMemory:
-                            description: 'Deprecated: no longer in use.'
                             type: string
                           mavenProfiles:
-                            description: 'Deprecated: no longer in use.'
                             items:
                               type: string
                             type: array
                           nodeSelector:
                             additionalProperties:
                               type: string
-                            description: Defines a set of nodes the builder pod is
-                              eligible to be scheduled on, based on labels on the
-                              node.
                             type: object
                           orderStrategy:
-                            description: 'Deprecated: no longer in use'
                             type: string
                           platforms:
-                            description: The list of manifest platforms to use to
-                              build a container image (default `linux/amd64`).
                             items:
                               type: string
                             type: array
                           properties:
-                            description: A list of properties to be provided to the
-                              build task
                             items:
                               type: string
                             type: array
                           requestCPU:
-                            description: 'Deprecated: no longer in use.'
                             type: string
                           requestMemory:
-                            description: 'Deprecated: no longer in use.'
                             type: string
                           strategy:
-                            description: 'Deprecated: no longer in use'
                             type: string
                           tasks:
-                            description: 'Deprecated: no longer in use.'
                             items:
                               type: string
                             type: array
                           tasksFilter:
-                            description: 'Deprecated: no longer in use.'
                             type: string
                           tasksLimitCPU:
-                            description: A list of limit cpu configuration for the
-                              specific task with format `<task-name>:<limit-cpu-conf>`.
                             items:
                               type: string
                             type: array
                           tasksLimitMemory:
-                            description: A list of limit memory configuration for
-                              the specific task with format `<task-name>:<limit-memory-conf>`.
                             items:
                               type: string
                             type: array
                           tasksRequestCPU:
-                            description: A list of request cpu configuration for the
-                              specific task with format `<task-name>:<request-cpu-conf>`.
                             items:
                               type: string
                             type: array
                           tasksRequestMemory:
-                            description: A list of request memory configuration for
-                              the specific task with format `<task-name>:<request-memory-conf>`.
                             items:
                               type: string
                             type: array
                           verbose:
-                            description: 'Deprecated: no longer in use'
                             type: boolean
                         type: object
                       camel:
-                        description: The configuration of Camel trait
+                        description: No longer in use
                         properties:
                           configuration:
                             description: |-
@@ -7735,27 +7744,14 @@ spec:
                             description: 'Deprecated: no longer in use.'
                             type: boolean
                           properties:
-                            description: A list of properties to be provided to the
-                              Integration runtime
                             items:
                               type: string
                             type: array
                           runtimeProvider:
-                            description: The runtime provider to use for the integration.
-                              (Default, plain Quarkus).
-                            enum:
-                            - quarkus
-                            - plain-quarkus
                             type: string
                           runtimeVersion:
-                            description: |-
-                              The runtime version to use for the integration. It overrides the default version set in the Integration Platform.
-                              You can use a fixed version (for example "3.2.3") or a semantic version (for example "3.x") which will try to resolve
-                              to the best matching Catalog existing on the cluster (Default, the one provided by the operator version).
                             type: string
                           skipObservabilityServices:
-                            description: Whether to skip the default Camel Observability
-                              Services dependency
                             type: boolean
                         type: object
                       container:
@@ -7950,7 +7946,7 @@ spec:
                             type: string
                         type: object
                       dependencies:
-                        description: The configuration of Dependencies trait
+                        description: No longer in use
                         properties:
                           configuration:
                             description: |-
@@ -8065,7 +8061,7 @@ spec:
                             type: array
                         type: object
                       error-handler:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           configuration:
                             description: |-
@@ -8078,8 +8074,6 @@ spec:
                             description: 'Deprecated: no longer in use.'
                             type: boolean
                           ref:
-                            description: The error handler ref name provided or found
-                              in application properties
                             type: string
                         type: object
                       gateway:
@@ -8466,19 +8460,11 @@ spec:
                             type: boolean
                         type: object
                       jolokia:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           CACert:
-                            description: |-
-                              The PEM encoded CA certification file path, used to verify client certificates,
-                              applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                              (default `/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt` for OpenShift).
                             type: string
                           clientPrincipal:
-                            description: |-
-                              The principal(s) which must be given in a client certificate to allow access to the Jolokia endpoint,
-                              applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                              (default `clientPrincipal=cn=system:master-proxy`, `cn=hawtio-online.hawtio.svc` and `cn=fuse-console.fuse.svc` for OpenShift).
                             items:
                               type: string
                             type: array
@@ -8490,48 +8476,29 @@ spec:
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           discoveryEnabled:
-                            description: Listen for multicast requests (default `false`)
                             type: boolean
                           enabled:
                             description: Can be used to enable or disable a trait.
                               All traits share this common property.
                             type: boolean
                           extendedClientCheck:
-                            description: |-
-                              Mandate the client certificate contains a client flag in the extended key usage section,
-                              applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                              (default `true` for OpenShift).
                             type: boolean
                           host:
-                            description: |-
-                              The Host address to which the Jolokia agent should bind to. If `"\*"` or `"0.0.0.0"` is given,
-                              the servers binds to every network interface (default `"*"`).
                             type: string
                           options:
-                            description: |-
-                              A list of additional Jolokia options as defined
-                              in https://jolokia.org/reference/html/agents.html#agent-jvm-config[JVM agent configuration options]
                             items:
                               type: string
                             type: array
                           password:
-                            description: The password used for authentication, applicable
-                              when the `user` option is set.
                             type: string
                           port:
-                            description: The Jolokia endpoint port (default `8778`).
                             format: int32
                             type: integer
                           protocol:
-                            description: The protocol to use, either `http` or `https`
-                              (default `https` for OpenShift)
                             type: string
                           useSSLClientAuthentication:
-                            description: Whether client certificates should be used
-                              for authentication (default `true` for OpenShift).
                             type: boolean
                           user:
-                            description: The user to be used for authentication
                             type: string
                         type: object
                       jvm:
@@ -8625,7 +8592,7 @@ spec:
                             type: string
                         type: object
                       kamelets:
-                        description: The configuration of Kamelets trait
+                        description: // No longer in use.
                         properties:
                           auto:
                             description: Automatically inject all referenced Kamelets
@@ -8747,28 +8714,19 @@ spec:
                             type: array
                         type: object
                       knative:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           auto:
-                            description: Enable automatic discovery of all trait properties.
                             type: boolean
                           channelSinks:
-                            description: |-
-                              List of channels used as destination of integration routes.
-                              Can contain simple channel names or full Camel URIs.
                             items:
                               type: string
                             type: array
                           channelSources:
-                            description: |-
-                              List of channels used as source of integration routes.
-                              Can contain simple channel names or full Camel URIs.
                             items:
                               type: string
                             type: array
                           config:
-                            description: Can be used to inject a Knative complete
-                              configuration in JSON format.
                             type: string
                           configuration:
                             description: |-
@@ -8782,63 +8740,32 @@ spec:
                               All traits share this common property.
                             type: boolean
                           endpointSinks:
-                            description: |-
-                              List of endpoints used as destination of integration routes.
-                              Can contain simple endpoint names or full Camel URIs.
                             items:
                               type: string
                             type: array
                           endpointSources:
-                            description: List of channels used as source of integration
-                              routes.
                             items:
                               type: string
                             type: array
                           eventSinks:
-                            description: |-
-                              List of event types that the integration will produce.
-                              Can contain simple event types or full Camel URIs (to use a specific broker).
                             items:
                               type: string
                             type: array
                           eventSources:
-                            description: |-
-                              List of event types that the integration will be subscribed to.
-                              Can contain simple event types or full Camel URIs (to use a specific broker different from "default").
                             items:
                               type: string
                             type: array
                           filterEventType:
-                            description: |-
-                              Enables the default filtering for the Knative trigger using the event type
-                              If this is true, the created Knative trigger uses the event type as a filter on the event stream when no other filter criteria is given. (default: true)
                             type: boolean
                           filterSourceChannels:
-                            description: |-
-                              Enables filtering on events based on the header "ce-knativehistory". Since this header has been removed in newer versions of
-                              Knative, filtering is disabled by default.
                             type: boolean
                           filters:
-                            description: |-
-                              Sets filter attributes on the event stream (such as event type, source, subject and so on).
-                              A list of key-value pairs that represent filter attributes and its values.
-                              The syntax is KEY=VALUE, e.g., `source="my.source"`.
-                              Filter attributes get set on the Knative trigger that is being created as part of this integration.
                             items:
                               type: string
                             type: array
                           namespaceLabel:
-                            description: |-
-                              Enables the camel-k-operator to set the "bindings.knative.dev/include=true" label to the namespace
-                              As Knative requires this label to perform injection of K_SINK URL into the service.
-                              If this is false, the integration pod may start and fail, read the SinkBinding Knative documentation. (default: true)
                             type: boolean
                           sinkBinding:
-                            description: |-
-                              Allows binding the integration to a sink via a Knative SinkBinding resource.
-                              This can be used when the integration targets a single sink.
-                              It's enabled by default when the integration targets a single sink
-                              (except when the integration is owned by a Knative source).
                             type: boolean
                         type: object
                       knative-service:
@@ -8930,10 +8857,9 @@ spec:
                             type: string
                         type: object
                       logging:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           color:
-                            description: Colorize the log output
                             type: boolean
                           configuration:
                             description: |-
@@ -8947,29 +8873,18 @@ spec:
                               All traits share this common property.
                             type: boolean
                           format:
-                            description: Logs message format
                             type: string
                           json:
-                            description: Output the logs in JSON
                             type: boolean
                           jsonPrettyPrint:
-                            description: Enable "pretty printing" of the JSON logs
                             type: boolean
                           level:
-                            description: Adjust the logging level (defaults to `INFO`)
-                            enum:
-                            - FATAL
-                            - WARN
-                            - INFO
-                            - DEBUG
-                            - TRACE
                             type: string
                         type: object
                       master:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           auto:
-                            description: Enables automatic configuration of the trait.
                             type: boolean
                           configuration:
                             description: |-
@@ -8983,28 +8898,14 @@ spec:
                               All traits share this common property.
                             type: boolean
                           includeDelegateDependencies:
-                            description: |-
-                              When this flag is active, the operator analyzes the source code to add dependencies required by delegate endpoints.
-                              E.g. when using `master:lockname:timer`, then `camel:timer` is automatically added to the set of dependencies.
-                              It's enabled by default.
                             type: boolean
                           labelKey:
-                            description: Label that will be used to identify all pods
-                              contending the lock. Defaults to "camel.apache.org/integration".
                             type: string
                           labelValue:
-                            description: Label value that will be used to identify
-                              all pods contending the lock. Defaults to the integration
-                              name.
                             type: string
                           resourceName:
-                            description: |-
-                              Name of the configmap that will be used to store the lock. Defaults to "<integration-name>-lock".
-                              Name of the configmap/lease resource that will be used to store the lock. Defaults to "<integration-name>-lock".
                             type: string
                           resourceType:
-                            description: Type of Kubernetes resource to use for locking
-                              ("ConfigMap" or "Lease"). Defaults to "Lease".
                             type: string
                         type: object
                       mount:
@@ -9068,11 +8969,9 @@ spec:
                             type: array
                         type: object
                       openapi:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use.
                         properties:
                           configmaps:
-                            description: The configmaps holding the spec of the OpenAPI
-                              (compatible with > 3.0 spec only).
                             items:
                               type: string
                             type: array
@@ -9142,10 +9041,9 @@ spec:
                             type: string
                         type: object
                       platform:
-                        description: The configuration of Platform trait
+                        description: No longer in use
                         properties:
                           auto:
-                            description: 'Deprecated: no longer in use.'
                             type: boolean
                           configuration:
                             description: |-
@@ -9155,13 +9053,11 @@ spec:
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           createDefault:
-                            description: 'Deprecated: no longer in use.'
                             type: boolean
                           enabled:
                             description: 'Deprecated: no longer in use.'
                             type: boolean
                           global:
-                            description: 'Deprecated: no longer in use.'
                             type: boolean
                         type: object
                       pod:
@@ -9179,7 +9075,7 @@ spec:
                             type: boolean
                         type: object
                       prometheus:
-                        description: The configuration of Prometheus trait
+                        description: No longer in use
                         properties:
                           configuration:
                             description: |-
@@ -9193,12 +9089,8 @@ spec:
                               All traits share this common property.
                             type: boolean
                           podMonitor:
-                            description: Whether a `PodMonitor` resource is created
-                              (default `true`).
                             type: boolean
                           podMonitorLabels:
-                            description: The `PodMonitor` resource labels, applicable
-                              when `pod-monitor` is `true`.
                             items:
                               type: string
                             type: array
@@ -9228,19 +9120,10 @@ spec:
                             type: string
                         type: object
                       quarkus:
-                        description: The configuration of Quarkus trait
+                        description: No longer in use
                         properties:
                           buildMode:
-                            description: |-
-                              The Quarkus mode to run: either `jvm` or `native` (default `jvm`).
-                              In case both `jvm` and `native` are specified, two `IntegrationKit` resources are created,
-                              with the `native` kit having precedence over the `jvm` one once ready.
                             items:
-                              description: QuarkusMode is the type of Quarkus build
-                                packaging.
-                              enum:
-                              - jvm
-                              - native
                               type: string
                             type: array
                           configuration:
@@ -9254,29 +9137,16 @@ spec:
                             description: 'Deprecated: no longer in use.'
                             type: boolean
                           nativeBaseImage:
-                            description: The base image to use when running a native
-                              build (default `quay.io/quarkus/quarkus-micro-image:2.0`)
                             type: string
                           nativeBuilderImage:
-                            description: The image containing the tooling required
-                              for a native build (by default it will use the one provided
-                              in the runtime catalog)
                             type: string
                           packageTypes:
-                            description: 'Deprecated: use `build-mode` instead.'
                             items:
-                              description: |-
-                                QuarkusPackageType is the type of Quarkus build packaging.
-
-                                Deprecated: use `QuarkusMode` instead.
-                              enum:
-                              - fast-jar
-                              - native
                               type: string
                             type: array
                         type: object
                       registry:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           configuration:
                             description: |-
@@ -9291,16 +9161,11 @@ spec:
                             type: boolean
                         type: object
                       route:
-                        description: 'Deprecated: use ingress instead.'
+                        description: No longer in use
                         properties:
                           annotations:
                             additionalProperties:
                               type: string
-                            description: |-
-                              The annotations added to route.
-                              This can be used to set route specific annotations
-                              For annotations options see https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html#route-specific-annotations
-                              CLI usage example: -t "route.annotations.'haproxy.router.openshift.io/balance'=true"
                             type: object
                           configuration:
                             description: |-
@@ -9314,79 +9179,26 @@ spec:
                               All traits share this common property.
                             type: boolean
                           host:
-                            description: To configure the host exposed by the route.
                             type: string
                           tlsCACertificate:
-                            description: |-
-                              The TLS CA certificate contents.
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsCACertificateSecret:
-                            description: |-
-                              The secret name and key reference to the TLS CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsCertificate:
-                            description: |-
-                              The TLS certificate contents.
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsCertificateSecret:
-                            description: |-
-                              The secret name and key reference to the TLS certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsDestinationCACertificate:
-                            description: |-
-                              The destination CA certificate provides the contents of the ca certificate of the final destination.  When using reencrypt
-                              termination this file should be provided in order to have routers use it for health checks on the secure connection.
-                              If this field is not specified, the router may provide its own destination CA and perform hostname validation using
-                              the short service name (service.namespace.svc), which allows infrastructure generated certificates to automatically
-                              verify.
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsDestinationCACertificateSecret:
-                            description: |-
-                              The secret name and key reference to the destination CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsInsecureEdgeTerminationPolicy:
-                            description: |-
-                              To configure how to deal with insecure traffic, e.g. `Allow`, `Disable` or `Redirect` traffic.
-
-                              Refer to the OpenShift route documentation for additional information.
-                            enum:
-                            - None
-                            - Allow
-                            - Redirect
                             type: string
                           tlsKey:
-                            description: |-
-                              The TLS certificate key contents.
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsKeySecret:
-                            description: |-
-                              The secret name and key reference to the TLS certificate key. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                              Refer to the OpenShift route documentation for additional information.
                             type: string
                           tlsTermination:
-                            description: |-
-                              The TLS termination type, like `edge`, `passthrough` or `reencrypt`.
-
-                              Refer to the OpenShift route documentation for additional information.
-                            enum:
-                            - edge
-                            - reencrypt
-                            - passthrough
                             type: string
                         type: object
                       security-context:
@@ -9488,7 +9300,7 @@ spec:
                             type: string
                         type: object
                       service-binding:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           configuration:
                             description: |-
@@ -9508,7 +9320,7 @@ spec:
                             type: array
                         type: object
                       strimzi:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           configuration:
                             description: TraitConfiguration parameters configuration
@@ -9518,11 +9330,9 @@ spec:
                         - configuration
                         type: object
                       telemetry:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           auto:
-                            description: Enables automatic configuration of the trait,
-                              including automatic discovery of the telemetry endpoint.
                             type: boolean
                           configuration:
                             description: |-
@@ -9536,24 +9346,14 @@ spec:
                               All traits share this common property.
                             type: boolean
                           endpoint:
-                            description: The target endpoint of the Telemetry service
-                              (automatically discovered by default)
                             type: string
                           sampler:
-                            description: The sampler of the telemetry used for tracing
-                              (default "on")
                             type: string
                           sampler-parent-based:
-                            description: The sampler of the telemetry used for tracing
-                              is parent based (default "true")
                             type: boolean
                           sampler-ratio:
-                            description: The sampler ratio of the telemetry used for
-                              tracing
                             type: string
                           serviceName:
-                            description: The name of the service that publishes telemetry
-                              data (defaults to the integration name)
                             type: string
                         type: object
                       toleration:
@@ -9578,7 +9378,7 @@ spec:
                             type: array
                         type: object
                       tracing:
-                        description: 'Deprecated: no longer in use.'
+                        description: No longer in use
                         properties:
                           configuration:
                             description: TraitConfiguration parameters configuration
@@ -9822,7 +9622,7 @@ spec:
                 description: the traits needed to customize the depending Integration
                 properties:
                   3scale:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       configuration:
                         description: TraitConfiguration parameters configuration
@@ -9837,7 +9637,7 @@ spec:
                         trait.
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     type: object
                   affinity:
                     description: The configuration of Affinity trait
@@ -9884,18 +9684,13 @@ spec:
                         type: array
                     type: object
                   builder:
-                    description: The configuration of Builder trait
+                    description: No longer in use
                     properties:
                       annotations:
                         additionalProperties:
                           type: string
-                        description: When using `pod` strategy, annotation to use
-                          for the builder pod.
                         type: object
                       baseImage:
-                        description: |-
-                          Specify a base image. In order to have the application working properly it must be a container image which has a Java JDK
-                          installed and ready to use on path (ie `/usr/bin/java`).
                         type: string
                       configuration:
                         description: |-
@@ -9908,88 +9703,62 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       incrementalImageBuild:
-                        description: Use the incremental image build option, to reuse
-                          existing containers (default `true`)
                         type: boolean
                       limitCPU:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       limitMemory:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       mavenProfiles:
-                        description: 'Deprecated: no longer in use.'
                         items:
                           type: string
                         type: array
                       nodeSelector:
                         additionalProperties:
                           type: string
-                        description: Defines a set of nodes the builder pod is eligible
-                          to be scheduled on, based on labels on the node.
                         type: object
                       orderStrategy:
-                        description: 'Deprecated: no longer in use'
                         type: string
                       platforms:
-                        description: The list of manifest platforms to use to build
-                          a container image (default `linux/amd64`).
                         items:
                           type: string
                         type: array
                       properties:
-                        description: A list of properties to be provided to the build
-                          task
                         items:
                           type: string
                         type: array
                       requestCPU:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       requestMemory:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       strategy:
-                        description: 'Deprecated: no longer in use'
                         type: string
                       tasks:
-                        description: 'Deprecated: no longer in use.'
                         items:
                           type: string
                         type: array
                       tasksFilter:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       tasksLimitCPU:
-                        description: A list of limit cpu configuration for the specific
-                          task with format `<task-name>:<limit-cpu-conf>`.
                         items:
                           type: string
                         type: array
                       tasksLimitMemory:
-                        description: A list of limit memory configuration for the
-                          specific task with format `<task-name>:<limit-memory-conf>`.
                         items:
                           type: string
                         type: array
                       tasksRequestCPU:
-                        description: A list of request cpu configuration for the specific
-                          task with format `<task-name>:<request-cpu-conf>`.
                         items:
                           type: string
                         type: array
                       tasksRequestMemory:
-                        description: A list of request memory configuration for the
-                          specific task with format `<task-name>:<request-memory-conf>`.
                         items:
                           type: string
                         type: array
                       verbose:
-                        description: 'Deprecated: no longer in use'
                         type: boolean
                     type: object
                   camel:
-                    description: The configuration of Camel trait
+                    description: No longer in use
                     properties:
                       configuration:
                         description: |-
@@ -10002,27 +9771,14 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       properties:
-                        description: A list of properties to be provided to the Integration
-                          runtime
                         items:
                           type: string
                         type: array
                       runtimeProvider:
-                        description: The runtime provider to use for the integration.
-                          (Default, plain Quarkus).
-                        enum:
-                        - quarkus
-                        - plain-quarkus
                         type: string
                       runtimeVersion:
-                        description: |-
-                          The runtime version to use for the integration. It overrides the default version set in the Integration Platform.
-                          You can use a fixed version (for example "3.2.3") or a semantic version (for example "3.x") which will try to resolve
-                          to the best matching Catalog existing on the cluster (Default, the one provided by the operator version).
                         type: string
                       skipObservabilityServices:
-                        description: Whether to skip the default Camel Observability
-                          Services dependency
                         type: boolean
                     type: object
                   container:
@@ -10215,7 +9971,7 @@ spec:
                         type: string
                     type: object
                   dependencies:
-                    description: The configuration of Dependencies trait
+                    description: No longer in use
                     properties:
                       configuration:
                         description: |-
@@ -10330,7 +10086,7 @@ spec:
                         type: array
                     type: object
                   error-handler:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       configuration:
                         description: |-
@@ -10343,8 +10099,6 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       ref:
-                        description: The error handler ref name provided or found
-                          in application properties
                         type: string
                     type: object
                   gateway:
@@ -10730,19 +10484,11 @@ spec:
                         type: boolean
                     type: object
                   jolokia:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       CACert:
-                        description: |-
-                          The PEM encoded CA certification file path, used to verify client certificates,
-                          applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                          (default `/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt` for OpenShift).
                         type: string
                       clientPrincipal:
-                        description: |-
-                          The principal(s) which must be given in a client certificate to allow access to the Jolokia endpoint,
-                          applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                          (default `clientPrincipal=cn=system:master-proxy`, `cn=hawtio-online.hawtio.svc` and `cn=fuse-console.fuse.svc` for OpenShift).
                         items:
                           type: string
                         type: array
@@ -10754,48 +10500,29 @@ spec:
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       discoveryEnabled:
-                        description: Listen for multicast requests (default `false`)
                         type: boolean
                       enabled:
                         description: Can be used to enable or disable a trait. All
                           traits share this common property.
                         type: boolean
                       extendedClientCheck:
-                        description: |-
-                          Mandate the client certificate contains a client flag in the extended key usage section,
-                          applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-                          (default `true` for OpenShift).
                         type: boolean
                       host:
-                        description: |-
-                          The Host address to which the Jolokia agent should bind to. If `"\*"` or `"0.0.0.0"` is given,
-                          the servers binds to every network interface (default `"*"`).
                         type: string
                       options:
-                        description: |-
-                          A list of additional Jolokia options as defined
-                          in https://jolokia.org/reference/html/agents.html#agent-jvm-config[JVM agent configuration options]
                         items:
                           type: string
                         type: array
                       password:
-                        description: The password used for authentication, applicable
-                          when the `user` option is set.
                         type: string
                       port:
-                        description: The Jolokia endpoint port (default `8778`).
                         format: int32
                         type: integer
                       protocol:
-                        description: The protocol to use, either `http` or `https`
-                          (default `https` for OpenShift)
                         type: string
                       useSSLClientAuthentication:
-                        description: Whether client certificates should be used for
-                          authentication (default `true` for OpenShift).
                         type: boolean
                       user:
-                        description: The user to be used for authentication
                         type: string
                     type: object
                   jvm:
@@ -10888,7 +10615,7 @@ spec:
                         type: string
                     type: object
                   kamelets:
-                    description: The configuration of Kamelets trait
+                    description: // No longer in use.
                     properties:
                       auto:
                         description: Automatically inject all referenced Kamelets
@@ -11009,28 +10736,19 @@ spec:
                         type: array
                     type: object
                   knative:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       auto:
-                        description: Enable automatic discovery of all trait properties.
                         type: boolean
                       channelSinks:
-                        description: |-
-                          List of channels used as destination of integration routes.
-                          Can contain simple channel names or full Camel URIs.
                         items:
                           type: string
                         type: array
                       channelSources:
-                        description: |-
-                          List of channels used as source of integration routes.
-                          Can contain simple channel names or full Camel URIs.
                         items:
                           type: string
                         type: array
                       config:
-                        description: Can be used to inject a Knative complete configuration
-                          in JSON format.
                         type: string
                       configuration:
                         description: |-
@@ -11044,63 +10762,32 @@ spec:
                           traits share this common property.
                         type: boolean
                       endpointSinks:
-                        description: |-
-                          List of endpoints used as destination of integration routes.
-                          Can contain simple endpoint names or full Camel URIs.
                         items:
                           type: string
                         type: array
                       endpointSources:
-                        description: List of channels used as source of integration
-                          routes.
                         items:
                           type: string
                         type: array
                       eventSinks:
-                        description: |-
-                          List of event types that the integration will produce.
-                          Can contain simple event types or full Camel URIs (to use a specific broker).
                         items:
                           type: string
                         type: array
                       eventSources:
-                        description: |-
-                          List of event types that the integration will be subscribed to.
-                          Can contain simple event types or full Camel URIs (to use a specific broker different from "default").
                         items:
                           type: string
                         type: array
                       filterEventType:
-                        description: |-
-                          Enables the default filtering for the Knative trigger using the event type
-                          If this is true, the created Knative trigger uses the event type as a filter on the event stream when no other filter criteria is given. (default: true)
                         type: boolean
                       filterSourceChannels:
-                        description: |-
-                          Enables filtering on events based on the header "ce-knativehistory". Since this header has been removed in newer versions of
-                          Knative, filtering is disabled by default.
                         type: boolean
                       filters:
-                        description: |-
-                          Sets filter attributes on the event stream (such as event type, source, subject and so on).
-                          A list of key-value pairs that represent filter attributes and its values.
-                          The syntax is KEY=VALUE, e.g., `source="my.source"`.
-                          Filter attributes get set on the Knative trigger that is being created as part of this integration.
                         items:
                           type: string
                         type: array
                       namespaceLabel:
-                        description: |-
-                          Enables the camel-k-operator to set the "bindings.knative.dev/include=true" label to the namespace
-                          As Knative requires this label to perform injection of K_SINK URL into the service.
-                          If this is false, the integration pod may start and fail, read the SinkBinding Knative documentation. (default: true)
                         type: boolean
                       sinkBinding:
-                        description: |-
-                          Allows binding the integration to a sink via a Knative SinkBinding resource.
-                          This can be used when the integration targets a single sink.
-                          It's enabled by default when the integration targets a single sink
-                          (except when the integration is owned by a Knative source).
                         type: boolean
                     type: object
                   knative-service:
@@ -11192,10 +10879,9 @@ spec:
                         type: string
                     type: object
                   logging:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       color:
-                        description: Colorize the log output
                         type: boolean
                       configuration:
                         description: |-
@@ -11209,29 +10895,18 @@ spec:
                           traits share this common property.
                         type: boolean
                       format:
-                        description: Logs message format
                         type: string
                       json:
-                        description: Output the logs in JSON
                         type: boolean
                       jsonPrettyPrint:
-                        description: Enable "pretty printing" of the JSON logs
                         type: boolean
                       level:
-                        description: Adjust the logging level (defaults to `INFO`)
-                        enum:
-                        - FATAL
-                        - WARN
-                        - INFO
-                        - DEBUG
-                        - TRACE
                         type: string
                     type: object
                   master:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       auto:
-                        description: Enables automatic configuration of the trait.
                         type: boolean
                       configuration:
                         description: |-
@@ -11245,27 +10920,14 @@ spec:
                           traits share this common property.
                         type: boolean
                       includeDelegateDependencies:
-                        description: |-
-                          When this flag is active, the operator analyzes the source code to add dependencies required by delegate endpoints.
-                          E.g. when using `master:lockname:timer`, then `camel:timer` is automatically added to the set of dependencies.
-                          It's enabled by default.
                         type: boolean
                       labelKey:
-                        description: Label that will be used to identify all pods
-                          contending the lock. Defaults to "camel.apache.org/integration".
                         type: string
                       labelValue:
-                        description: Label value that will be used to identify all
-                          pods contending the lock. Defaults to the integration name.
                         type: string
                       resourceName:
-                        description: |-
-                          Name of the configmap that will be used to store the lock. Defaults to "<integration-name>-lock".
-                          Name of the configmap/lease resource that will be used to store the lock. Defaults to "<integration-name>-lock".
                         type: string
                       resourceType:
-                        description: Type of Kubernetes resource to use for locking
-                          ("ConfigMap" or "Lease"). Defaults to "Lease".
                         type: string
                     type: object
                   mount:
@@ -11329,11 +10991,9 @@ spec:
                         type: array
                     type: object
                   openapi:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use.
                     properties:
                       configmaps:
-                        description: The configmaps holding the spec of the OpenAPI
-                          (compatible with > 3.0 spec only).
                         items:
                           type: string
                         type: array
@@ -11403,10 +11063,9 @@ spec:
                         type: string
                     type: object
                   platform:
-                    description: The configuration of Platform trait
+                    description: No longer in use
                     properties:
                       auto:
-                        description: 'Deprecated: no longer in use.'
                         type: boolean
                       configuration:
                         description: |-
@@ -11416,13 +11075,11 @@ spec:
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       createDefault:
-                        description: 'Deprecated: no longer in use.'
                         type: boolean
                       enabled:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       global:
-                        description: 'Deprecated: no longer in use.'
                         type: boolean
                     type: object
                   pod:
@@ -11440,7 +11097,7 @@ spec:
                         type: boolean
                     type: object
                   prometheus:
-                    description: The configuration of Prometheus trait
+                    description: No longer in use
                     properties:
                       configuration:
                         description: |-
@@ -11454,12 +11111,8 @@ spec:
                           traits share this common property.
                         type: boolean
                       podMonitor:
-                        description: Whether a `PodMonitor` resource is created (default
-                          `true`).
                         type: boolean
                       podMonitorLabels:
-                        description: The `PodMonitor` resource labels, applicable
-                          when `pod-monitor` is `true`.
                         items:
                           type: string
                         type: array
@@ -11489,18 +11142,10 @@ spec:
                         type: string
                     type: object
                   quarkus:
-                    description: The configuration of Quarkus trait
+                    description: No longer in use
                     properties:
                       buildMode:
-                        description: |-
-                          The Quarkus mode to run: either `jvm` or `native` (default `jvm`).
-                          In case both `jvm` and `native` are specified, two `IntegrationKit` resources are created,
-                          with the `native` kit having precedence over the `jvm` one once ready.
                         items:
-                          description: QuarkusMode is the type of Quarkus build packaging.
-                          enum:
-                          - jvm
-                          - native
                           type: string
                         type: array
                       configuration:
@@ -11514,29 +11159,16 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       nativeBaseImage:
-                        description: The base image to use when running a native build
-                          (default `quay.io/quarkus/quarkus-micro-image:2.0`)
                         type: string
                       nativeBuilderImage:
-                        description: The image containing the tooling required for
-                          a native build (by default it will use the one provided
-                          in the runtime catalog)
                         type: string
                       packageTypes:
-                        description: 'Deprecated: use `build-mode` instead.'
                         items:
-                          description: |-
-                            QuarkusPackageType is the type of Quarkus build packaging.
-
-                            Deprecated: use `QuarkusMode` instead.
-                          enum:
-                          - fast-jar
-                          - native
                           type: string
                         type: array
                     type: object
                   registry:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       configuration:
                         description: |-
@@ -11551,16 +11183,11 @@ spec:
                         type: boolean
                     type: object
                   route:
-                    description: 'Deprecated: use ingress instead.'
+                    description: No longer in use
                     properties:
                       annotations:
                         additionalProperties:
                           type: string
-                        description: |-
-                          The annotations added to route.
-                          This can be used to set route specific annotations
-                          For annotations options see https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html#route-specific-annotations
-                          CLI usage example: -t "route.annotations.'haproxy.router.openshift.io/balance'=true"
                         type: object
                       configuration:
                         description: |-
@@ -11574,79 +11201,26 @@ spec:
                           traits share this common property.
                         type: boolean
                       host:
-                        description: To configure the host exposed by the route.
                         type: string
                       tlsCACertificate:
-                        description: |-
-                          The TLS CA certificate contents.
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsCACertificateSecret:
-                        description: |-
-                          The secret name and key reference to the TLS CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsCertificate:
-                        description: |-
-                          The TLS certificate contents.
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsCertificateSecret:
-                        description: |-
-                          The secret name and key reference to the TLS certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsDestinationCACertificate:
-                        description: |-
-                          The destination CA certificate provides the contents of the ca certificate of the final destination.  When using reencrypt
-                          termination this file should be provided in order to have routers use it for health checks on the secure connection.
-                          If this field is not specified, the router may provide its own destination CA and perform hostname validation using
-                          the short service name (service.namespace.svc), which allows infrastructure generated certificates to automatically
-                          verify.
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsDestinationCACertificateSecret:
-                        description: |-
-                          The secret name and key reference to the destination CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsInsecureEdgeTerminationPolicy:
-                        description: |-
-                          To configure how to deal with insecure traffic, e.g. `Allow`, `Disable` or `Redirect` traffic.
-
-                          Refer to the OpenShift route documentation for additional information.
-                        enum:
-                        - None
-                        - Allow
-                        - Redirect
                         type: string
                       tlsKey:
-                        description: |-
-                          The TLS certificate key contents.
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsKeySecret:
-                        description: |-
-                          The secret name and key reference to the TLS certificate key. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-                          Refer to the OpenShift route documentation for additional information.
                         type: string
                       tlsTermination:
-                        description: |-
-                          The TLS termination type, like `edge`, `passthrough` or `reencrypt`.
-
-                          Refer to the OpenShift route documentation for additional information.
-                        enum:
-                        - edge
-                        - reencrypt
-                        - passthrough
                         type: string
                     type: object
                   security-context:
@@ -11748,7 +11322,7 @@ spec:
                         type: string
                     type: object
                   service-binding:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       configuration:
                         description: |-
@@ -11768,7 +11342,7 @@ spec:
                         type: array
                     type: object
                   strimzi:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       configuration:
                         description: TraitConfiguration parameters configuration
@@ -11778,11 +11352,9 @@ spec:
                     - configuration
                     type: object
                   telemetry:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       auto:
-                        description: Enables automatic configuration of the trait,
-                          including automatic discovery of the telemetry endpoint.
                         type: boolean
                       configuration:
                         description: |-
@@ -11796,23 +11368,14 @@ spec:
                           traits share this common property.
                         type: boolean
                       endpoint:
-                        description: The target endpoint of the Telemetry service
-                          (automatically discovered by default)
                         type: string
                       sampler:
-                        description: The sampler of the telemetry used for tracing
-                          (default "on")
                         type: string
                       sampler-parent-based:
-                        description: The sampler of the telemetry used for tracing
-                          is parent based (default "true")
                         type: boolean
                       sampler-ratio:
-                        description: The sampler ratio of the telemetry used for tracing
                         type: string
                       serviceName:
-                        description: The name of the service that publishes telemetry
-                          data (defaults to the integration name)
                         type: string
                     type: object
                   toleration:
@@ -11836,7 +11399,7 @@ spec:
                         type: array
                     type: object
                   tracing:
-                    description: 'Deprecated: no longer in use.'
+                    description: No longer in use
                     properties:
                       configuration:
                         description: TraitConfiguration parameters configuration

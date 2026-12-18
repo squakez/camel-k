@@ -18,14 +18,12 @@ limitations under the License.
 package trait
 
 import (
-	"fmt"
 	"os"
 
 	"k8s.io/utils/ptr"
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
 	"github.com/apache/camel-k/v2/pkg/util/defaults"
 	"github.com/apache/camel-k/v2/pkg/util/envvar"
 	"github.com/apache/camel-k/v2/pkg/util/property"
@@ -68,7 +66,7 @@ func (t *environmentTrait) Configure(e *Environment) (bool, *TraitCondition, err
 		return false, nil, nil
 	}
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *environmentTrait) Apply(e *Environment) error {
@@ -78,12 +76,6 @@ func (t *environmentTrait) Apply(e *Environment) error {
 		envvar.SetVal(&e.EnvVars, envVarCamelKIntegration, e.Integration.Name)
 	}
 	envvar.SetVal(&e.EnvVars, envVarCamelKRuntimeVersion, e.Integration.Status.RuntimeVersion)
-	envvar.SetVal(&e.EnvVars, envVarMountPathConfigMaps, camel.ConfigConfigmapsMountPath)
-	envvar.SetVal(&e.EnvVars, envVarMountPathSecrets, camel.ConfigSecretsMountPath)
-	if e.CamelCatalog.GetRuntimeProvider() == v1.RuntimeProviderPlainQuarkus {
-		envvar.SetVal(&e.EnvVars, "QUARKUS_CONFIG_LOCATIONS",
-			fmt.Sprintf("%s/application.properties,%s/user.properties", camel.BasePath, camel.ConfDPath))
-	}
 
 	if ptr.Deref(t.ContainerMeta, true) {
 		envvar.SetValFrom(&e.EnvVars, envVarNamespace, "metadata.namespace")

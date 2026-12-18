@@ -33,6 +33,7 @@ import (
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/cli-runtime/pkg/printers"
 	"k8s.io/client-go/kubernetes/scheme"
+	"k8s.io/utils/ptr"
 
 	ctrl "sigs.k8s.io/controller-runtime/pkg/client"
 
@@ -40,7 +41,6 @@ import (
 	"github.com/apache/camel-k/v2/pkg/client"
 	"github.com/apache/camel-k/v2/pkg/cmd/source"
 	"github.com/apache/camel-k/v2/pkg/trait"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
 	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
 	"github.com/apache/camel-k/v2/pkg/util/resource"
 )
@@ -301,6 +301,9 @@ func (o *runCmdOptions) createOrUpdateIntegration(cmd *cobra.Command, c client.C
 		Dependencies:  make([]string, 0, len(o.Dependencies)),
 		Configuration: make([]v1.ConfigurationSpec, 0),
 		Repositories:  o.Repositories,
+		Deploy: &v1.IntegrationSpecDeploy{
+			Auto: ptr.To(true),
+		},
 	}
 
 	o.applyLabels(integration)
@@ -343,10 +346,6 @@ func (o *runCmdOptions) createOrUpdateIntegration(cmd *cobra.Command, c client.C
 	}
 
 	if err := o.convertOptionsToTraits(); err != nil {
-		return nil, err
-	}
-
-	if err := o.applyDependencies(cmd, integration); err != nil {
 		return nil, err
 	}
 
@@ -561,30 +560,6 @@ func sanitizeKeyValue(val string) string {
 
 func (o *runCmdOptions) convertToTraitParameter(keyValue, traitParameter string) string {
 	return fmt.Sprintf("%s=%s", traitParameter, keyValue)
-}
-
-func (o *runCmdOptions) applyDependencies(cmd *cobra.Command, it *v1.Integration) error {
-	var catalog *camel.RuntimeCatalog
-	for _, item := range o.Dependencies {
-		if catalog == nil {
-			// The catalog used for lightweight validation of Camel components.
-			// The exact runtime version is not used here since resolving the runtime version may be
-			// a costly operation and most of the use cases should be covered by the default catalog.
-			// And the validation only warns potential misusage of Camel components at the CLI level,
-			// so strictness of catalog version is not necessary here.
-			var err error
-			catalog, err = createCamelCatalog()
-			if err != nil {
-				return err
-			}
-			if catalog == nil {
-				return errors.New("error trying to load the default Camel catalog")
-			}
-		}
-		addDependency(cmd, it, item, catalog)
-	}
-
-	return nil
 }
 
 func (o *runCmdOptions) GetIntegrationName(sources []string) (string, error) {

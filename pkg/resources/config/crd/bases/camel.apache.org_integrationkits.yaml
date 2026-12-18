@@ -219,13 +219,8 @@ spec:
                       annotations:
                         additionalProperties:
                           type: string
-                        description: When using `pod` strategy, annotation to use
-                          for the builder pod.
                         type: object
                       baseImage:
-                        description: |-
-                          Specify a base image. In order to have the application working properly it must be a container image which has a Java JDK
-                          installed and ready to use on path (ie `/usr/bin/java`).
                         type: string
                       configuration:
                         description: |-
@@ -238,84 +233,58 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       incrementalImageBuild:
-                        description: Use the incremental image build option, to reuse
-                          existing containers (default `true`)
                         type: boolean
                       limitCPU:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       limitMemory:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       mavenProfiles:
-                        description: 'Deprecated: no longer in use.'
                         items:
                           type: string
                         type: array
                       nodeSelector:
                         additionalProperties:
                           type: string
-                        description: Defines a set of nodes the builder pod is eligible
-                          to be scheduled on, based on labels on the node.
                         type: object
                       orderStrategy:
-                        description: 'Deprecated: no longer in use'
                         type: string
                       platforms:
-                        description: The list of manifest platforms to use to build
-                          a container image (default `linux/amd64`).
                         items:
                           type: string
                         type: array
                       properties:
-                        description: A list of properties to be provided to the build
-                          task
                         items:
                           type: string
                         type: array
                       requestCPU:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       requestMemory:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       strategy:
-                        description: 'Deprecated: no longer in use'
                         type: string
                       tasks:
-                        description: 'Deprecated: no longer in use.'
                         items:
                           type: string
                         type: array
                       tasksFilter:
-                        description: 'Deprecated: no longer in use.'
                         type: string
                       tasksLimitCPU:
-                        description: A list of limit cpu configuration for the specific
-                          task with format `<task-name>:<limit-cpu-conf>`.
                         items:
                           type: string
                         type: array
                       tasksLimitMemory:
-                        description: A list of limit memory configuration for the
-                          specific task with format `<task-name>:<limit-memory-conf>`.
                         items:
                           type: string
                         type: array
                       tasksRequestCPU:
-                        description: A list of request cpu configuration for the specific
-                          task with format `<task-name>:<request-cpu-conf>`.
                         items:
                           type: string
                         type: array
                       tasksRequestMemory:
-                        description: A list of request memory configuration for the
-                          specific task with format `<task-name>:<request-memory-conf>`.
                         items:
                           type: string
                         type: array
                       verbose:
-                        description: 'Deprecated: no longer in use'
                         type: boolean
                     type: object
                   camel:
@@ -332,27 +301,14 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       properties:
-                        description: A list of properties to be provided to the Integration
-                          runtime
                         items:
                           type: string
                         type: array
                       runtimeProvider:
-                        description: The runtime provider to use for the integration.
-                          (Default, plain Quarkus).
-                        enum:
-                        - quarkus
-                        - plain-quarkus
                         type: string
                       runtimeVersion:
-                        description: |-
-                          The runtime version to use for the integration. It overrides the default version set in the Integration Platform.
-                          You can use a fixed version (for example "3.2.3") or a semantic version (for example "3.x") which will try to resolve
-                          to the best matching Catalog existing on the cluster (Default, the one provided by the operator version).
                         type: string
                       skipObservabilityServices:
-                        description: Whether to skip the default Camel Observability
-                          Services dependency
                         type: boolean
                     type: object
                   quarkus:
@@ -362,15 +318,7 @@ spec:
                       NOTE: Compiling to a native executable, requires at least 4GiB of memory, so the Pod running the native build must have enough memory available.
                     properties:
                       buildMode:
-                        description: |-
-                          The Quarkus mode to run: either `jvm` or `native` (default `jvm`).
-                          In case both `jvm` and `native` are specified, two `IntegrationKit` resources are created,
-                          with the `native` kit having precedence over the `jvm` one once ready.
                         items:
-                          description: QuarkusMode is the type of Quarkus build packaging.
-                          enum:
-                          - jvm
-                          - native
                           type: string
                         type: array
                       configuration:
@@ -384,24 +332,11 @@ spec:
                         description: 'Deprecated: no longer in use.'
                         type: boolean
                       nativeBaseImage:
-                        description: The base image to use when running a native build
-                          (default `quay.io/quarkus/quarkus-micro-image:2.0`)
                         type: string
                       nativeBuilderImage:
-                        description: The image containing the tooling required for
-                          a native build (by default it will use the one provided
-                          in the runtime catalog)
                         type: string
                       packageTypes:
-                        description: 'Deprecated: use `build-mode` instead.'
                         items:
-                          description: |-
-                            QuarkusPackageType is the type of Quarkus build packaging.
-
-                            Deprecated: use `QuarkusMode` instead.
-                          enum:
-                          - fast-jar
-                          - native
                           type: string
                         type: array
                     type: object

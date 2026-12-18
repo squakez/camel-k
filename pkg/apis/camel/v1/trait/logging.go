@@ -17,35 +17,17 @@ limitations under the License.
 
 package trait
 
-// WARNING: This trait is no longer in use.
-//
-// The Logging trait is used to configure Integration runtime logging options (such as color and format).
-// The logging backend is provided by Quarkus, whose configuration is documented at https://quarkus.io/guides/logging.
-//
-// The Logging trait was removed: use Quarkus logging properties directly instead.
-//
-// Migration example:
-//
-//	Before: traits.logging.level=DEBUG
-//	After:  -p quarkus.log.level=DEBUG
+// No longer in use.
 //
 // +camel-k:trait=logging.
-// +camel-k:deprecated=2.9.0.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type LoggingTrait struct {
-	Trait `json:",inline" property:",squash"`
-
-	// Colorize the log output
-	Color *bool `json:"color,omitempty" property:"color"`
-	// Logs message format
-	Format string `json:"format,omitempty" property:"format"`
-	// Adjust the logging level (defaults to `INFO`)
-	// +kubebuilder:validation:Enum=FATAL;WARN;INFO;DEBUG;TRACE
-	Level string `json:"level,omitempty" property:"level"`
-	// Output the logs in JSON
-	JSON *bool `json:"json,omitempty" property:"json"`
-	// Enable "pretty printing" of the JSON logs
-	JSONPrettyPrint *bool `json:"jsonPrettyPrint,omitempty" property:"json-pretty-print"`
+type DeprecatedLoggingTrait struct {
+	Trait           `json:",inline" property:",squash"`
+	Color           *bool  `json:"color,omitempty" property:"color"`
+	Format          string `json:"format,omitempty" property:"format"`
+	Level           string `json:"level,omitempty" property:"level"`
+	JSON            *bool  `json:"json,omitempty" property:"json"`
+	JSONPrettyPrint *bool  `json:"jsonPrettyPrint,omitempty" property:"json-pretty-print"`
 }

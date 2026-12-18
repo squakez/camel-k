@@ -19,11 +19,14 @@ package v1
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	corev1 "k8s.io/api/core/v1"
@@ -509,4 +512,98 @@ func ToYamlDSL(flows []Flow) ([]byte, error) {
 	}
 
 	return yamldata, nil
+}
+
+// BuildHash returns the hash of the various configuration that account for a build.
+func (it *Integration) BuildHash() (string, error) {
+	hash := sha256.New()
+
+	// Integration code
+	for _, s := range it.Spec.Sources {
+		if s.Content != "" {
+			if _, err := hash.Write([]byte(s.Content)); err != nil {
+				return "", err
+			}
+		}
+	}
+
+	// Integration flows
+	if len(it.Spec.Flows) > 0 {
+		flows, err := ToYamlDSL(it.Spec.Flows)
+		if err != nil {
+			return "", err
+		}
+		if _, err := hash.Write(flows); err != nil {
+			return "", err
+		}
+	}
+
+	// Integration dependencies
+	for _, item := range it.Spec.Dependencies {
+		if _, err := hash.Write([]byte(item)); err != nil {
+			return "", err
+		}
+	}
+
+	// Git spec
+	if it.Spec.Git != nil {
+		gitSpec := it.Spec.Git.URL + "/" + it.Spec.Git.Secret
+		// appended only when set, in order to keep the digest of the Integrations that do not configure it
+		if it.Spec.Git.Username != "" {
+			gitSpec = gitSpec + "/username:" + it.Spec.Git.Username
+		}
+		switch {
+		case it.Spec.Git.Tag != "":
+			gitSpec = gitSpec + "/" + it.Spec.Git.Tag
+		case it.Spec.Git.Branch != "":
+			gitSpec = gitSpec + "/" + it.Spec.Git.Branch
+		case it.Spec.Git.Commit != "":
+			gitSpec = gitSpec + "/" + it.Spec.Git.Commit
+		}
+		if _, err := hash.Write([]byte(gitSpec)); err != nil {
+			return "", err
+		}
+	}
+
+	if it.Annotations != nil {
+		// Integration profile is relevant
+		if _, err := hash.Write([]byte(it.Annotations[IntegrationProfileAnnotation])); err != nil {
+			return "", err
+		}
+	}
+
+	// Camel spec
+	if it.Spec.Camel != nil {
+		if it.Spec.Camel.RuntimeProvider != nil {
+			if _, err := hash.Write([]byte(*it.Spec.Camel.RuntimeProvider)); err != nil {
+				return "", err
+			}
+		}
+		if it.Spec.Camel.RuntimeVersion != nil {
+			if _, err := hash.Write([]byte(*it.Spec.Camel.RuntimeVersion)); err != nil {
+				return "", err
+			}
+		}
+		if it.Spec.Camel.CoreVersion != nil {
+			if _, err := hash.Write([]byte(*it.Spec.Camel.CoreVersion)); err != nil {
+				return "", err
+			}
+		}
+		if it.Spec.Camel.Properties != nil {
+			for _, p := range it.Spec.Camel.Properties {
+				if _, err := hash.Write([]byte(p)); err != nil {
+					return "", err
+				}
+			}
+		}
+		if it.Spec.Camel.SkipObservabilityServices != nil {
+			if _, err := hash.Write([]byte(strconv.FormatBool(*it.Spec.Camel.SkipObservabilityServices))); err != nil {
+				return "", err
+			}
+		}
+	}
+
+	hashBytes := hash.Sum(nil)
+
+	return hex.EncodeToString(hashBytes)[:12], nil
 }

@@ -19,27 +19,7 @@ package cmd
 
 import (
 	"strings"
-
-	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
-	"github.com/spf13/cobra"
 )
-
-func addDependency(cmd *cobra.Command, it *v1.Integration, dependency string, catalog *camel.RuntimeCatalog) {
-	normalized := camel.NormalizeDependency(dependency)
-	camel.ValidateDependency(catalog, normalized, cmd.ErrOrStderr())
-	it.Spec.AddDependency(normalized)
-}
-
-func createCamelCatalog() (*camel.RuntimeCatalog, error) {
-	// Attempt to reuse existing Camel catalog if one is present
-	catalog, err := camel.DefaultCatalog()
-	if err != nil {
-		return nil, err
-	}
-
-	return catalog, nil
-}
 
 func extractTraitNames(traitProps []string) []string {
 	traitNameProps := make([]string, len(traitProps))

@@ -17,20 +17,13 @@ limitations under the License.
 
 package trait
 
-// WARNING: The OpenAPI trait was deprecated in version 2.5.0 and is no longer active since version 2.9.0.
-//
-// The OpenAPI DSL trait is internally used to allow creating integrations from a OpenAPI specs.
-//
-// WARNING: The Openapi trait is **deprecated** and will removed in future release versions:
-// use Camel REST contract first instead (see Camel core documentation).
+// No longer in use.
 //
 // +camel-k:trait=openapi.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type OpenAPITrait struct {
+type DeprecatedOpenAPITrait struct {
 	PlatformBaseTrait `json:",inline" property:",squash"`
-
-	// The configmaps holding the spec of the OpenAPI (compatible with > 3.0 spec only).
-	Configmaps []string `json:"configmaps,omitempty" property:"configmaps"`
+	Configmaps        []string `json:"configmaps,omitempty" property:"configmaps"`
 }

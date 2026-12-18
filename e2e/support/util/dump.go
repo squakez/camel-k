@@ -109,21 +109,6 @@ func Dump(ctx context.Context, c client.Client, ns string, t *testing.T) error {
 		t.Logf("could not read IntegrationKits: %v\n", err.Error())
 	}
 
-	// Builds
-	builds, err := camelClient.CamelV1().Builds(ns).List(ctx, metav1.ListOptions{})
-	if err == nil {
-		t.Logf("Found %d builds:\n", len(builds.Items))
-		for _, build := range builds.Items {
-			data, err := kubernetes.ToYAMLNoManagedFields(&build)
-			if err != nil {
-				return err
-			}
-			t.Logf("---\n%s\n---\n", string(data))
-		}
-	} else {
-		t.Logf("could not read Builds: %v\n", err.Error())
-	}
-
 	// Configmaps
 	cms, err := c.CoreV1().ConfigMaps(ns).List(ctx, metav1.ListOptions{})
 	if err == nil {
@@ -239,23 +224,6 @@ func Dump(ctx context.Context, c client.Client, ns string, t *testing.T) error {
 	} else {
 		t.Logf("could not read IntegrationProfiles: %v\n", err.Error())
 	}
-
-	// CamelCatalogs
-	// We may enable if debugging some particular issue, otherwise this is adding too much info
-	// cats, err := camelClient.CamelV1().CamelCatalogs(ns).List(ctx, metav1.ListOptions{})
-	// if err == nil {
-	// 	t.Logf("Found %d catalogs:\n", len(cats.Items))
-	// 	for _, c := range cats.Items {
-	// 		ref := c
-	// 		cdata, err := kubernetes.ToYAMLNoManagedFields(&ref)
-	// 		if err != nil {
-	// 			return err
-	// 		}
-	// 		t.Logf("---\n%s\n---\n", string(cdata))
-	// 	}
-	// } else {
-	// 	t.Logf("could not read CamelCatalogs: %v\n", err.Error())
-	// }
 
 	// Services
 	svcs, err := c.CoreV1().Services(ns).List(ctx, metav1.ListOptions{})

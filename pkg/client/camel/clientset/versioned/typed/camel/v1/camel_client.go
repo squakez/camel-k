@@ -29,8 +29,8 @@ import (
 
 type CamelV1Interface interface {
 	RESTClient() rest.Interface
-	BuildsGetter
-	CamelCatalogsGetter
+	DeprecatedBuildsGetter
+	DeprecatedCamelCatalogsGetter
 	IntegrationsGetter
 	IntegrationKitsGetter
 	IntegrationPlatformsGetter
@@ -44,12 +44,12 @@ type CamelV1Client struct {
 	restClient rest.Interface
 }
 
-func (c *CamelV1Client) Builds(namespace string) BuildInterface {
-	return newBuilds(c, namespace)
+func (c *CamelV1Client) DeprecatedBuilds(namespace string) DeprecatedBuildInterface {
+	return newDeprecatedBuilds(c, namespace)
 }
 
-func (c *CamelV1Client) CamelCatalogs(namespace string) CamelCatalogInterface {
-	return newCamelCatalogs(c, namespace)
+func (c *CamelV1Client) DeprecatedCamelCatalogs(namespace string) DeprecatedCamelCatalogInterface {
+	return newDeprecatedCamelCatalogs(c, namespace)
 }
 
 func (c *CamelV1Client) Integrations(namespace string) IntegrationInterface {

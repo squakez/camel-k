@@ -27,9 +27,10 @@ import (
 
 // BuildSpec defines the list of tasks to be execute for a Build. From Camel K version 2, it would be more appropriate
 // to think it as pipeline.
-type BuildSpec struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedBuildSpec struct {
 	// The sequence of tasks (pipeline) to be performed.
-	Tasks []Task `json:"tasks,omitempty"`
+	Tasks []DeprecatedTask `json:"tasks,omitempty"`
 	// The configuration that should be used to perform the Build.
 	//
 	// Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
@@ -55,7 +56,8 @@ type BuildSpec struct {
 }
 
 // Task represents the abstract task. Only one of the task should be configured to represent the specific task chosen.
-type Task struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedTask struct {
 	// Application building
 
 	// a BuilderTask, used to generate and build the project
@@ -238,7 +240,8 @@ type UserTask struct {
 }
 
 // BuildStatus defines the observed state of Build.
-type BuildStatus struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedBuildStatus struct {
 	// ObservedGeneration is the most recent generation observed for this Build.
 	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
 	// describes the phase
@@ -316,24 +319,27 @@ const (
 // Change format to 'duration' when CRD uses OpenAPI spec v3 (https://github.com/OAI/OpenAPI-Specification/issues/845)
 // +kubebuilder:printcolumn:name="Duration",type=string,JSONPath=`.status.duration`,description="The build last execution duration"
 // +kubebuilder:printcolumn:name="Attempts",type=integer,JSONPath=`.status.failure.recovery.attempt`,description="The number of execution attempts"
+// +kubebuilder:deprecatedversion:warning="Build resource is deprecated; it is not used in v3 operators."
 
 // Build is the Schema for the builds API.
-type Build struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedBuild struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 
-	Spec   BuildSpec   `json:"spec,omitempty"`
-	Status BuildStatus `json:"status,omitempty"`
+	Spec   DeprecatedBuildSpec   `json:"spec,omitempty"`
+	Status DeprecatedBuildStatus `json:"status,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 
 // BuildList contains a list of Build.
-type BuildList struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedBuildList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 
-	Items []Build `json:"items"`
+	Items []DeprecatedBuild `json:"items"`
 }
 
 // BuildCondition describes the state of a resource at a certain point.

@@ -28,7 +28,6 @@ import (
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	"github.com/apache/camel-k/v2/pkg/internal"
 	"github.com/apache/camel-k/v2/pkg/trait"
-	"github.com/apache/camel-k/v2/pkg/util/defaults"
 	"k8s.io/utils/ptr"
 
 	"github.com/spf13/cobra"
@@ -64,9 +63,7 @@ func initializeRunCmdOptions(t *testing.T) (*runCmdOptions, *cobra.Command, Root
 
 func initializeRunCmdOptionsWithOutput(t *testing.T) (*runCmdOptions, *cobra.Command, RootCmdOptions) {
 	t.Helper()
-	c := v1.NewCamelCatalog("default", defaults.DefaultRuntimeVersion)
-	c.Spec = v1.CamelCatalogSpec{Runtime: v1.RuntimeSpec{Provider: v1.RuntimeProviderPlainQuarkus, Version: defaults.DefaultRuntimeVersion}}
-	fakeClient, _ := internal.NewFakeClient(&c)
+	fakeClient, _ := internal.NewFakeClient()
 
 	options, rootCmd := kamelTestPreAddCommandInitWithClient(fakeClient)
 	runCmdOptions := addTestRunCmdWithOutput(*options, rootCmd)

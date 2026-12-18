@@ -17,31 +17,14 @@ limitations under the License.
 
 package trait
 
-// WARNING: The Prometheus trait is **deprecated** and will removed in future release versions:
-// use Camel Monitor operator (https://camel-tooling.github.io/camel-dashboard/docs/installation-guide/advanced/operator/) instead.
-//
-// The Prometheus trait configures a Prometheus-compatible endpoint. It also creates a `PodMonitor` resource,
-// so that the endpoint can be scraped automatically, when using the Prometheus operator.
-//
-// The metrics are exposed using Micrometer Metrics.
-//
-// WARNING: The creation of the `PodMonitor` resource requires the https://github.com/coreos/prometheus-operator[Prometheus Operator]
-// custom resource definition to be installed.
-// You can set `pod-monitor` to `false` for the Prometheus trait to work without the Prometheus Operator.
-//
-// WARNING: By default the metrics API is not available in JSON
-//
-// The Prometheus trait is disabled by default.
+// No longer in use.
 //
 // +camel-k:trait=prometheus.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type PrometheusTrait struct {
-	Trait `json:",inline" property:",squash"`
-
-	// Whether a `PodMonitor` resource is created (default `true`).
-	PodMonitor *bool `json:"podMonitor,omitempty" property:"pod-monitor"`
-	// The `PodMonitor` resource labels, applicable when `pod-monitor` is `true`.
+type DeprecatedPrometheusTrait struct {
+	Trait            `json:",inline" property:",squash"`
+	PodMonitor       *bool    `json:"podMonitor,omitempty" property:"pod-monitor"`
 	PodMonitorLabels []string `json:"podMonitorLabels,omitempty" property:"pod-monitor-labels"`
 }

@@ -39,12 +39,6 @@ func ExtractKamelet(uri string) string {
 	return ""
 }
 
-func AddKamelet(meta *Metadata, content string) {
-	if maybeKamelet := ExtractKamelet(content); maybeKamelet != "" {
-		meta.Kamelets = append(meta.Kamelets, maybeKamelet)
-	}
-}
-
 // getKameletParam parses the URI and return the query parameter or an empty value if not found.
 func getKameletParam(uri, param string) string {
 	parsedURL, err := url.Parse(uri)

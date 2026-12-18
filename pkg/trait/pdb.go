@@ -63,7 +63,7 @@ func (t *pdbTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
 		return false, nil, errors.New("both minAvailable and maxUnavailable can't be set simultaneously")
 	}
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *pdbTrait) Apply(e *Environment) error {

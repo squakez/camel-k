@@ -83,11 +83,6 @@ func TestKnativeService(t *testing.T) {
 							Enabled: ptr.To(true),
 						},
 					},
-					Camel: &traitv1.CamelTrait{
-						Properties: []string{
-							"my-property=my-property-value",
-						},
-					},
 					Mount: &traitv1.MountTrait{
 						Configs: []string{
 							"configmap:my-cm", "secret:my-secret",

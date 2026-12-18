@@ -19,7 +19,6 @@ package trait
 
 import (
 	"fmt"
-	"path"
 	"path/filepath"
 	"strings"
 
@@ -27,21 +26,25 @@ import (
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 
-	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	serving "github.com/apache/camel-k/v2/pkg/apis/duck/knative/serving/v1"
-	"github.com/apache/camel-k/v2/pkg/util/boolean"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
 	"github.com/apache/camel-k/v2/pkg/util/io"
-	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
-	"github.com/apache/camel-k/v2/pkg/util/log"
-	"github.com/apache/camel-k/v2/pkg/util/property"
 	utilResource "github.com/apache/camel-k/v2/pkg/util/resource"
 )
 
 const (
 	mountTraitID    = "mount"
 	mountTraitOrder = 1620
+)
+
+var (
+	BasePath                     = "/etc/camel"
+	ConfDPath                    = filepath.Join(BasePath, "conf.d")
+	ResourcesDPath               = filepath.Join(BasePath, "resources.d")
+	ResourcesConfigmapsMountPath = filepath.Join(ResourcesDPath, "_configmaps")
+	ResourcesSecretsMountPath    = filepath.Join(ResourcesDPath, "_secrets")
+	ConfigConfigmapsMountPath    = filepath.Join(ConfDPath, "_configmaps")
+	ConfigSecretsMountPath       = filepath.Join(ConfDPath, "_secrets")
 )
 
 type mountTrait struct {
@@ -57,9 +60,6 @@ func newMountTrait() Trait {
 }
 
 func (t *mountTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil || !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
 	// Validate resources and pvcs
 	for _, c := range t.Configs {
 		if !strings.HasPrefix(c, "configmap:") && !strings.HasPrefix(c, "secret:") {
@@ -126,13 +126,6 @@ func (t *mountTrait) Apply(e *Environment) error {
 		err := t.configureVolumesAndMounts(e, volumes, &container.VolumeMounts, initContainers)
 		if err != nil {
 			return err
-		}
-		// Here we configure the application.properties
-		t.addSourcesProperties(e)
-		if props, err := t.computeApplicationProperties(e); err != nil {
-			return err
-		} else if props != nil {
-			e.Resources.Add(props)
 		}
 		// Volumes declared in the Integration resources (including the application.properties Configmap)
 		t.configureCamelVolumesAndMounts(e, volumes, &container.VolumeMounts)
@@ -242,79 +235,10 @@ func (t *mountTrait) configureVolumesAndMounts(
 	return nil
 }
 
-// configureCamelVolumesAndMounts is in charge to mount volumes and mounts coming from Camel configuration
-// (ie, sources, properties, kamelets, etcetera).
+// configureCamelVolumesAndMounts is in charge to mount volumes and mounts coming from Camel configuration.
 func (t *mountTrait) configureCamelVolumesAndMounts(e *Environment, vols *[]corev1.Volume, mnts *[]corev1.VolumeMount) {
-	// Sources index
-	idx := 0
-	// Configmap index (may differ as generated sources can have a different name)
-	cmx := 0
-	for _, s := range e.Integration.AllSources() {
-		// We don't process routes embedded (native) or Kamelets
-		if e.isEmbedded(s) || s.IsGeneratedFromKamelet() {
-			continue
-		}
-		// Routes are copied under /etc/camel/sources and discovered by the runtime accordingly
-		cmName := fmt.Sprintf("%s-source-%03d", e.Integration.Name, cmx)
-		if s.ContentRef != "" {
-			cmName = s.ContentRef
-		}
-		cmKey := "content"
-		if s.ContentKey != "" {
-			cmKey = s.ContentKey
-		}
-		resName := strings.TrimPrefix(s.Name, "/")
-		refName := fmt.Sprintf("i-source-%03d", idx)
-		resPath := filepath.Join(camel.SourcesMountPath, resName)
-		vol := getVolume(refName, "configmap", cmName, cmKey, resName)
-		mnt := getMount(refName, resPath, resName, true)
-
-		*vols = append(*vols, *vol)
-		*mnts = append(*mnts, *mnt)
-		idx++
-		if s.ContentRef == "" {
-			cmx++
-		}
-	}
-	// Resources (likely application properties or kamelets)
-	if e.Resources != nil {
-		e.Resources.VisitConfigMap(func(configMap *corev1.ConfigMap) {
-			switch configMap.Labels[kubernetes.ConfigMapTypeLabel] {
-			case CamelPropertiesType:
-				// Camel properties
-				propertiesType := configMap.Labels["camel.apache.org/properties.type"]
-				resName := propertiesType + ".properties"
-
-				var mountPath string
-				switch propertiesType {
-				case "application":
-					mountPath = filepath.Join(camel.BasePath, resName)
-				case "user":
-					mountPath = filepath.Join(camel.ConfDPath, resName)
-				}
-
-				if propertiesType != "" {
-					refName := propertiesType + "-properties"
-					vol := getVolume(refName, "configmap", configMap.Name, "application.properties", resName)
-					mnt := getMount(refName, mountPath, resName, true)
-
-					*vols = append(*vols, *vol)
-					*mnts = append(*mnts, *mnt)
-				} else {
-					log.WithValues("Function", "trait.configureVolumesAndMounts").Infof("Warning: could not determine camel properties type %s", propertiesType)
-				}
-			case KameletBundleType:
-				// Kamelets bundle configmap
-				kameletMountPoint := configMap.Annotations[kameletMountPointAnnotation]
-				refName := KameletBundleType
-				vol := getVolume(refName, "configmap", configMap.Name, "", "")
-				mnt := getMount(refName, kameletMountPoint, "", true)
-
-				*vols = append(*vols, *vol)
-				*mnts = append(*mnts, *mnt)
-			}
-		})
-	}
+	// TODO rework this
+	// probably we wont to create a configmap after environment application properties
 }
 
 // mountResources mounts resources individually by default. When projected volumes are enabled,
@@ -468,88 +392,22 @@ func (t *mountTrait) mountResource(vols *[]corev1.Volume, mnts *[]corev1.VolumeM
 	return mnt.MountPath
 }
 
-// computeApplicationProperties is in charge to configure the configmap containing Camel application.properties.
-func (t *mountTrait) computeApplicationProperties(e *Environment) (*corev1.ConfigMap, error) {
-	// application properties
-	applicationProperties, err := property.EncodePropertyFile(e.ApplicationProperties)
-	if err != nil {
-		return nil, fmt.Errorf("could not compute application properties: %w", err)
+func getMountPoint(resourceName string, mountPoint string, storagetype, resourceType string) string {
+	if mountPoint != "" {
+		return mountPoint
 	}
-
-	if applicationProperties != "" {
-		return &corev1.ConfigMap{
-			Kind:       "ConfigMap",
-			APIVersion: "v1",
-			Name:       e.Integration.Name + "-application-properties",
-			Namespace:  e.Integration.Namespace,
-			Labels: map[string]string{
-				v1.IntegrationLabel:                e.Integration.Name,
-				"camel.apache.org/properties.type": "application",
-				kubernetes.ConfigMapTypeLabel:      CamelPropertiesType,
-			},
-			Data: map[string]string{
-				"application.properties": applicationProperties,
-			},
-		}, nil
-	}
-
-	return nil, nil
-}
-
-// addSourcesProperties is in charge to add the sources in the application.properties required by Camel K Runtime.
-//
-//nolint:nestif
-func (t *mountTrait) addSourcesProperties(e *Environment) {
-	if e.ApplicationProperties == nil {
-		e.ApplicationProperties = make(map[string]string)
-	}
-	if e.CamelCatalog.GetRuntimeProvider() == v1.RuntimeProviderPlainQuarkus {
-		sourceLocationEnabled := false
-		for _, s := range e.Integration.AllSources() {
-			// We don't process routes embedded (native) or Kamelets
-			if e.isEmbedded(s) || s.IsGeneratedFromKamelet() {
-				continue
-			}
-			sourceLocationEnabled = true
-
-			break
+	if resourceType == "data" {
+		defaultResourceMountPoint := ResourcesConfigmapsMountPath
+		if storagetype == secretStorageType {
+			defaultResourceMountPoint = ResourcesSecretsMountPath
 		}
-		if sourceLocationEnabled {
-			e.ApplicationProperties["camel.main.source-location-enabled"] = boolean.TrueString
-			e.ApplicationProperties["camel.main.routes-include-pattern"] = fmt.Sprintf("file:%s/**", camel.SourcesMountPath)
-		}
-	} else {
-		idx := 0
-		for _, s := range e.Integration.AllSources() {
-			// We don't process routes embedded (native) or Kamelets
-			if e.isEmbedded(s) || s.IsGeneratedFromKamelet() {
-				continue
-			}
-			srcName := strings.TrimPrefix(filepath.ToSlash(s.Name), "/")
-			src := "file:" + path.Join(filepath.ToSlash(camel.SourcesMountPath), srcName)
-			e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].location", idx)] = src
 
-			simpleName := srcName
-			if strings.Contains(srcName, ".") {
-				simpleName = srcName[0:strings.Index(srcName, ".")]
-			}
-			e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].name", idx)] = simpleName
-
-			for pid, p := range s.PropertyNames {
-				e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].property-names[%d]", idx, pid)] = p
-			}
-
-			if s.Type != "" {
-				e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].type", idx)] = string(s.Type)
-			}
-			if s.InferLanguage() != "" {
-				e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].language", idx)] = string(s.InferLanguage())
-			}
-			if s.Loader != "" {
-				e.ApplicationProperties[fmt.Sprintf("camel.k.sources[%d].loader", idx)] = s.Loader
-			}
-
-			idx++
-		}
+		return filepath.Join(defaultResourceMountPoint, resourceName)
 	}
+	defaultMountPoint := ConfigConfigmapsMountPath
+	if storagetype == secretStorageType {
+		defaultMountPoint = ConfigSecretsMountPath
+	}
+
+	return filepath.Join(defaultMountPoint, resourceName)
 }

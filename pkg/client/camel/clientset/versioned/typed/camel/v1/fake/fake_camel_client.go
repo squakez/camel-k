@@ -29,12 +29,12 @@ type FakeCamelV1 struct {
 	*testing.Fake
 }
 
-func (c *FakeCamelV1) Builds(namespace string) v1.BuildInterface {
-	return newFakeBuilds(c, namespace)
+func (c *FakeCamelV1) DeprecatedBuilds(namespace string) v1.DeprecatedBuildInterface {
+	return newFakeDeprecatedBuilds(c, namespace)
 }
 
-func (c *FakeCamelV1) CamelCatalogs(namespace string) v1.CamelCatalogInterface {
-	return newFakeCamelCatalogs(c, namespace)
+func (c *FakeCamelV1) DeprecatedCamelCatalogs(namespace string) v1.DeprecatedCamelCatalogInterface {
+	return newFakeDeprecatedCamelCatalogs(c, namespace)
 }
 
 func (c *FakeCamelV1) Integrations(namespace string) v1.IntegrationInterface {

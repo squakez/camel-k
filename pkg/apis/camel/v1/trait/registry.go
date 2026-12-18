@@ -17,15 +17,12 @@ limitations under the License.
 
 package trait
 
-// WARNING: The Registry trait was deprecated in version 2.2.0 and is no longer active since version 2.5.0.
-//
-// The Registry trait sets up Maven to use the Image registry
-// as a Maven repository.
+// No longer in use.
 //
 // +camel-k:trait=registry.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type RegistryTrait struct {
+type DeprecatedRegistryTrait struct {
 	Trait `json:",inline" property:",squash"`
 }

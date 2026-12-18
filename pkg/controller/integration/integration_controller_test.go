@@ -31,23 +31,18 @@ import (
 
 func TestActions(t *testing.T) {
 	base := []Action{
-		NewInitializeAction(),
-		NewBuildAction(),
-		newBuildKitAction(),
-		NewBuildCompleteAction(),
+		NewIntegrationBuildMonitor(),
+		NewIntegrationDeployMonitor(),
 	}
 	reconciler := reconcileIntegration{
 		baseActions: append(append([]Action{}, base...), NewMonitorAction(false)),
 	}
 
 	actions := reconciler.baseActions
-	require.Len(t, actions, 5)
+	require.Len(t, actions, 2)
 
-	assert.IsType(t, &initializeAction{}, actions[0])
-	assert.IsType(t, &buildAction{}, actions[1])
-	assert.IsType(t, &buildKitAction{}, actions[2])
-	assert.IsType(t, &buildCompleteAction{}, actions[3])
-	assert.IsType(t, &monitorAction{}, actions[4])
+	assert.IsType(t, &integrationBuildMonitor{}, actions[0])
+	assert.IsType(t, &integrationDeployMonitor{}, actions[1])
 }
 
 func TestIsIntegrationUpdated(t *testing.T) {

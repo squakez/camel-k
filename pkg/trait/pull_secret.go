@@ -40,12 +40,7 @@ func newPullSecretTrait() Trait {
 }
 
 func (t *pullSecretTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	var condition *TraitCondition
-	if e.Integration == nil || !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
-	return t.SecretName != "", condition, nil
+	return t.SecretName != "", nil, nil
 }
 
 func (t *pullSecretTrait) Apply(e *Environment) error {

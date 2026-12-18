@@ -32,6 +32,10 @@ import (
 type IntegrationStatusApplyConfiguration struct {
 	// ObservedGeneration is the most recent generation observed for this Integration.
 	ObservedGeneration *int64 `json:"observedGeneration,omitempty"`
+	// the last build ref
+	Build *IntegrationStatusBuildApplyConfiguration `json:"build,omitempty"`
+	// the actual build ref deployed
+	Deploy *IntegrationStatusDeploymentApplyConfiguration `json:"deploy,omitempty"`
 	// the actual phase
 	Phase *camelv1.IntegrationPhase `json:"phase,omitempty"`
 	// the digest calculated for this Integration
@@ -91,6 +95,22 @@ func IntegrationStatus() *IntegrationStatusApplyConfiguration {
 // If called multiple times, the ObservedGeneration field is set to the value of the last call.
 func (b *IntegrationStatusApplyConfiguration) WithObservedGeneration(value int64) *IntegrationStatusApplyConfiguration {
 	b.ObservedGeneration = &value
+	return b
+}
+
+// WithBuild sets the Build field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Build field is set to the value of the last call.
+func (b *IntegrationStatusApplyConfiguration) WithBuild(value *IntegrationStatusBuildApplyConfiguration) *IntegrationStatusApplyConfiguration {
+	b.Build = value
+	return b
+}
+
+// WithDeploy sets the Deploy field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Deploy field is set to the value of the last call.
+func (b *IntegrationStatusApplyConfiguration) WithDeploy(value *IntegrationStatusDeploymentApplyConfiguration) *IntegrationStatusApplyConfiguration {
+	b.Deploy = value
 	return b
 }
 

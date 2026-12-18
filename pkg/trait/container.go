@@ -19,7 +19,7 @@ package trait
 
 import (
 	"fmt"
-	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -33,7 +33,6 @@ import (
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	serving "github.com/apache/camel-k/v2/pkg/apis/duck/knative/serving/v1"
 	"github.com/apache/camel-k/v2/pkg/util"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
 	"github.com/apache/camel-k/v2/pkg/util/digest"
 	"github.com/apache/camel-k/v2/pkg/util/envvar"
 	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
@@ -59,6 +58,8 @@ const (
 	defaultContainerLimitMemory    = "512Mi"
 )
 
+var commandsRegexp = regexp.MustCompile(`"[^"]+"|[\w/-]+`)
+
 type containerTrait struct {
 	BasePlatformTrait
 	traitv1.ContainerTrait `property:",squash"`
@@ -82,10 +83,6 @@ func newContainerTrait() Trait {
 
 func (t *containerTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
 	if e.Integration == nil {
-		return false, nil, nil
-	}
-
-	if !e.IntegrationInPhase(v1.IntegrationPhaseInitialization) && !e.IntegrationInRunningPhases() {
 		return false, nil, nil
 	}
 
@@ -154,8 +151,6 @@ func (t *containerTrait) configureContainer(e *Environment) error {
 		envvar.SetVal(&container.Env, env.Name, env.Value)
 	}
 	envvar.SetVal(&container.Env, digest.IntegrationDigestEnvVar, e.Integration.Status.Digest)
-	envvar.SetVal(&container.Env, "CAMEL_K_CONF", filepath.Join(camel.BasePath, "application.properties"))
-	envvar.SetVal(&container.Env, "CAMEL_K_CONF_D", camel.ConfDPath)
 
 	var containers *[]corev1.Container
 	visited := false
@@ -466,4 +461,21 @@ func (t *containerTrait) getLimitMemory() string {
 	}
 
 	return t.LimitMemory
+}
+
+// we may get a command in the following format `/bin/bash -c "ls && echo 'hello'`
+// which should provide a string with {"/bin/bash", "-c", "ls && echo 'hello'"}.
+// if however we have a command which is not quoted, then we leave it the way it is.
+func splitContainerCommand(command string) []string {
+	if !strings.Contains(command, "\"") {
+		// No quotes, then, splits all commands found
+		return strings.Split(command, " ")
+	}
+	matches := commandsRegexp.FindAllString(command, -1)
+	removeQuotes := make([]string, 0, len(matches))
+	for _, m := range matches {
+		removeQuotes = append(removeQuotes, strings.ReplaceAll(m, "\"", ""))
+	}
+
+	return removeQuotes
 }

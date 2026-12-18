@@ -24,10 +24,10 @@ PROJECT_PATH := $(patsubst %/,%,$(dir $(MKFILE_PATH)))
 LOCALBIN := $(PROJECT_PATH)/bin
 
 VERSIONFILE := pkg/util/defaults/defaults.go
-VERSION ?= 2.13.0-SNAPSHOT
+VERSION ?= 3.0.0-SNAPSHOT
 LAST_RELEASED_IMAGE_NAME := camel-k-operator
 LAST_RELEASED_VERSION ?= 2.12.0
-DEFAULT_RUNTIME_PROVIDER := plain-quarkus
+DEFAULT_RUNTIME_PROVIDER := quarkus
 DEFAULT_RUNTIME_VERSION := 4.0.2
 # The last camel-k-runtime catalog
 # we keep using it until we support the CamelCatalog CR
@@ -236,7 +236,7 @@ codegen-tools-install:
 	go install k8s.io/code-generator/cmd/informer-gen@$(CODEGEN_VERSION)
 	go install sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_GEN_VERSION)
 
-build: codegen test build-kamel build-compile-integration-tests
+build: codegen test build-cmds build-compile-integration-tests
 
 do-build:
 ifeq ($(DO_TEST_PREBUILD),true)
@@ -385,19 +385,39 @@ test-cert-manager: gotestfmt-install
 test-quarkus-native: gotestfmt-install
 	go test -timeout 180m -v ./e2e/native -tags=integration $(GOTESTFMT)
 
-build-kamel:
+build-kamel: build-cmds
+
+build-cmds:
 	@echo "####### Building kamel CLI for linux/$(IMAGE_ARCH) architecture..."
 	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/kamel-$(IMAGE_ARCH) ./cmd/kamel/*.go
 	# Symbolic link to a local CLI
 	ln -sf build/_output/bin/kamel-$(IMAGE_ARCH) ./kamel
+	@echo "####### Building jib-profiler CLI for linux/$(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./pkg/cmd/jib-profiler/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./jib-profiler
+	@echo "####### Building git-clone CLI for linux/$(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOOS=linux GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/git-clone-$(IMAGE_ARCH) ./pkg/cmd/git-clone/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/git-clone-$(IMAGE_ARCH) ./git-clone
 
-build-kamel-platform:
+build-kamel-platform: build-cmds-platform
+
+build-cmds-platform:
 # Perform only when running on OS other than linux
 ifneq ($(shell uname -s 2>/dev/null || echo Unknown),Linux)
 	@echo "####### Building platform specific kamel CLI for $(IMAGE_ARCH) architecture..."
 	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/kamel-$(IMAGE_ARCH) ./cmd/kamel/*.go
 	# Symbolic link to a local CLI
 	ln -sf build/_output/bin/kamel-$(IMAGE_ARCH) ./kamel
+	@echo "####### Building platform specific jib-profiler CLI for $(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./pkg/cmd/jib-profiler/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/jib-profiler-$(IMAGE_ARCH) ./jib-profiler
+	@echo "####### Building platform specific git-clone CLI for $(IMAGE_ARCH) architecture..."
+	CGO_ENABLED=0 GOARCH=$(IMAGE_ARCH) go build $(GOFLAGS) -o build/_output/bin/git-clone-$(IMAGE_ARCH) ./pkg/cmd/git-clone/*.go
+	# Symbolic link to a local CLI
+	ln -sf build/_output/bin/git-clone-$(IMAGE_ARCH) ./git-clone
 endif
 
 build-compile-integration-tests:
@@ -417,6 +437,8 @@ clean:
 	GO111MODULE=off go clean
 	rm -f camel-k
 	rm -f kamel
+	rm -f jib-profiler
+	rm -f git-clone
 	rm -f *.test
 	rm -rf $(LOCALBIN)
 	rm -rf build/_maven_output
@@ -476,7 +498,7 @@ endif
 
 DOCKER_TAG := $(CUSTOM_IMAGE):$(CUSTOM_VERSION)-$(BASE_IMAGE_VERSION)-$(IMAGE_ARCH)
 
-images: build image-build build-kamel-platform
+images: build image-build build-cmds-platform
 
 image-build:
 	@echo "####### Building Camel K operator jdk $(BASE_IMAGE_VERSION) arch $(IMAGE_ARCH) container image..."

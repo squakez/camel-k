@@ -185,8 +185,8 @@ func TestIntegrationAndPipeSameTraits(t *testing.T) {
 	pipe := &v1.Pipe{
 		Spec: v1.PipeSpec{
 			Traits: &v1.Traits{
-				Camel: &traitv1.CamelTrait{
-					RuntimeVersion: "1.2.3",
+				Container: &traitv1.ContainerTrait{
+					Name: "my-name",
 				},
 			},
 		},
@@ -195,8 +195,8 @@ func TestIntegrationAndPipeSameTraits(t *testing.T) {
 	integration := &v1.Integration{
 		Spec: v1.IntegrationSpec{
 			Traits: v1.Traits{
-				Camel: &traitv1.CamelTrait{
-					RuntimeVersion: "1.2.3",
+				Container: &traitv1.ContainerTrait{
+					Name: "my-name",
 				},
 			},
 		},
@@ -211,18 +211,16 @@ func TestMergePlatformTraitsIntegrationPriority(t *testing.T) {
 	integration := &v1.Integration{
 		Spec: v1.IntegrationSpec{
 			Traits: v1.Traits{
-				Camel: &traitv1.CamelTrait{
-					Properties:     []string{"hello=world"},
-					RuntimeVersion: "0.0.0",
+				Container: &traitv1.ContainerTrait{
+					Name: "my-name",
 				},
 			},
 		},
 	}
 
 	expectedOptions := Options{
-		"camel": {
-			"properties":     []any{"hello=world"},
-			"runtimeVersion": "0.0.0",
+		"container": {
+			"name": "my-name",
 		},
 	}
 
@@ -235,8 +233,8 @@ func TestMergeIntegrationProfileTraits(t *testing.T) {
 	integration := &v1.Integration{
 		Spec: v1.IntegrationSpec{
 			Traits: v1.Traits{
-				Camel: &traitv1.CamelTrait{
-					Properties: []string{"hello=world"},
+				Container: &traitv1.ContainerTrait{
+					Image: "my-img",
 				},
 			},
 		},
@@ -244,8 +242,8 @@ func TestMergeIntegrationProfileTraits(t *testing.T) {
 	profile := &v1.IntegrationProfile{
 		Spec: v1.IntegrationProfileSpec{
 			Traits: v1.Traits{
-				Camel: &traitv1.CamelTrait{
-					RuntimeVersion: "1.2.3",
+				Container: &traitv1.ContainerTrait{
+					Name: "my-name",
 				},
 			},
 		},
@@ -253,8 +251,8 @@ func TestMergeIntegrationProfileTraits(t *testing.T) {
 
 	expectedOptions := Options{
 		"camel": {
-			"properties":     []any{"hello=world"},
-			"runtimeVersion": "1.2.3",
+			"image": "my-img",
+			"name":  "my-name",
 		},
 	}
 

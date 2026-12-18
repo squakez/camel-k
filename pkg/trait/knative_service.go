@@ -29,7 +29,6 @@ import (
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	serving "github.com/apache/camel-k/v2/pkg/apis/duck/knative/serving/v1"
-	"github.com/apache/camel-k/v2/pkg/metadata"
 	"github.com/apache/camel-k/v2/pkg/util/boolean"
 	"github.com/apache/camel-k/v2/pkg/util/knative"
 	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
@@ -66,10 +65,6 @@ func newKnativeServiceTrait() Trait {
 }
 
 func (t *knativeServiceTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil || !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
 	if e.Resources.GetDeploymentForIntegration(e.Integration) != nil {
 		// A controller is already present for the integration
 		return false, nil, nil
@@ -127,18 +122,6 @@ func (t *knativeServiceTrait) SelectControllerStrategy(e *Environment) (*Control
 
 	controllerStrategy := ControllerStrategyKnativeService
 	if ptr.Deref(t.Enabled, false) {
-		return &controllerStrategy, nil
-	}
-
-	hasKnativeEndpoints, err := e.ConsumeMeta(false, func(meta metadata.IntegrationMetadata) bool {
-		return meta.ExposesHTTPServices || meta.PassiveEndpoints
-	})
-	if err != nil {
-		return nil, err
-	}
-	if hasKnativeEndpoints && ptr.Deref(t.Enabled, false) {
-		controllerStrategy := ControllerStrategyKnativeService
-
 		return &controllerStrategy, nil
 	}
 

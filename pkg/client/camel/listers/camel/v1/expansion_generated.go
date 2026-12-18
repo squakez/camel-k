@@ -19,21 +19,21 @@ limitations under the License.
 
 package v1
 
-// BuildListerExpansion allows custom methods to be added to
-// BuildLister.
-type BuildListerExpansion interface{}
+// DeprecatedBuildListerExpansion allows custom methods to be added to
+// DeprecatedBuildLister.
+type DeprecatedBuildListerExpansion interface{}
 
-// BuildNamespaceListerExpansion allows custom methods to be added to
-// BuildNamespaceLister.
-type BuildNamespaceListerExpansion interface{}
+// DeprecatedBuildNamespaceListerExpansion allows custom methods to be added to
+// DeprecatedBuildNamespaceLister.
+type DeprecatedBuildNamespaceListerExpansion interface{}
 
-// CamelCatalogListerExpansion allows custom methods to be added to
-// CamelCatalogLister.
-type CamelCatalogListerExpansion interface{}
+// DeprecatedCamelCatalogListerExpansion allows custom methods to be added to
+// DeprecatedCamelCatalogLister.
+type DeprecatedCamelCatalogListerExpansion interface{}
 
-// CamelCatalogNamespaceListerExpansion allows custom methods to be added to
-// CamelCatalogNamespaceLister.
-type CamelCatalogNamespaceListerExpansion interface{}
+// DeprecatedCamelCatalogNamespaceListerExpansion allows custom methods to be added to
+// DeprecatedCamelCatalogNamespaceLister.
+type DeprecatedCamelCatalogNamespaceListerExpansion interface{}
 
 // IntegrationListerExpansion allows custom methods to be added to
 // IntegrationLister.

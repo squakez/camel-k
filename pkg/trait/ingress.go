@@ -53,14 +53,6 @@ func newIngressTrait() Trait {
 }
 
 func (t *ingressTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil {
-		return false, nil, nil
-	}
-
-	if !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
 	if !ptr.Deref(t.Enabled, true) {
 		return false, NewIntegrationCondition(
 			"Ingress",

@@ -40,30 +40,34 @@ const (
 // +kubebuilder:printcolumn:name="Runtime Version",type=string,JSONPath=`.spec.runtime.version`,description="The Runtime version"
 // +kubebuilder:printcolumn:name="Runtime Camel Version",type=string,JSONPath=`.spec.runtime.metadata.camel\.version`,description="The Camel version"
 // +kubebuilder:printcolumn:name="Phase",type=string,JSONPath=`.status.phase`,description="The catalog phase"
+// +kubebuilder:deprecatedversion:warning="CamelCatalog resource is deprecated; it is not used in v3 operators."
 
 // CamelCatalog represents the languages, components, data formats and capabilities enabled on a given runtime provider. The catalog may be statically generated.
-type CamelCatalog struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedCamelCatalog struct {
 	metav1.TypeMeta   `json:",inline"            yaml:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty" yaml:"metadata,omitempty"`
 
 	// the actual state of the catalog
-	Status CamelCatalogStatus `json:"status,omitempty" yaml:"status,omitempty"`
+	Status DeprecatedCamelCatalogStatus `json:"status,omitempty" yaml:"status,omitempty"`
 	// the desired state of the catalog
-	Spec CamelCatalogSpec `json:"spec,omitempty" yaml:"spec,omitempty"`
+	Spec DeprecatedCamelCatalogSpec `json:"spec,omitempty" yaml:"spec,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 
 // CamelCatalogList contains a list of CamelCatalog.
-type CamelCatalogList struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedCamelCatalogList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 
-	Items []CamelCatalog `json:"items"`
+	Items []DeprecatedCamelCatalog `json:"items"`
 }
 
 // CamelCatalogSpec specify what features a Camel runtime provides.
-type CamelCatalogSpec struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedCamelCatalogSpec struct {
 	// the runtime targeted for the catalog
 	Runtime RuntimeSpec `json:"runtime" yaml:"runtime"`
 	// artifacts required by this catalog
@@ -73,7 +77,8 @@ type CamelCatalogSpec struct {
 }
 
 // CamelCatalogStatus defines the observed state of CamelCatalog.
-type CamelCatalogStatus struct {
+// Deprecated: not used in Camel K v3.
+type DeprecatedCamelCatalogStatus struct {
 	// ObservedGeneration is the most recent generation observed for this Catalog.
 	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
 	// the actual phase

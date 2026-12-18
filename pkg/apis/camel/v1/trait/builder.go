@@ -17,54 +17,32 @@ limitations under the License.
 
 package trait
 
-// The builder trait is internally used to determine the best strategy to
-// build and configure IntegrationKits.
+// No longer in use.
 //
 // +camel-k:trait=builder.
-//
-//nolint:godoclint
-type BuilderTrait struct {
-	PlatformBaseTrait `json:",inline" property:",squash"`
+// +camel-k:internal.
 
-	// Deprecated: no longer in use
-	DeprecatedVerbose *bool `json:"verbose,omitempty" property:"verbose"`
-	// A list of properties to be provided to the build task
-	Properties []string `json:"properties,omitempty" property:"properties"`
-	// Deprecated: no longer in use
-	DeprecatedStrategy string `json:"strategy,omitempty" property:"strategy"`
-	// Specify a base image. In order to have the application working properly it must be a container image which has a Java JDK
-	// installed and ready to use on path (ie `/usr/bin/java`).
-	BaseImage string `json:"baseImage,omitempty" property:"base-image"`
-	// Use the incremental image build option, to reuse existing containers (default `true`)
-	IncrementalImageBuild *bool `json:"incrementalImageBuild,omitempty" property:"incremental-image-build"`
-	// Deprecated: no longer in use
-	DeprecatedOrderStrategy string `json:"orderStrategy,omitempty" property:"order-strategy"`
-	// Deprecated: no longer in use.
-	DeprecatedRequestCPU string `json:"requestCPU,omitempty" property:"request-cpu"`
-	// Deprecated: no longer in use.
-	DeprecatedRequestMemory string `json:"requestMemory,omitempty" property:"request-memory"`
-	// Deprecated: no longer in use.
-	DeprecatedLimitCPU string `json:"limitCPU,omitempty" property:"limit-cpu"`
-	// Deprecated: no longer in use.
-	DeprecatedLimitMemory string `json:"limitMemory,omitempty" property:"limit-memory"`
-	// Deprecated: no longer in use.
-	DeprecatedMavenProfiles []string `json:"mavenProfiles,omitempty" property:"maven-profiles"`
-	// Deprecated: no longer in use.
-	DeprecatedTasks []string `json:"tasks,omitempty" property:"tasks"`
-	// Deprecated: no longer in use.
-	DeprecatedTasksFilter string `json:"tasksFilter,omitempty" property:"tasks-filter"`
-	// A list of request cpu configuration for the specific task with format `<task-name>:<request-cpu-conf>`.
-	TasksRequestCPU []string `json:"tasksRequestCPU,omitempty" property:"tasks-request-cpu"`
-	// A list of request memory configuration for the specific task with format `<task-name>:<request-memory-conf>`.
-	TasksRequestMemory []string `json:"tasksRequestMemory,omitempty" property:"tasks-request-memory"`
-	// A list of limit cpu configuration for the specific task with format `<task-name>:<limit-cpu-conf>`.
-	TasksLimitCPU []string `json:"tasksLimitCPU,omitempty" property:"tasks-limit-cpu"`
-	// A list of limit memory configuration for the specific task with format `<task-name>:<limit-memory-conf>`.
-	TasksLimitMemory []string `json:"tasksLimitMemory,omitempty" property:"tasks-limit-memory"`
-	// Defines a set of nodes the builder pod is eligible to be scheduled on, based on labels on the node.
-	NodeSelector map[string]string `json:"nodeSelector,omitempty" property:"node-selector"`
-	// When using `pod` strategy, annotation to use for the builder pod.
-	Annotations map[string]string `json:"annotations,omitempty" property:"annotations"`
-	// The list of manifest platforms to use to build a container image (default `linux/amd64`).
-	ImagePlatforms []string `json:"platforms,omitempty" property:"platforms"`
+//nolint:godoclint
+type DeprecatedBuilderTrait struct {
+	PlatformBaseTrait       `json:",inline" property:",squash"`
+	DeprecatedVerbose       *bool             `json:"verbose,omitempty" property:"verbose"`
+	Properties              []string          `json:"properties,omitempty" property:"properties"`
+	DeprecatedStrategy      string            `json:"strategy,omitempty" property:"strategy"`
+	BaseImage               string            `json:"baseImage,omitempty" property:"base-image"`
+	IncrementalImageBuild   *bool             `json:"incrementalImageBuild,omitempty" property:"incremental-image-build"`
+	DeprecatedOrderStrategy string            `json:"orderStrategy,omitempty" property:"order-strategy"`
+	DeprecatedRequestCPU    string            `json:"requestCPU,omitempty" property:"request-cpu"`
+	DeprecatedRequestMemory string            `json:"requestMemory,omitempty" property:"request-memory"`
+	DeprecatedLimitCPU      string            `json:"limitCPU,omitempty" property:"limit-cpu"`
+	DeprecatedLimitMemory   string            `json:"limitMemory,omitempty" property:"limit-memory"`
+	DeprecatedMavenProfiles []string          `json:"mavenProfiles,omitempty" property:"maven-profiles"`
+	DeprecatedTasks         []string          `json:"tasks,omitempty" property:"tasks"`
+	DeprecatedTasksFilter   string            `json:"tasksFilter,omitempty" property:"tasks-filter"`
+	TasksRequestCPU         []string          `json:"tasksRequestCPU,omitempty" property:"tasks-request-cpu"`
+	TasksRequestMemory      []string          `json:"tasksRequestMemory,omitempty" property:"tasks-request-memory"`
+	TasksLimitCPU           []string          `json:"tasksLimitCPU,omitempty" property:"tasks-limit-cpu"`
+	TasksLimitMemory        []string          `json:"tasksLimitMemory,omitempty" property:"tasks-limit-memory"`
+	NodeSelector            map[string]string `json:"nodeSelector,omitempty" property:"node-selector"`
+	Annotations             map[string]string `json:"annotations,omitempty" property:"annotations"`
+	ImagePlatforms          []string          `json:"platforms,omitempty" property:"platforms"`
 }

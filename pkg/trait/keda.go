@@ -19,14 +19,11 @@ package trait
 
 import (
 	"fmt"
-	"maps"
 	"strings"
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	"github.com/apache/camel-k/v2/pkg/apis/duck/keda/v1alpha1"
-	"github.com/apache/camel-k/v2/pkg/metadata"
-	kedamapper "github.com/apache/camel-k/v2/pkg/trait/keda"
 	_ "github.com/apache/camel-k/v2/pkg/trait/keda/scalers" // register the KEDA scalers via their init functions
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/utils/ptr"
@@ -48,7 +45,7 @@ func newKedaTrait() Trait {
 }
 
 func (t *kedaTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil || !ptr.Deref(t.Enabled, false) || !e.IntegrationInRunningPhases() {
+	if e.Integration == nil || !ptr.Deref(t.Enabled, false) {
 		return false, nil, nil
 	}
 
@@ -159,28 +156,29 @@ func (t *kedaTrait) autoDiscoverTriggers(e *Environment) error {
 		manualTypes[trigger.Type] = true
 	}
 
-	meta, err := metadata.ExtractAll(e.CamelCatalog, e.Integration.AllSources())
-	if err != nil {
-		return err
-	}
+	// TODO rework this
+	// meta, err := metadata.ExtractAll(e.CamelCatalog, e.Integration.AllSources())
+	// if err != nil {
+	// 	return err
+	// }
 
-	props := integrationProperties(e)
-	for _, fromURI := range meta.FromURIs {
-		trigger, err := kedamapper.MapToKedaTriggerWithAutoMetadata(fromURI, props, t.AutoMetadata)
-		if err != nil {
-			return err
-		}
-		// Only add if trigger type not already manually configured
-		if trigger != nil && !manualTypes[trigger.Type] {
-			// Merge additional metadata if configured
-			if t.AutoMetadata != nil {
-				if extra, ok := t.AutoMetadata[trigger.Type]; ok {
-					maps.Copy(trigger.Metadata, extra)
-				}
-			}
-			t.Triggers = append(t.Triggers, *trigger)
-		}
-	}
+	// props := integrationProperties(e)
+	// for _, fromURI := range meta.FromURIs {
+	// 	trigger, err := kedamapper.MapToKedaTriggerWithAutoMetadata(fromURI, props, t.AutoMetadata)
+	// 	if err != nil {
+	// 		return err
+	// 	}
+	// 	// Only add if trigger type not already manually configured
+	// 	if trigger != nil && !manualTypes[trigger.Type] {
+	// 		// Merge additional metadata if configured
+	// 		if t.AutoMetadata != nil {
+	// 			if extra, ok := t.AutoMetadata[trigger.Type]; ok {
+	// 				maps.Copy(trigger.Metadata, extra)
+	// 			}
+	// 		}
+	// 		t.Triggers = append(t.Triggers, *trigger)
+	// 	}
+	// }
 
 	return nil
 }

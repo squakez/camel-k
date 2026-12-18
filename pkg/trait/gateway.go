@@ -49,7 +49,7 @@ func newGatewayTrait() Trait {
 }
 
 func (t *gatewayTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil || !ptr.Deref(t.Enabled, false) || !e.IntegrationInRunningPhases() {
+	if e.Integration == nil || !ptr.Deref(t.Enabled, false) {
 		return false, nil, nil
 	}
 

@@ -32,7 +32,6 @@ import (
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
-	"github.com/apache/camel-k/v2/pkg/metadata"
 )
 
 const (
@@ -63,9 +62,6 @@ func newServiceTrait() Trait {
 }
 
 func (t *serviceTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil {
-		return false, nil, nil
-	}
 	if !ptr.Deref(t.Enabled, true) {
 		return false, NewIntegrationCondition(
 			serviceKind,
@@ -84,31 +80,7 @@ func (t *serviceTrait) Configure(e *Environment) (bool, *TraitCondition, error) 
 		}
 	}
 
-	if !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
 	enabled := ptr.Deref(t.Enabled, false)
-	if ptr.Deref(t.Auto, true) {
-		exposeHTTPServices, err := e.ConsumeMeta(false, func(meta metadata.IntegrationMetadata) bool {
-			return meta.ExposesHTTPServices
-		})
-		var condition *TraitCondition
-		if err != nil {
-			condition = NewIntegrationCondition(
-				serviceKind,
-				v1.IntegrationConditionServiceAvailable,
-				corev1.ConditionFalse,
-				v1.IntegrationConditionServiceNotAvailableReason,
-				err.Error(),
-			)
-
-			return false, condition, err
-		}
-
-		enabled = exposeHTTPServices
-	}
-
 	servicePorts, err := t.parseServicePorts()
 	if err != nil {
 		return false, nil, err

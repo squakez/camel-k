@@ -57,7 +57,7 @@ func (t *istioTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
 		return false, nil, nil
 	}
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *istioTrait) Apply(e *Environment) error {

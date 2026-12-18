@@ -49,7 +49,7 @@ func (t *podTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
 		return false, nil, nil
 	}
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *podTrait) Apply(e *Environment) error {

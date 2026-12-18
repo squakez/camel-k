@@ -20,7 +20,6 @@ package trait
 import (
 	"errors"
 	"fmt"
-	"sort"
 
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
@@ -28,7 +27,6 @@ import (
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	traitv1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
-	"github.com/apache/camel-k/v2/pkg/util"
 )
 
 const (
@@ -71,51 +69,13 @@ func newHealthTrait() Trait {
 }
 
 func (t *healthTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil ||
-		(!e.IntegrationInPhase(v1.IntegrationPhaseInitialization) && !e.IntegrationInRunningPhases()) ||
-		!ptr.Deref(t.Enabled, true) {
-		return false, nil, nil
-	}
-
-	// The trait used to be disabled by default in older Camel K runtime
-	if e.CamelCatalog != nil && e.CamelCatalog.Runtime.Provider == v1.RuntimeProviderQuarkus && !ptr.Deref(t.Enabled, false) {
-		return false, nil, nil
-	}
-
-	// Skip if self managed build, unless enabled on purpose
-	if !e.Integration.IsManagedBuild() && !ptr.Deref(t.Enabled, false) {
-		return false, NewIntegrationConditionPlatformDisabledWithMessage("Health",
-			"self managed build: container probes disabled, you can turn explicitly on"), nil
-	}
-
-	// Skip if built from git, unless enabled on purpose
-	if e.Integration.IsGitBuild() && !ptr.Deref(t.Enabled, false) {
-		return false, NewIntegrationConditionPlatformDisabledWithMessage("Health",
-			"build from Git: container probes disabled, you can turn explicitly on"), nil
-	}
-
-	// The trait must be disabled if a debug operation is ongoing
-	if jt := e.Catalog.GetTrait(jvmTraitID); jt != nil {
-		if jvm, ok := jt.(*jvmTrait); ok && ptr.Deref(jvm.Debug, false) {
-			return false, NewIntegrationConditionPlatformDisabledWithMessage("Health",
-				"debug operation ongoing: incompatible with health checks"), nil
-		}
-	}
-
-	return ptr.Deref(t.Enabled, true), nil, nil
+	// TODO rework this trait
+	// Maybe we should just check the availability of camel-health, obs-svc and the camel properties used to change
+	// ports and endpoints to setup health probes. If we need the list of dependencies, we must verify the build spec referred.
+	return false, nil, nil
 }
 
 func (t *healthTrait) Apply(e *Environment) error {
-	if e.IntegrationInPhase(v1.IntegrationPhaseInitialization) {
-		// Execute this only for the old deprecated provider in order to
-		// maintain backward compatibility
-		if e.CamelCatalog != nil && e.CamelCatalog.Runtime.Provider == v1.RuntimeProviderQuarkus {
-			addCamelHealthCapabilityDependency(e)
-		}
-
-		return nil
-	}
-
 	t.setProbesValues(e)
 
 	if !ptr.Deref(t.LivenessProbeEnabled, false) && !ptr.Deref(t.ReadinessProbeEnabled, true) && !ptr.Deref(t.StartupProbeEnabled, false) {
@@ -130,16 +90,6 @@ func (t *healthTrait) Apply(e *Environment) error {
 	p := intstr.FromInt32(t.probesPort)
 
 	return t.setProbes(container, &p)
-}
-
-func addCamelHealthCapabilityDependency(e *Environment) {
-	if capability, ok := e.CamelCatalog.Runtime.Capabilities[v1.CapabilityHealth]; ok {
-		for _, dependency := range capability.Dependencies {
-			util.StringSliceUniqueAdd(&e.Integration.Status.Dependencies, dependency.GetDependencyID())
-		}
-		// sort the dependencies to get always the same list if they don't change
-		sort.Strings(e.Integration.Status.Dependencies)
-	}
 }
 
 func hasObservabilityServicesDependency(e *Environment) bool {
@@ -159,11 +109,6 @@ func (t *healthTrait) setProbesValues(e *Environment) {
 	t.probesStartupPath = t.StartupProbe
 	// Default is 8080 anyway
 	t.probesPort = defaultQuarkusHealthPort
-
-	if e.CamelCatalog == nil {
-		// Likely it is a self managed build integration
-		return
-	}
 
 	hasObsSvc := hasObservabilityServicesDependency(e)
 	t.probesPort = defaultQuarkusHealthPort

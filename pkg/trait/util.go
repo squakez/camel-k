@@ -28,11 +28,8 @@ import (
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	"github.com/apache/camel-k/v2/pkg/client"
-	"github.com/apache/camel-k/v2/pkg/util"
-	"github.com/apache/camel-k/v2/pkg/util/camel"
 	"github.com/apache/camel-k/v2/pkg/util/kubernetes"
 	"github.com/apache/camel-k/v2/pkg/util/property"
-	"github.com/apache/camel-k/v2/pkg/util/sets"
 )
 
 type Options map[string]map[string]any
@@ -109,34 +106,6 @@ func filterTransferableAnnotations(annotations map[string]string) map[string]str
 	return res
 }
 
-// ExtractSourceLoaderDependencies extracts dependencies from source.
-func ExtractSourceLoaderDependencies(source v1.SourceSpec, catalog *camel.RuntimeCatalog) *sets.Set {
-	dependencies := sets.NewSet()
-	// Add loader dependencies
-	lang := source.InferLanguage()
-	for loader, v := range catalog.Loaders {
-		// add loader specific dependencies
-		if source.Loader != "" && source.Loader == loader {
-			dependencies.Add(v.GetDependencyID())
-
-			for _, d := range v.Dependencies {
-				dependencies.Add(d.GetDependencyID())
-			}
-		} else if source.Loader == "" {
-			// add language specific dependencies
-			if util.StringSliceExists(v.Languages, string(lang)) {
-				dependencies.Add(v.GetDependencyID())
-
-				for _, d := range v.Dependencies {
-					dependencies.Add(d.GetDependencyID())
-				}
-			}
-		}
-	}
-
-	return dependencies
-}
-
 // AssertTraitsType asserts that traits is either v1.Traits or v1.IntegrationKitTraits.
 // This function is provided because Go doesn't have Either nor union types.
 func AssertTraitsType(traits any) error {
@@ -206,26 +175,6 @@ func ToTrait(trait map[string]any, target any) error {
 	err = json.Unmarshal(data, &target)
 	if err != nil {
 		return err
-	}
-
-	return nil
-}
-
-func getBuilderTask(tasks []v1.Task) *v1.BuilderTask {
-	for i, task := range tasks {
-		if task.Builder != nil {
-			return tasks[i].Builder
-		}
-	}
-
-	return nil
-}
-
-func getPackageTask(tasks []v1.Task) *v1.BuilderTask {
-	for i, task := range tasks {
-		if task.Package != nil {
-			return tasks[i].Package
-		}
 	}
 
 	return nil

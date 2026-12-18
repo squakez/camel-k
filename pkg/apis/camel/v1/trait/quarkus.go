@@ -17,52 +17,30 @@ limitations under the License.
 
 package trait
 
-// The Quarkus trait configures the Quarkus runtime.
-//
-// It's enabled by default.
-//
-// NOTE: A native based compilation will be forced to use a `pod` build strategy.
-// Compiling to a native executable, i.e. when using `build-mode=native`, requires at least
-// 4GiB of memory, so the Pod running the native build, must have enough memory available.
+// No longer in use.
 //
 // +camel-k:trait=quarkus.
+// +camel-k:internal.
 //
 //nolint:godoclint
-type QuarkusTrait struct {
-	PlatformBaseTrait `json:",inline" property:",squash"`
-
-	// Deprecated: use `build-mode` instead.
+type DeprecatedQuarkusTrait struct {
+	PlatformBaseTrait      `json:",inline" property:",squash"`
 	DeprecatedPackageTypes []QuarkusPackageType `json:"packageTypes,omitempty" property:"package-type"`
-	// The Quarkus mode to run: either `jvm` or `native` (default `jvm`).
-	// In case both `jvm` and `native` are specified, two `IntegrationKit` resources are created,
-	// with the `native` kit having precedence over the `jvm` one once ready.
-	Modes []QuarkusMode `json:"buildMode,omitempty" property:"build-mode"`
-	// The base image to use when running a native build (default `quay.io/quarkus/quarkus-micro-image:2.0`)
-	NativeBaseImage string `json:"nativeBaseImage,omitempty" property:"native-base-image"`
-	// The image containing the tooling required for a native build (by default it will use the one provided in the runtime catalog)
-	NativeBuilderImage string `json:"nativeBuilderImage,omitempty" property:"native-builder-image"`
+	Modes                  []QuarkusMode        `json:"buildMode,omitempty" property:"build-mode"`
+	NativeBaseImage        string               `json:"nativeBaseImage,omitempty" property:"native-base-image"`
+	NativeBuilderImage     string               `json:"nativeBuilderImage,omitempty" property:"native-builder-image"`
 }
 
-// QuarkusMode is the type of Quarkus build packaging.
-// +kubebuilder:validation:Enum=jvm;native
 type QuarkusMode string
 
 const (
-	// JvmQuarkusMode represents "JVM mode" Quarkus execution.
-	JvmQuarkusMode QuarkusMode = "jvm"
-	// NativeQuarkusMode represents "Native mode" Quarkus execution.
+	JvmQuarkusMode    QuarkusMode = "jvm"
 	NativeQuarkusMode QuarkusMode = "native"
 )
 
-// QuarkusPackageType is the type of Quarkus build packaging.
-//
-// Deprecated: use `QuarkusMode` instead.
-// +kubebuilder:validation:Enum=fast-jar;native
 type QuarkusPackageType string
 
 const (
-	// FastJarPackageType represents "fast jar" Quarkus packaging.
 	FastJarPackageType QuarkusPackageType = "fast-jar"
-	// NativePackageType represents "native" Quarkus packaging.
-	NativePackageType QuarkusPackageType = "native"
+	NativePackageType  QuarkusPackageType = "native"
 )

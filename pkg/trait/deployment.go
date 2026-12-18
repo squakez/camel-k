@@ -53,16 +53,6 @@ func newDeploymentTrait() Trait {
 }
 
 func (t *deploymentTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
-	if e.IntegrationInPhase(v1.IntegrationPhaseRunning, v1.IntegrationPhaseError) {
-		condition := e.Integration.Status.GetCondition(v1.IntegrationConditionDeploymentAvailable)
-
-		return condition != nil && condition.Status == corev1.ConditionTrue, nil, nil
-	}
-
 	// Don't deploy when a different strategy is needed (e.g. Knative, Cron)
 	strategy, err := e.DetermineControllerStrategy()
 	if err != nil {
@@ -85,7 +75,7 @@ func (t *deploymentTrait) Configure(e *Environment) (bool, *TraitCondition, erro
 		), nil
 	}
 
-	return e.IntegrationInPhase(v1.IntegrationPhaseDeploying), nil, nil
+	return true, nil, nil
 }
 
 func (t *deploymentTrait) SelectControllerStrategy(_ *Environment) (*ControllerStrategy, error) {

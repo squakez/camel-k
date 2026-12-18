@@ -1,0 +1,33 @@
+apiVersion: camel.apache.org/v1alpha1
+kind: IntegrationBuild
+metadata:
+  name: ibtest
+spec:
+
+  # mavenConf:
+  #   settingsSecretName: my-settings
+  #   settingsSecuritySecretName: my-settings-security
+
+  # exportTask:
+  #   sources:
+  #     - my-route
+  #   runtimeProvider: quarkus
+  #   runtimeVersion: 4.0.2
+  #   gav: org.acme:my-app:1.0.0
+  #   dependencies:
+  #     - camel:observability-services
+  #   resources:
+  #     - configmap:my-cm/settings.xml
+  #     - secret:my-sec
+
+  cloneTask:
+    git:
+      url: https://github.com/squakez/sample.git
+
+  buildTask:
+    imageBaseSource: eclipse-temurin:21-jdk
+    imageDestination: 10.105.73.171/squakez/camel-app
+    imageDestinationVersion: 1.0.0
+    # registrySecretName: ck-dev-registry
+    # allowInsecureRegistries: true
+

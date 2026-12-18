@@ -30,6 +30,7 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime/pkg/client"
 
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
+	"github.com/apache/camel-k/v2/pkg/apis/camel/v1alpha1"
 	"github.com/apache/camel-k/v2/pkg/client"
 )
 
@@ -63,15 +64,6 @@ func GetIntegrationProfileResource(o ctrl.Object) string {
 	return namespace + "/" + v1.GetAnnotation(v1.IntegrationProfileAnnotation, o)
 }
 
-func GetCamelCatalog(context context.Context, client ctrl.Reader, name string, namespace string) (*v1.CamelCatalog, error) {
-	catalog := v1.NewCamelCatalog(namespace, name)
-	if err := client.Get(context, ctrl.ObjectKeyFromObject(&catalog), &catalog); err != nil {
-		return nil, err
-	}
-
-	return &catalog, nil
-}
-
 func GetIntegrationKit(context context.Context, client ctrl.Reader, name string, namespace string) (*v1.IntegrationKit, error) {
 	kit := v1.NewIntegrationKit(namespace, name)
 	if err := client.Get(context, ctrl.ObjectKeyFromObject(kit), kit); err != nil {
@@ -81,13 +73,17 @@ func GetIntegrationKit(context context.Context, client ctrl.Reader, name string,
 	return kit, nil
 }
 
-func GetBuild(context context.Context, client client.Client, name string, namespace string) (*v1.Build, error) {
-	build := v1.NewBuild(namespace, name)
+func GetIntegrationBuild(context context.Context, client client.Client, name string, namespace string) (*v1alpha1.IntegrationBuild, error) {
+	build := v1alpha1.NewIntegrationBuild(namespace, name)
 	if err := client.Get(context, ctrl.ObjectKeyFromObject(build), build); err != nil {
 		return nil, err
 	}
 
 	return build, nil
+}
+
+func DeleteIntegrationBuild(context context.Context, client client.Client, build *v1alpha1.IntegrationBuild) error {
+	return client.Delete(context, build)
 }
 
 // GetUnstructured provides a generic unstructured K8S object. Useful in order to retrieve a non cached version of an object.

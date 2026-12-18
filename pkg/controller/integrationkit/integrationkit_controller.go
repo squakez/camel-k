@@ -61,7 +61,6 @@ func newReconciler(mgr manager.Manager, c client.Client) reconcile.Reconciler {
 			recorder: mgr.GetEventRecorder("camel-k-integration-kit-controller"),
 			actions: []Action{
 				NewInitializeAction(),
-				NewBuildAction(),
 				NewMonitorAction(),
 				NewErrorAction(),
 			},
@@ -97,30 +96,6 @@ func add(_ context.Context, mgr manager.Manager, r reconcile.Reconciler) error {
 				DeleteFunc: func(e event.TypedDeleteEvent[*v1.IntegrationKit]) bool {
 					// Evaluates to false if the object has been confirmed deleted
 					return !e.DeleteStateUnknown
-				},
-			},
-		),
-	)
-	if err != nil {
-		return err
-	}
-
-	// Watch for changes to secondary resource Builds and requeue the owner IntegrationKit
-	err = c.Watch(
-		source.Kind(mgr.GetCache(),
-			&v1.Build{},
-			handler.TypedEnqueueRequestForOwner[*v1.Build](
-				mgr.GetScheme(),
-				mgr.GetRESTMapper(),
-				&v1.IntegrationKit{},
-				handler.OnlyControllerOwner(),
-			),
-			platform.FilteringFuncs[*v1.Build]{
-				UpdateFunc: func(e event.TypedUpdateEvent[*v1.Build]) bool {
-					// Ignore updates to the build CR except when the build phase changes
-					// as it's used to transition the integration kit from one phase
-					// to another during the image build
-					return e.ObjectOld.Status.Phase != e.ObjectNew.Status.Phase
 				},
 			},
 		),

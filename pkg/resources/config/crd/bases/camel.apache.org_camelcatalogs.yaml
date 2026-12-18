@@ -28,12 +28,12 @@ spec:
     categories:
     - kamel
     - camel
-    kind: CamelCatalog
-    listKind: CamelCatalogList
+    kind: DeprecatedCamelCatalog
+    listKind: DeprecatedCamelCatalogList
     plural: camelcatalogs
     shortNames:
     - cc
-    singular: camelcatalog
+    singular: deprecatedcamelcatalog
   scope: Namespaced
   versions:
   - additionalPrinterColumns:
@@ -53,12 +53,15 @@ spec:
       jsonPath: .status.phase
       name: Phase
       type: string
+    deprecated: true
+    deprecationWarning: CamelCatalog resource is deprecated; it is not used in v3
+      operators.
     name: v1
     schema:
       openAPIV3Schema:
-        description: CamelCatalog represents the languages, components, data formats
-          and capabilities enabled on a given runtime provider. The catalog may be
-          statically generated.
+        description: |-
+          CamelCatalog represents the languages, components, data formats and capabilities enabled on a given runtime provider. The catalog may be statically generated.
+          Deprecated: not used in Camel K v3.
         properties:
           apiVersion:
             description: |-

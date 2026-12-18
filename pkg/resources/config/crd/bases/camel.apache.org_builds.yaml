@@ -28,12 +28,12 @@ spec:
     categories:
     - kamel
     - camel
-    kind: Build
-    listKind: BuildList
+    kind: DeprecatedBuild
+    listKind: DeprecatedBuildList
     plural: builds
     shortNames:
     - ikb
-    singular: build
+    singular: deprecatedbuild
   scope: Namespaced
   versions:
   - additionalPrinterColumns:
@@ -57,10 +57,14 @@ spec:
       jsonPath: .status.failure.recovery.attempt
       name: Attempts
       type: integer
+    deprecated: true
+    deprecationWarning: Build resource is deprecated; it is not used in v3 operators.
     name: v1
     schema:
       openAPIV3Schema:
-        description: Build is the Schema for the builds API.
+        description: |-
+          Build is the Schema for the builds API.
+          Deprecated: not used in Camel K v3.
         properties:
           apiVersion:
             description: |-
@@ -83,6 +87,7 @@ spec:
             description: |-
               BuildSpec defines the list of tasks to be execute for a Build. From Camel K version 2, it would be more appropriate
               to think it as pipeline.
+              Deprecated: not used in Camel K v3.
             properties:
               configuration:
                 description: |-
@@ -153,8 +158,9 @@ spec:
               tasks:
                 description: The sequence of tasks (pipeline) to be performed.
                 items:
-                  description: Task represents the abstract task. Only one of the
-                    task should be configured to represent the specific task chosen.
+                  description: |-
+                    Task represents the abstract task. Only one of the task should be configured to represent the specific task chosen.
+                    Deprecated: not used in Camel K v3.
                   properties:
                     buildah:
                       description: 'Deprecated: no longer in use'
@@ -1976,7 +1982,9 @@ spec:
                 type: string
             type: object
           status:
-            description: BuildStatus defines the observed state of Build.
+            description: |-
+              BuildStatus defines the observed state of Build.
+              Deprecated: not used in Camel K v3.
             properties:
               artifacts:
                 description: a list of artifacts contained in the build

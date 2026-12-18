@@ -47,13 +47,6 @@ func newSecurityContextTrait() Trait {
 }
 
 func (t *securityContextTrait) Configure(e *Environment) (bool, *TraitCondition, error) {
-	if e.Integration == nil {
-		return false, nil, nil
-	}
-	if !e.IntegrationInRunningPhases() {
-		return false, nil, nil
-	}
-
 	// We better disable because "PodSecurityContext properties can affect non-user sidecar containers that come from Knative
 	// or your service mesh".
 	// https://knative.dev/docs/serving/configuration/feature-flags/#kubernetes-security-context

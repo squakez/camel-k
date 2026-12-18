@@ -17,45 +17,18 @@ limitations under the License.
 
 package trait
 
-// WARNING: This trait is no longer in use.
-//
-// The Master trait allows to configure the integration to automatically leverage Kubernetes resources for doing
-// leader election and starting *master* routes only on certain instances.
-//
-// It's activated automatically when using the master endpoint in a route, e.g. `from("master:lockname:telegram:bots")...`.
-//
-// NOTE: this trait adds special permissions to the integration service account in order to read/write configmaps and read pods.
-// It's recommended to use a different service account than "default" when running the integration.
-//
-// The Master trait was removed: it required the operator to manage RBAC explicitly, which should be
-// avoided for security and simplicity reasons. Users should manually create the required Role and
-// RoleBinding, then configure Quarkus properties directly:
-//
-//	-p quarkus.camel.cluster.kubernetes.resource-name=<integration>-lock
-//	-p quarkus.camel.cluster.kubernetes.resource-type=Lease
-//	-p quarkus.camel.cluster.kubernetes.labels."camel.apache.org/integration"=<integration-name>
+// No longer in use.
 //
 // +camel-k:trait=master.
-// +camel-k:deprecated=2.9.0.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type MasterTrait struct {
-	Trait `json:",inline" property:",squash"`
-
-	// Enables automatic configuration of the trait.
-	Auto *bool `json:"auto,omitempty" property:"auto"`
-	// When this flag is active, the operator analyzes the source code to add dependencies required by delegate endpoints.
-	// E.g. when using `master:lockname:timer`, then `camel:timer` is automatically added to the set of dependencies.
-	// It's enabled by default.
-	IncludeDelegateDependencies *bool `json:"includeDelegateDependencies,omitempty" property:"include-delegate-dependencies"`
-	// Name of the configmap that will be used to store the lock. Defaults to "<integration-name>-lock".
-	// Name of the configmap/lease resource that will be used to store the lock. Defaults to "<integration-name>-lock".
-	ResourceName *string `json:"resourceName,omitempty" property:"resource-name"`
-	// Type of Kubernetes resource to use for locking ("ConfigMap" or "Lease"). Defaults to "Lease".
-	ResourceType *string `json:"resourceType,omitempty" property:"resource-type"`
-	// Label that will be used to identify all pods contending the lock. Defaults to "camel.apache.org/integration".
-	LabelKey *string `json:"labelKey,omitempty" property:"label-key"`
-	// Label value that will be used to identify all pods contending the lock. Defaults to the integration name.
-	LabelValue *string `json:"labelValue,omitempty" property:"label-value"`
+type DeprecatedMasterTrait struct {
+	Trait                       `json:",inline" property:",squash"`
+	Auto                        *bool   `json:"auto,omitempty" property:"auto"`
+	IncludeDelegateDependencies *bool   `json:"includeDelegateDependencies,omitempty" property:"include-delegate-dependencies"`
+	ResourceName                *string `json:"resourceName,omitempty" property:"resource-name"`
+	ResourceType                *string `json:"resourceType,omitempty" property:"resource-type"`
+	LabelKey                    *string `json:"labelKey,omitempty" property:"label-key"`
+	LabelValue                  *string `json:"labelValue,omitempty" property:"label-value"`
 }

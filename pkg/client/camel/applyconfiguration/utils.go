@@ -39,8 +39,6 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &camelv1.ArtifactApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("BaseTask"):
 		return &camelv1.BaseTaskApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("Build"):
-		return &camelv1.BuildApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("BuildahTask"):
 		return &camelv1.BuildahTaskApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("BuildCondition"):
@@ -49,24 +47,14 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &camelv1.BuildConfigurationApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("BuilderTask"):
 		return &camelv1.BuilderTaskApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("BuildSpec"):
-		return &camelv1.BuildSpecApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("BuildStatus"):
-		return &camelv1.BuildStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelArtifact"):
 		return &camelv1.CamelArtifactApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelArtifactDependency"):
 		return &camelv1.CamelArtifactDependencyApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelArtifactExclusion"):
 		return &camelv1.CamelArtifactExclusionApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("CamelCatalog"):
-		return &camelv1.CamelCatalogApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelCatalogCondition"):
 		return &camelv1.CamelCatalogConditionApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("CamelCatalogSpec"):
-		return &camelv1.CamelCatalogSpecApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("CamelCatalogStatus"):
-		return &camelv1.CamelCatalogStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelLoader"):
 		return &camelv1.CamelLoaderApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CamelProperty"):
@@ -89,10 +77,24 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &camelv1.DataTypeSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("DataTypesSpec"):
 		return &camelv1.DataTypesSpecApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedBuild"):
+		return &camelv1.DeprecatedBuildApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedBuildSpec"):
+		return &camelv1.DeprecatedBuildSpecApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedBuildStatus"):
+		return &camelv1.DeprecatedBuildStatusApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedCamelCatalog"):
+		return &camelv1.DeprecatedCamelCatalogApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedCamelCatalogSpec"):
+		return &camelv1.DeprecatedCamelCatalogSpecApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedCamelCatalogStatus"):
+		return &camelv1.DeprecatedCamelCatalogStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("DeprecatedIntegrationProfileCondition"):
 		return &camelv1.DeprecatedIntegrationProfileConditionApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("DeprecatedIntegrationProfileStatus"):
 		return &camelv1.DeprecatedIntegrationProfileStatusApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("DeprecatedTask"):
+		return &camelv1.DeprecatedTaskApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Endpoint"):
 		return &camelv1.EndpointApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("EndpointProperties"):
@@ -151,8 +153,16 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &camelv1.IntegrationProfileSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IntegrationSpec"):
 		return &camelv1.IntegrationSpecApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IntegrationSpecCamel"):
+		return &camelv1.IntegrationSpecCamelApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IntegrationSpecDeploy"):
+		return &camelv1.IntegrationSpecDeployApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IntegrationStatus"):
 		return &camelv1.IntegrationStatusApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IntegrationStatusBuild"):
+		return &camelv1.IntegrationStatusBuildApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IntegrationStatusDeployment"):
+		return &camelv1.IntegrationStatusDeploymentApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("JibTask"):
 		return &camelv1.JibTaskApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("JSON"):
@@ -217,8 +227,6 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &camelv1.SourceSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("SpectrumTask"):
 		return &camelv1.SpectrumTaskApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("Task"):
-		return &camelv1.TaskApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Template"):
 		return &camelv1.TemplateApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("TraitConfiguration"):

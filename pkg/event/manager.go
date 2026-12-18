@@ -19,7 +19,6 @@ package event
 
 import (
 	"context"
-	"fmt"
 
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -116,25 +115,6 @@ func NotifyIntegrationKitUpdated(ctx context.Context, c client.Client, recorder 
 		"Integration Kit", newResource.Name, ReasonIntegrationKitPhaseUpdated, "")
 }
 
-// NotifyCamelCatalogUpdated automatically generates events when a CamelCatalog changes.
-func NotifyCamelCatalogUpdated(ctx context.Context, c client.Client, recorder events.EventRecorder, old, newResource *v1.CamelCatalog) {
-	if newResource == nil {
-		return
-	}
-	oldPhase := ""
-	var oldConditions []v1.ResourceCondition
-	if old != nil {
-		oldPhase = string(old.Status.Phase)
-		oldConditions = old.Status.GetConditions()
-	}
-	if newResource.Status.Phase != v1.CamelCatalogPhaseNone {
-		notifyIfConditionUpdated(recorder, newResource, oldConditions, newResource.Status.GetConditions(),
-			"CamelCatalog", newResource.Name, ReasonKameletConditionChanged)
-	}
-	notifyIfPhaseUpdated(ctx, c, recorder, newResource, oldPhase, string(newResource.Status.Phase),
-		"CamelCatalog", newResource.Name, ReasonKameletPhaseUpdated, "")
-}
-
 // NotifyPipeUpdated automatically generates events when a Pipe changes.
 func NotifyPipeUpdated(ctx context.Context, c client.Client, recorder events.EventRecorder, old, newResource *v1.Pipe) {
 	if newResource == nil {
@@ -152,29 +132,6 @@ func NotifyPipeUpdated(ctx context.Context, c client.Client, recorder events.Eve
 	}
 	notifyIfPhaseUpdated(ctx, c, recorder, newResource, oldPhase, string(newResource.Status.Phase),
 		"Pipe", newResource.Name, ReasonPipePhaseUpdated, "")
-}
-
-// NotifyBuildUpdated automatically generates events when a build changes.
-func NotifyBuildUpdated(ctx context.Context, c client.Client, recorder events.EventRecorder, old, newResource *v1.Build) {
-	if newResource == nil {
-		return
-	}
-	oldPhase := ""
-	var oldConditions []v1.ResourceCondition
-	if old != nil {
-		oldPhase = string(old.Status.Phase)
-		oldConditions = old.Status.GetConditions()
-	}
-	if newResource.Status.Phase != v1.BuildPhaseNone {
-		notifyIfConditionUpdated(recorder, newResource, oldConditions, newResource.Status.GetConditions(), "Build", newResource.Name, ReasonBuildConditionChanged)
-	}
-	info := ""
-	if newResource.Status.Failure != nil {
-		attempt := newResource.Status.Failure.Recovery.Attempt
-		attemptMax := newResource.Status.Failure.Recovery.AttemptMax
-		info = fmt.Sprintf(" (recovery %d of %d)", attempt, attemptMax)
-	}
-	notifyIfPhaseUpdated(ctx, c, recorder, newResource, oldPhase, string(newResource.Status.Phase), "Build", newResource.Name, ReasonBuildPhaseUpdated, info)
 }
 
 // NotifyError is the generic event error recorder.

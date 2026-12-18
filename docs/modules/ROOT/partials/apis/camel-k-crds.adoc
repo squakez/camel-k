@@ -5,10 +5,11 @@ Package v1 contains API Schema definitions for the camel v1 API group
 
 ==  Resource Types
 
-[#_camel_apache_org_v1_Build]
-=== Build
+[#_camel_apache_org_v1_DeprecatedBuild]
+=== DeprecatedBuild
 
 Build is the Schema for the builds API.
+Deprecated: not used in Camel K v3.
 
 [cols="2,2a",options="header"]
 |===
@@ -21,7 +22,7 @@ string
 
 |`kind` +
 string
-|`Build`
+|`DeprecatedBuild`
 |`metadata` +
 *https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta[Kubernetes meta/v1.ObjectMeta]*
 |
@@ -31,14 +32,14 @@ string
 
 Refer to the Kubernetes API documentation for the fields of the `metadata` field.
 |`spec` +
-*xref:#_camel_apache_org_v1_BuildSpec[BuildSpec]*
+*xref:#_camel_apache_org_v1_DeprecatedBuildSpec[DeprecatedBuildSpec]*
 |
 
 
 
 
 |`status` +
-*xref:#_camel_apache_org_v1_BuildStatus[BuildStatus]*
+*xref:#_camel_apache_org_v1_DeprecatedBuildStatus[DeprecatedBuildStatus]*
 |
 
 
@@ -47,10 +48,11 @@ Refer to the Kubernetes API documentation for the fields of the `metadata` field
 
 |===
 
-[#_camel_apache_org_v1_CamelCatalog]
-=== CamelCatalog
+[#_camel_apache_org_v1_DeprecatedCamelCatalog]
+=== DeprecatedCamelCatalog
 
 CamelCatalog represents the languages, components, data formats and capabilities enabled on a given runtime provider. The catalog may be statically generated.
+Deprecated: not used in Camel K v3.
 
 [cols="2,2a",options="header"]
 |===
@@ -63,7 +65,7 @@ string
 
 |`kind` +
 string
-|`CamelCatalog`
+|`DeprecatedCamelCatalog`
 |`metadata` +
 *https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta[Kubernetes meta/v1.ObjectMeta]*
 |
@@ -73,14 +75,14 @@ string
 
 Refer to the Kubernetes API documentation for the fields of the `metadata` field.
 |`status` +
-*xref:#_camel_apache_org_v1_CamelCatalogStatus[CamelCatalogStatus]*
+*xref:#_camel_apache_org_v1_DeprecatedCamelCatalogStatus[DeprecatedCamelCatalogStatus]*
 |
 
 
 the actual state of the catalog
 
 |`spec` +
-*xref:#_camel_apache_org_v1_CamelCatalogSpec[CamelCatalogSpec]*
+*xref:#_camel_apache_org_v1_DeprecatedCamelCatalogSpec[DeprecatedCamelCatalogSpec]*
 |
 
 
@@ -407,7 +409,7 @@ string
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_BuildStatus, BuildStatus>>
+* <<#_camel_apache_org_v1_DeprecatedBuildStatus, DeprecatedBuildStatus>>
 * <<#_camel_apache_org_v1_IntegrationKitStatus, IntegrationKitStatus>>
 
 Artifact represents a materialized artifact (a jar dependency or in general a file used by the build).
@@ -510,7 +512,7 @@ BeanProperties represent an unstructured object properties to be set on a bean.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_BuildStatus, BuildStatus>>
+* <<#_camel_apache_org_v1_DeprecatedBuildStatus, DeprecatedBuildStatus>>
 
 BuildCondition describes the state of a resource at a certain point.
 
@@ -580,7 +582,7 @@ BuildConditionType -- .
 *Appears on:*
 
 * <<#_camel_apache_org_v1_BaseTask, BaseTask>>
-* <<#_camel_apache_org_v1_BuildSpec, BuildSpec>>
+* <<#_camel_apache_org_v1_DeprecatedBuildSpec, DeprecatedBuildSpec>>
 * <<#_camel_apache_org_v1_IntegrationPlatformBuildSpec, IntegrationPlatformBuildSpec>>
 * <<#_camel_apache_org_v1_IntegrationProfileBuildSpec, IntegrationProfileBuildSpec>>
 
@@ -676,191 +678,17 @@ The list of platforms used in order to build a container image.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_BuildStatus, BuildStatus>>
+* <<#_camel_apache_org_v1_DeprecatedBuildStatus, DeprecatedBuildStatus>>
 
 BuildPhase -- .
 
-
-[#_camel_apache_org_v1_BuildSpec]
-=== BuildSpec
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Build, Build>>
-
-BuildSpec defines the list of tasks to be execute for a Build. From Camel K version 2, it would be more appropriate
-to think it as pipeline.
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`tasks` +
-*xref:#_camel_apache_org_v1_Task[[\]Task]*
-|
-
-
-The sequence of tasks (pipeline) to be performed.
-
-|`configuration` +
-*xref:#_camel_apache_org_v1_BuildConfiguration[BuildConfiguration]*
-|
-
-
-The configuration that should be used to perform the Build.
-
-Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
-
-|`toolImage` +
-string
-|
-
-
-The container image to be used to run the build.
-
-Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
-
-|`operatorNamespace` +
-string
-|
-
-
-The namespace where to run the builder Pod (must be the same of the operator in charge of this Build reconciliation).
-
-Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
-
-|`timeout` +
-*https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#duration-v1-meta[Kubernetes meta/v1.Duration]*
-|
-
-
-Timeout defines the Build maximum execution duration.
-The Build deadline is set to the Build start time plus the Timeout duration.
-If the Build deadline is exceeded, the Build context is canceled,
-and its phase set to BuildPhaseFailed.
-
-|`maxRunningBuilds` +
-int32
-|
-
-
-the maximum amount of parallel running builds started by this operator instance.
-
-Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
-
-
-|===
-
-[#_camel_apache_org_v1_BuildStatus]
-=== BuildStatus
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Build, Build>>
-
-BuildStatus defines the observed state of Build.
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`observedGeneration` +
-int64
-|
-
-
-ObservedGeneration is the most recent generation observed for this Build.
-
-|`phase` +
-*xref:#_camel_apache_org_v1_BuildPhase[BuildPhase]*
-|
-
-
-describes the phase
-
-|`image` +
-string
-|
-
-
-the image name built
-
-|`digest` +
-string
-|
-
-
-the digest from image
-
-|`rootImage` +
-string
-|
-
-
-root image (the first image from which the incremental image has started)
-
-|`baseImage` +
-string
-|
-
-
-the base image used for this build
-
-|`artifacts` +
-*xref:#_camel_apache_org_v1_Artifact[[\]Artifact]*
-|
-
-
-a list of artifacts contained in the build
-
-|`error` +
-string
-|
-
-
-the error description (if any)
-
-|`failure` +
-*xref:#_camel_apache_org_v1_Failure[Failure]*
-|
-
-
-the reason of the failure (if any)
-
-|`startedAt` +
-*https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta[Kubernetes meta/v1.Time]*
-|
-
-
-the time when it started
-
-|`conditions` +
-*xref:#_camel_apache_org_v1_BuildCondition[[\]BuildCondition]*
-|
-
-
-a list of conditions occurred during the build
-
-|`duration` +
-string
-|
-
-
-how long it took for the build
-Change to Duration / ISO 8601 when CRD uses OpenAPI spec v3
-https://github.com/OAI/OpenAPI-Specification/issues/845
-
-
-|===
 
 [#_camel_apache_org_v1_BuildahTask]
 === BuildahTask
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 BuildahTask is used to configure Buildah.
 
@@ -914,7 +742,7 @@ docker image to use
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 BuilderTask is the generic task in charge of building the application image.
 
@@ -994,7 +822,7 @@ the configuration of the project to build on Git
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_CamelCatalogSpec, CamelCatalogSpec>>
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalogSpec, DeprecatedCamelCatalogSpec>>
 
 CamelArtifact represent the configuration for a feature offered by Camel.
 
@@ -1116,7 +944,7 @@ Maven Artifact
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_CamelCatalogStatus, CamelCatalogStatus>>
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalogStatus, DeprecatedCamelCatalogStatus>>
 
 CamelCatalogCondition describes the state of a resource at a certain point.
 
@@ -1185,100 +1013,17 @@ CamelCatalogConditionType --.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_CamelCatalogStatus, CamelCatalogStatus>>
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalogStatus, DeprecatedCamelCatalogStatus>>
 
 CamelCatalogPhase -- .
 
-
-[#_camel_apache_org_v1_CamelCatalogSpec]
-=== CamelCatalogSpec
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_CamelCatalog, CamelCatalog>>
-
-CamelCatalogSpec specify what features a Camel runtime provides.
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`runtime` +
-*xref:#_camel_apache_org_v1_RuntimeSpec[RuntimeSpec]*
-|
-
-
-the runtime targeted for the catalog
-
-|`artifacts` +
-*xref:#_camel_apache_org_v1_CamelArtifact[map[string\]github.com/apache/camel-k/v2/pkg/apis/camel/v1.CamelArtifact]*
-|
-
-
-artifacts required by this catalog
-
-|`loaders` +
-*xref:#_camel_apache_org_v1_CamelLoader[map[string\]github.com/apache/camel-k/v2/pkg/apis/camel/v1.CamelLoader]*
-|
-
-
-loaders required by this catalog
-
-
-|===
-
-[#_camel_apache_org_v1_CamelCatalogStatus]
-=== CamelCatalogStatus
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_CamelCatalog, CamelCatalog>>
-
-CamelCatalogStatus defines the observed state of CamelCatalog.
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`observedGeneration` +
-int64
-|
-
-
-ObservedGeneration is the most recent generation observed for this Catalog.
-
-|`phase` +
-*xref:#_camel_apache_org_v1_CamelCatalogPhase[CamelCatalogPhase]*
-|
-
-
-the actual phase
-
-|`conditions` +
-*xref:#_camel_apache_org_v1_CamelCatalogCondition[[\]CamelCatalogCondition]*
-|
-
-
-a list of events happened for the CamelCatalog
-
-|`image` +
-string
-|
-
-
-the container image available for building an application with this catalog
-
-
-|===
 
 [#_camel_apache_org_v1_CamelLoader]
 === CamelLoader
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_CamelCatalogSpec, CamelCatalogSpec>>
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalogSpec, DeprecatedCamelCatalogSpec>>
 
 CamelLoader represents the configuration required to load a DSL.
 
@@ -1782,6 +1527,267 @@ one to many header specifications
 
 |===
 
+[#_camel_apache_org_v1_DeprecatedBuildSpec]
+=== DeprecatedBuildSpec
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_DeprecatedBuild, DeprecatedBuild>>
+
+BuildSpec defines the list of tasks to be execute for a Build. From Camel K version 2, it would be more appropriate
+to think it as pipeline.
+Deprecated: not used in Camel K v3.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`tasks` +
+*xref:#_camel_apache_org_v1_DeprecatedTask[[\]DeprecatedTask]*
+|
+
+
+The sequence of tasks (pipeline) to be performed.
+
+|`configuration` +
+*xref:#_camel_apache_org_v1_BuildConfiguration[BuildConfiguration]*
+|
+
+
+The configuration that should be used to perform the Build.
+
+Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
+
+|`toolImage` +
+string
+|
+
+
+The container image to be used to run the build.
+
+Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
+
+|`operatorNamespace` +
+string
+|
+
+
+The namespace where to run the builder Pod (must be the same of the operator in charge of this Build reconciliation).
+
+Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
+
+|`timeout` +
+*https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#duration-v1-meta[Kubernetes meta/v1.Duration]*
+|
+
+
+Timeout defines the Build maximum execution duration.
+The Build deadline is set to the Build start time plus the Timeout duration.
+If the Build deadline is exceeded, the Build context is canceled,
+and its phase set to BuildPhaseFailed.
+
+|`maxRunningBuilds` +
+int32
+|
+
+
+the maximum amount of parallel running builds started by this operator instance.
+
+Deprecated: no longer in use in Camel K 2 - maintained for backward compatibility
+
+
+|===
+
+[#_camel_apache_org_v1_DeprecatedBuildStatus]
+=== DeprecatedBuildStatus
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_DeprecatedBuild, DeprecatedBuild>>
+
+BuildStatus defines the observed state of Build.
+Deprecated: not used in Camel K v3.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`observedGeneration` +
+int64
+|
+
+
+ObservedGeneration is the most recent generation observed for this Build.
+
+|`phase` +
+*xref:#_camel_apache_org_v1_BuildPhase[BuildPhase]*
+|
+
+
+describes the phase
+
+|`image` +
+string
+|
+
+
+the image name built
+
+|`digest` +
+string
+|
+
+
+the digest from image
+
+|`rootImage` +
+string
+|
+
+
+root image (the first image from which the incremental image has started)
+
+|`baseImage` +
+string
+|
+
+
+the base image used for this build
+
+|`artifacts` +
+*xref:#_camel_apache_org_v1_Artifact[[\]Artifact]*
+|
+
+
+a list of artifacts contained in the build
+
+|`error` +
+string
+|
+
+
+the error description (if any)
+
+|`failure` +
+*xref:#_camel_apache_org_v1_Failure[Failure]*
+|
+
+
+the reason of the failure (if any)
+
+|`startedAt` +
+*https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta[Kubernetes meta/v1.Time]*
+|
+
+
+the time when it started
+
+|`conditions` +
+*xref:#_camel_apache_org_v1_BuildCondition[[\]BuildCondition]*
+|
+
+
+a list of conditions occurred during the build
+
+|`duration` +
+string
+|
+
+
+how long it took for the build
+Change to Duration / ISO 8601 when CRD uses OpenAPI spec v3
+https://github.com/OAI/OpenAPI-Specification/issues/845
+
+
+|===
+
+[#_camel_apache_org_v1_DeprecatedCamelCatalogSpec]
+=== DeprecatedCamelCatalogSpec
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalog, DeprecatedCamelCatalog>>
+
+CamelCatalogSpec specify what features a Camel runtime provides.
+Deprecated: not used in Camel K v3.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`runtime` +
+*xref:#_camel_apache_org_v1_RuntimeSpec[RuntimeSpec]*
+|
+
+
+the runtime targeted for the catalog
+
+|`artifacts` +
+*xref:#_camel_apache_org_v1_CamelArtifact[map[string\]github.com/apache/camel-k/v2/pkg/apis/camel/v1.CamelArtifact]*
+|
+
+
+artifacts required by this catalog
+
+|`loaders` +
+*xref:#_camel_apache_org_v1_CamelLoader[map[string\]github.com/apache/camel-k/v2/pkg/apis/camel/v1.CamelLoader]*
+|
+
+
+loaders required by this catalog
+
+
+|===
+
+[#_camel_apache_org_v1_DeprecatedCamelCatalogStatus]
+=== DeprecatedCamelCatalogStatus
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalog, DeprecatedCamelCatalog>>
+
+CamelCatalogStatus defines the observed state of CamelCatalog.
+Deprecated: not used in Camel K v3.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`observedGeneration` +
+int64
+|
+
+
+ObservedGeneration is the most recent generation observed for this Catalog.
+
+|`phase` +
+*xref:#_camel_apache_org_v1_CamelCatalogPhase[CamelCatalogPhase]*
+|
+
+
+the actual phase
+
+|`conditions` +
+*xref:#_camel_apache_org_v1_CamelCatalogCondition[[\]CamelCatalogCondition]*
+|
+
+
+a list of events happened for the CamelCatalog
+
+|`image` +
+string
+|
+
+
+the container image available for building an application with this catalog
+
+
+|===
+
 [#_camel_apache_org_v1_DeprecatedIntegrationProfileCondition]
 === DeprecatedIntegrationProfileCondition
 
@@ -1886,6 +1892,81 @@ defines in what phase the IntegrationProfile is found
 
 
 which are the conditions met (particularly useful when in ERROR phase)
+
+
+|===
+
+[#_camel_apache_org_v1_DeprecatedTask]
+=== DeprecatedTask
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_DeprecatedBuildSpec, DeprecatedBuildSpec>>
+
+Task represents the abstract task. Only one of the task should be configured to represent the specific task chosen.
+Deprecated: not used in Camel K v3.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`builder` +
+*xref:#_camel_apache_org_v1_BuilderTask[BuilderTask]*
+|
+
+
+a BuilderTask, used to generate and build the project
+
+|`custom` +
+*xref:#_camel_apache_org_v1_UserTask[UserTask]*
+|
+
+
+User customizable task execution. These are executed after the build and before the package task.
+
+|`package` +
+*xref:#_camel_apache_org_v1_BuilderTask[BuilderTask]*
+|
+
+
+Application pre publishing
+a PackageTask, used to package the project
+
+|`buildah` +
+*xref:#_camel_apache_org_v1_BuildahTask[BuildahTask]*
+|
+
+
+Deprecated: no longer in use
+
+|`kaniko` +
+*xref:#_camel_apache_org_v1_KanikoTask[KanikoTask]*
+|
+
+
+Deprecated: no longer in use
+
+|`spectrum` +
+*xref:#_camel_apache_org_v1_SpectrumTask[SpectrumTask]*
+|
+
+
+Deprecated: no longer in use
+
+|`s2i` +
+*xref:#_camel_apache_org_v1_S2iTask[S2iTask]*
+|
+
+
+Deprecated: no longer in use
+
+|`jib` +
+*xref:#_camel_apache_org_v1_JibTask[JibTask]*
+|
+
+
+a JibTask, for Jib strategy
 
 
 |===
@@ -2213,7 +2294,7 @@ ExtraDirectories -- .
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_BuildStatus, BuildStatus>>
+* <<#_camel_apache_org_v1_DeprecatedBuildStatus, DeprecatedBuildStatus>>
 * <<#_camel_apache_org_v1_IntegrationKitStatus, IntegrationKitStatus>>
 
 Failure represent a message specifying the reason and the time of an event failure.
@@ -2911,21 +2992,21 @@ IntegrationKitTraits defines traits assigned to an `IntegrationKit`.
 |Description
 
 |`builder` +
-*xref:#_camel_apache_org_v1_trait_BuilderTrait[BuilderTrait]*
+*xref:#_camel_apache_org_v1_trait_DeprecatedBuilderTrait[DeprecatedBuilderTrait]*
 |
 
 
 The builder trait is internally used to determine the best strategy to build and configure IntegrationKits.
 
 |`camel` +
-*xref:#_camel_apache_org_v1_trait_CamelTrait[CamelTrait]*
+*xref:#_camel_apache_org_v1_trait_DeprecatedCamelTrait[DeprecatedCamelTrait]*
 |
 
 
 The Camel trait sets up Camel configuration.
 
 |`quarkus` +
-*xref:#_camel_apache_org_v1_trait_QuarkusTrait[QuarkusTrait]*
+*xref:#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait[DeprecatedQuarkusTrait]*
 |
 
 
@@ -2934,7 +3015,7 @@ It's enabled by default.
 NOTE: Compiling to a native executable, requires at least 4GiB of memory, so the Pod running the native build must have enough memory available.
 
 |`registry` +
-*xref:#_camel_apache_org_v1_trait_RegistryTrait[RegistryTrait]*
+*xref:#_camel_apache_org_v1_trait_DeprecatedRegistryTrait[DeprecatedRegistryTrait]*
 |
 
 
@@ -3602,6 +3683,104 @@ string
 
 custom SA to use for the Integration
 
+|`deploy` +
+*xref:#_camel_apache_org_v1_IntegrationSpecDeploy[IntegrationSpecDeploy]*
+|
+
+
+refers to which build image to deploy
+
+|`camel` +
+*xref:#_camel_apache_org_v1_IntegrationSpecCamel[IntegrationSpecCamel]*
+|
+
+
+Camel configuration
+
+
+|===
+
+[#_camel_apache_org_v1_IntegrationSpecCamel]
+=== IntegrationSpecCamel
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationSpec, IntegrationSpec>>
+
+IntegrationSpecCamel represent the desired Camel export configuration.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`runtimeProvider` +
+string
+|
+
+
+The Camel runtime provider to export to (quarkus, spring-boot or main).
+
+|`runtimeVersion` +
+string
+|
+
+
+The Camel runtime version.
+
+|`camelVersion` +
+string
+|
+
+
+The Camel core version to use. This may be only required by Spring Boot runtime where we
+need to provide both the runtime version and the Camel version to use.
+
+|`properties` +
+[]string
+|
+
+
+A list of application.properties to be exported within the build.
+
+|`skipObservabilityServices` +
+bool
+|
+
+
+Whether to skip the default Camel Observability Services dependency
+
+
+|===
+
+[#_camel_apache_org_v1_IntegrationSpecDeploy]
+=== IntegrationSpecDeploy
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationSpec, IntegrationSpec>>
+
+IntegrationSpecDeploy represent the desired IntegrationBuild ref or hash to deploy.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`ref` +
+string
+|
+
+
+Which build ref image to use
+
+|`auto` +
+bool
+|
+
+
+Automatically use the latest available build ref
+
 
 |===
 
@@ -3625,6 +3804,20 @@ int64
 
 
 ObservedGeneration is the most recent generation observed for this Integration.
+
+|`build` +
+*xref:#_camel_apache_org_v1_IntegrationStatusBuild[IntegrationStatusBuild]*
+|
+
+
+the last build ref
+
+|`deploy` +
+*xref:#_camel_apache_org_v1_IntegrationStatusDeployment[IntegrationStatusDeployment]*
+|
+
+
+the actual build ref deployed
 
 |`phase` +
 *xref:#_camel_apache_org_v1_IntegrationPhase[IntegrationPhase]*
@@ -3781,6 +3974,85 @@ the timestamp representing the last time when this integration was deployed.
 
 
 the timestamp representing the last time when this integration was built.
+
+
+|===
+
+[#_camel_apache_org_v1_IntegrationStatusBuild]
+=== IntegrationStatusBuild
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationStatus, IntegrationStatus>>
+
+IntegrationStatusBuild represent the latest build and related phase.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`hash` +
+string
+|
+
+
+The integration hash calculated for this build
+
+|`ref` +
+string
+|
+
+
+The build ref
+
+|`phase` +
+*xref:#_camel_apache_org_v1_IntegrationStatusBuildPhase[IntegrationStatusBuildPhase]*
+|
+
+
+The phase of this build
+
+
+|===
+
+[#_camel_apache_org_v1_IntegrationStatusBuildPhase]
+=== IntegrationStatusBuildPhase(`string` alias)
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationStatusBuild, IntegrationStatusBuild>>
+
+IntegrationStatusBuildPhase --.
+
+
+[#_camel_apache_org_v1_IntegrationStatusDeployment]
+=== IntegrationStatusDeployment
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationStatus, IntegrationStatus>>
+
+IntegrationStatusDeployment represent the active deployment and related phase.
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`ref` +
+string
+|
+
+
+The build ref
+
+|`phase` +
+string
+|
+
+
+The phase of the deployment
 
 
 |===
@@ -4118,7 +4390,7 @@ JSONSchemaURL represents a schema url.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 JibTask is used to configure Jib.
 
@@ -4422,7 +4694,7 @@ Properties --
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 KanikoTask is used to configure Kaniko.
 
@@ -5543,7 +5815,7 @@ RuntimeProvider is the provider chosen for the runtime.
 *Appears on:*
 
 * <<#_camel_apache_org_v1_BuilderTask, BuilderTask>>
-* <<#_camel_apache_org_v1_CamelCatalogSpec, CamelCatalogSpec>>
+* <<#_camel_apache_org_v1_DeprecatedCamelCatalogSpec, DeprecatedCamelCatalogSpec>>
 
 RuntimeSpec represents the configuration for the Java runtime in charge to execute the Camel application.
 
@@ -5602,7 +5874,7 @@ features offered by this runtime
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 S2iTask is used to configure S2I.
 
@@ -5776,7 +6048,7 @@ SourceType represents an available source type.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 SpectrumTask is used to configure Spectrum.
 
@@ -5827,80 +6099,6 @@ string
 
 
 
-
-
-|===
-
-[#_camel_apache_org_v1_Task]
-=== Task
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_BuildSpec, BuildSpec>>
-
-Task represents the abstract task. Only one of the task should be configured to represent the specific task chosen.
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`builder` +
-*xref:#_camel_apache_org_v1_BuilderTask[BuilderTask]*
-|
-
-
-a BuilderTask, used to generate and build the project
-
-|`custom` +
-*xref:#_camel_apache_org_v1_UserTask[UserTask]*
-|
-
-
-User customizable task execution. These are executed after the build and before the package task.
-
-|`package` +
-*xref:#_camel_apache_org_v1_BuilderTask[BuilderTask]*
-|
-
-
-Application pre publishing
-a PackageTask, used to package the project
-
-|`buildah` +
-*xref:#_camel_apache_org_v1_BuildahTask[BuildahTask]*
-|
-
-
-Deprecated: no longer in use
-
-|`kaniko` +
-*xref:#_camel_apache_org_v1_KanikoTask[KanikoTask]*
-|
-
-
-Deprecated: no longer in use
-
-|`spectrum` +
-*xref:#_camel_apache_org_v1_SpectrumTask[SpectrumTask]*
-|
-
-
-Deprecated: no longer in use
-
-|`s2i` +
-*xref:#_camel_apache_org_v1_S2iTask[S2iTask]*
-|
-
-
-Deprecated: no longer in use
-
-|`jib` +
-*xref:#_camel_apache_org_v1_JibTask[JibTask]*
-|
-
-
-a JibTask, for Jib strategy
 
 
 |===
@@ -6006,20 +6204,6 @@ Traits represents the collection of trait configurations.
 
 The configuration of Affinity trait
 
-|`builder` +
-*xref:#_camel_apache_org_v1_trait_BuilderTrait[BuilderTrait]*
-|
-
-
-The configuration of Builder trait
-
-|`camel` +
-*xref:#_camel_apache_org_v1_trait_CamelTrait[CamelTrait]*
-|
-
-
-The configuration of Camel trait
-
 |`container` +
 *xref:#_camel_apache_org_v1_trait_ContainerTrait[ContainerTrait]*
 |
@@ -6033,13 +6217,6 @@ The configuration of Container trait
 
 
 The configuration of Cron trait
-
-|`dependencies` +
-*xref:#_camel_apache_org_v1_trait_DependenciesTrait[DependenciesTrait]*
-|
-
-
-The configuration of Dependencies trait
 
 |`deployer` +
 *xref:#_camel_apache_org_v1_trait_DeployerTrait[DeployerTrait]*
@@ -6061,13 +6238,6 @@ The configuration of Deployment trait
 
 
 The configuration of Environment trait
-
-|`error-handler` +
-*xref:#_camel_apache_org_v1_trait_ErrorHandlerTrait[ErrorHandlerTrait]*
-|
-
-
-Deprecated: no longer in use.
 
 |`gateway` +
 *xref:#_camel_apache_org_v1_trait_GatewayTrait[GatewayTrait]*
@@ -6118,26 +6288,12 @@ The configuration of Init Containers trait
 
 The configuration of Istio trait
 
-|`jolokia` +
-*xref:#_camel_apache_org_v1_trait_JolokiaTrait[JolokiaTrait]*
-|
-
-
-Deprecated: no longer in use.
-
 |`jvm` +
 *xref:#_camel_apache_org_v1_trait_JVMTrait[JVMTrait]*
 |
 
 
 The configuration of JVM trait
-
-|`kamelets` +
-*xref:#_camel_apache_org_v1_trait_KameletsTrait[KameletsTrait]*
-|
-
-
-The configuration of Kamelets trait
 
 |`keda` +
 *xref:#_camel_apache_org_v1_trait_KedaTrait[KedaTrait]*
@@ -6146,13 +6302,6 @@ The configuration of Kamelets trait
 
 The configuration of Keda trait
 
-|`knative` +
-*xref:#_camel_apache_org_v1_trait_KnativeTrait[KnativeTrait]*
-|
-
-
-Deprecated: no longer in use.
-
 |`knative-service` +
 *xref:#_camel_apache_org_v1_trait_KnativeServiceTrait[KnativeServiceTrait]*
 |
@@ -6160,33 +6309,12 @@ Deprecated: no longer in use.
 
 The configuration of Knative Service trait
 
-|`logging` +
-*xref:#_camel_apache_org_v1_trait_LoggingTrait[LoggingTrait]*
-|
-
-
-Deprecated: no longer in use.
-
-|`master` +
-*xref:#_camel_apache_org_v1_trait_MasterTrait[MasterTrait]*
-|
-
-
-Deprecated: no longer in use.
-
 |`mount` +
 *xref:#_camel_apache_org_v1_trait_MountTrait[MountTrait]*
 |
 
 
 The configuration of Mount trait
-
-|`openapi` +
-*xref:#_camel_apache_org_v1_trait_OpenAPITrait[OpenAPITrait]*
-|
-
-
-Deprecated: no longer in use.
 
 |`owner` +
 *xref:#_camel_apache_org_v1_trait_OwnerTrait[OwnerTrait]*
@@ -6202,13 +6330,6 @@ The configuration of Owner trait
 
 The configuration of PDB trait
 
-|`platform` +
-*xref:#_camel_apache_org_v1_trait_PlatformTrait[PlatformTrait]*
-|
-
-
-The configuration of Platform trait
-
 |`pod` +
 *xref:#_camel_apache_org_v1_trait_PodTrait[PodTrait]*
 |
@@ -6216,40 +6337,12 @@ The configuration of Platform trait
 
 The configuration of Pod trait.
 
-|`prometheus` +
-*xref:#_camel_apache_org_v1_trait_PrometheusTrait[PrometheusTrait]*
-|
-
-
-The configuration of Prometheus trait
-
 |`pull-secret` +
 *xref:#_camel_apache_org_v1_trait_PullSecretTrait[PullSecretTrait]*
 |
 
 
 The configuration of Pull Secret trait
-
-|`quarkus` +
-*xref:#_camel_apache_org_v1_trait_QuarkusTrait[QuarkusTrait]*
-|
-
-
-The configuration of Quarkus trait
-
-|`registry` +
-*xref:#_camel_apache_org_v1_trait_RegistryTrait[RegistryTrait]*
-|
-
-
-Deprecated: no longer in use.
-
-|`route` +
-*xref:#_camel_apache_org_v1_trait_RouteTrait[RouteTrait]*
-|
-
-
-Deprecated: use ingress instead.
 
 |`security-context` +
 *xref:#_camel_apache_org_v1_trait_SecurityContextTrait[SecurityContextTrait]*
@@ -6265,20 +6358,6 @@ The configuration of Security Context trait
 
 The configuration of Service trait
 
-|`service-binding` +
-*xref:#_camel_apache_org_v1_trait_ServiceBindingTrait[ServiceBindingTrait]*
-|
-
-
-Deprecated: no longer in use.
-
-|`telemetry` +
-*xref:#_camel_apache_org_v1_trait_TelemetryTrait[TelemetryTrait]*
-|
-
-
-Deprecated: no longer in use.
-
 |`toleration` +
 *xref:#_camel_apache_org_v1_trait_TolerationTrait[TolerationTrait]*
 |
@@ -6291,28 +6370,147 @@ The configuration of Toleration trait
 |
 
 
-Deprecated: no longer in use.
+No longer in use
+
+|`builder` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedBuilderTrait[DeprecatedBuilderTrait]*
+|
+
+
+No longer in use
+
+|`camel` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedCamelTrait[DeprecatedCamelTrait]*
+|
+
+
+No longer in use
+
+|`dependencies` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedDependenciesTrait[DeprecatedDependenciesTrait]*
+|
+
+
+No longer in use
+
+|`error-handler` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedErrorHandlerTrait[DeprecatedErrorHandlerTrait]*
+|
+
+
+No longer in use.
+
+|`jolokia` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedJolokiaTrait[DeprecatedJolokiaTrait]*
+|
+
+
+No longer in use.
+
+|`kamelets` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedKameletsTrait[DeprecatedKameletsTrait]*
+|
+
+
+// No longer in use.
+
+|`knative` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedKnativeTrait[DeprecatedKnativeTrait]*
+|
+
+
+No longer in use.
+
+|`logging` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedLoggingTrait[DeprecatedLoggingTrait]*
+|
+
+
+No longer in use.
+
+|`master` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedMasterTrait[DeprecatedMasterTrait]*
+|
+
+
+No longer in use.
+
+|`openapi` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedOpenAPITrait[DeprecatedOpenAPITrait]*
+|
+
+
+No longer in use.
+
+|`platform` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedPlatformTrait[DeprecatedPlatformTrait]*
+|
+
+
+No longer in use
+
+|`prometheus` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedPrometheusTrait[DeprecatedPrometheusTrait]*
+|
+
+
+No longer in use
+
+|`quarkus` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait[DeprecatedQuarkusTrait]*
+|
+
+
+No longer in use
+
+|`registry` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedRegistryTrait[DeprecatedRegistryTrait]*
+|
+
+
+No longer in use
+
+|`route` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedRouteTrait[DeprecatedRouteTrait]*
+|
+
+
+No longer in use
+
+|`service-binding` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedServiceBindingTrait[DeprecatedServiceBindingTrait]*
+|
+
+
+No longer in use
+
+|`telemetry` +
+*xref:#_camel_apache_org_v1_trait_DeprecatedTelemetryTrait[DeprecatedTelemetryTrait]*
+|
+
+
+No longer in use
 
 |`strimzi` +
 *xref:#_camel_apache_org_v1_TraitSpec[TraitSpec]*
 |
 
 
-Deprecated: no longer in use.
+No longer in use
 
 |`3scale` +
 *xref:#_camel_apache_org_v1_TraitSpec[TraitSpec]*
 |
 
 
-Deprecated: no longer in use.
+No longer in use
 
 |`tracing` +
 *xref:#_camel_apache_org_v1_TraitSpec[TraitSpec]*
 |
 
 
-Deprecated: no longer in use.
+No longer in use
 
 
 |===
@@ -6328,7 +6526,7 @@ TypeSlot represent a kind of data (ie, input, output, ...).
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_Task, Task>>
+* <<#_camel_apache_org_v1_DeprecatedTask, DeprecatedTask>>
 
 UserTask is used to execute any generic custom operation.
 
@@ -6511,174 +6709,6 @@ Path to a file containing the password for the base truststore.
 
 |===
 
-[#_camel_apache_org_v1_trait_BuilderTrait]
-=== BuilderTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The builder trait is internally used to determine the best strategy to
-build and configure IntegrationKits.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-|`verbose` +
-bool
-|
-
-
-Deprecated: no longer in use
-
-|`properties` +
-[]string
-|
-
-
-A list of properties to be provided to the build task
-
-|`strategy` +
-string
-|
-
-
-Deprecated: no longer in use
-
-|`baseImage` +
-string
-|
-
-
-Specify a base image. In order to have the application working properly it must be a container image which has a Java JDK
-installed and ready to use on path (ie `/usr/bin/java`).
-
-|`incrementalImageBuild` +
-bool
-|
-
-
-Use the incremental image build option, to reuse existing containers (default `true`)
-
-|`orderStrategy` +
-string
-|
-
-
-Deprecated: no longer in use
-
-|`requestCPU` +
-string
-|
-
-
-Deprecated: no longer in use.
-
-|`requestMemory` +
-string
-|
-
-
-Deprecated: no longer in use.
-
-|`limitCPU` +
-string
-|
-
-
-Deprecated: no longer in use.
-
-|`limitMemory` +
-string
-|
-
-
-Deprecated: no longer in use.
-
-|`mavenProfiles` +
-[]string
-|
-
-
-Deprecated: no longer in use.
-
-|`tasks` +
-[]string
-|
-
-
-Deprecated: no longer in use.
-
-|`tasksFilter` +
-string
-|
-
-
-Deprecated: no longer in use.
-
-|`tasksRequestCPU` +
-[]string
-|
-
-
-A list of request cpu configuration for the specific task with format `<task-name>:<request-cpu-conf>`.
-
-|`tasksRequestMemory` +
-[]string
-|
-
-
-A list of request memory configuration for the specific task with format `<task-name>:<request-memory-conf>`.
-
-|`tasksLimitCPU` +
-[]string
-|
-
-
-A list of limit cpu configuration for the specific task with format `<task-name>:<limit-cpu-conf>`.
-
-|`tasksLimitMemory` +
-[]string
-|
-
-
-A list of limit memory configuration for the specific task with format `<task-name>:<limit-memory-conf>`.
-
-|`nodeSelector` +
-map[string]string
-|
-
-
-Defines a set of nodes the builder pod is eligible to be scheduled on, based on labels on the node.
-
-|`annotations` +
-map[string]string
-|
-
-
-When using `pod` strategy, annotation to use for the builder pod.
-
-|`platforms` +
-[]string
-|
-
-
-The list of manifest platforms to use to build a container image (default `linux/amd64`).
-
-
-|===
-
 [#_camel_apache_org_v1_trait_CACertConfig]
 === CACertConfig
 
@@ -6699,62 +6729,6 @@ string
 
 
 Path to the PEM-encoded CA certificate file to import.
-
-
-|===
-
-[#_camel_apache_org_v1_trait_CamelTrait]
-=== CamelTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The Camel trait can be used to configure versions of Camel runtime and related libraries, it cannot be disabled.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-|`runtimeProvider` +
-string
-|
-
-
-The runtime provider to use for the integration. (Default, plain Quarkus).
-
-|`runtimeVersion` +
-string
-|
-
-
-The runtime version to use for the integration. It overrides the default version set in the Integration Platform.
-You can use a fixed version (for example "3.2.3") or a semantic version (for example "3.x") which will try to resolve
-to the best matching Catalog existing on the cluster (Default, the one provided by the operator version).
-
-|`properties` +
-[]string
-|
-
-
-A list of properties to be provided to the Integration runtime
-
-|`skipObservabilityServices` +
-bool
-|
-
-
-Whether to skip the default Camel Observability Services dependency
 
 
 |===
@@ -7079,32 +7053,6 @@ It defaults to 2.
 
 |===
 
-[#_camel_apache_org_v1_trait_DependenciesTrait]
-=== DependenciesTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The Dependencies trait is internally used to automatically add runtime dependencies based on the
-integration that the user wants to run.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-
-|===
-
 [#_camel_apache_org_v1_trait_DeployerTrait]
 === DeployerTrait
 
@@ -7209,6 +7157,1080 @@ Defaults to `25%`.
 
 |===
 
+[#_camel_apache_org_v1_trait_DeprecatedBuilderTrait]
+=== DeprecatedBuilderTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`verbose` +
+bool
+|
+
+
+
+
+|`properties` +
+[]string
+|
+
+
+
+
+|`strategy` +
+string
+|
+
+
+
+
+|`baseImage` +
+string
+|
+
+
+
+
+|`incrementalImageBuild` +
+bool
+|
+
+
+
+
+|`orderStrategy` +
+string
+|
+
+
+
+
+|`requestCPU` +
+string
+|
+
+
+
+
+|`requestMemory` +
+string
+|
+
+
+
+
+|`limitCPU` +
+string
+|
+
+
+
+
+|`limitMemory` +
+string
+|
+
+
+
+
+|`mavenProfiles` +
+[]string
+|
+
+
+
+
+|`tasks` +
+[]string
+|
+
+
+
+
+|`tasksFilter` +
+string
+|
+
+
+
+
+|`tasksRequestCPU` +
+[]string
+|
+
+
+
+
+|`tasksRequestMemory` +
+[]string
+|
+
+
+
+
+|`tasksLimitCPU` +
+[]string
+|
+
+
+
+
+|`tasksLimitMemory` +
+[]string
+|
+
+
+
+
+|`nodeSelector` +
+map[string]string
+|
+
+
+
+
+|`annotations` +
+map[string]string
+|
+
+
+
+
+|`platforms` +
+[]string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedCamelTrait]
+=== DeprecatedCamelTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`runtimeProvider` +
+string
+|
+
+
+
+
+|`runtimeVersion` +
+string
+|
+
+
+
+
+|`properties` +
+[]string
+|
+
+
+
+
+|`skipObservabilityServices` +
+bool
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedDependenciesTrait]
+=== DeprecatedDependenciesTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedErrorHandlerTrait]
+=== DeprecatedErrorHandlerTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+WARNING: This trait is no longer in use.
+
+The error-handler is a platform trait used to inject Error Handler source into the integration runtime.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`ref` +
+string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedJolokiaTrait]
+=== DeprecatedJolokiaTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`CACert` +
+string
+|
+
+
+
+
+|`clientPrincipal` +
+[]string
+|
+
+
+
+
+|`discoveryEnabled` +
+bool
+|
+
+
+
+
+|`extendedClientCheck` +
+bool
+|
+
+
+
+
+|`host` +
+string
+|
+
+
+
+
+|`password` +
+string
+|
+
+
+
+
+|`port` +
+int32
+|
+
+
+
+
+|`protocol` +
+string
+|
+
+
+
+
+|`user` +
+string
+|
+
+
+
+
+|`useSSLClientAuthentication` +
+bool
+|
+
+
+
+
+|`options` +
+[]string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedKameletsTrait]
+=== DeprecatedKameletsTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`auto` +
+bool
+|
+
+
+Automatically inject all referenced Kamelets and their default configuration (enabled by default)
+
+|`list` +
+string
+|
+
+
+Comma separated list of Kamelet names to load into the current integration
+
+|`mountPoint` +
+string
+|
+
+
+The directory where the application mounts and reads Kamelet spec (default `/etc/camel/kamelets`)
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedKnativeTrait]
+=== DeprecatedKnativeTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`config` +
+string
+|
+
+
+
+
+|`channelSources` +
+[]string
+|
+
+
+
+
+|`channelSinks` +
+[]string
+|
+
+
+
+
+|`endpointSources` +
+[]string
+|
+
+
+
+
+|`endpointSinks` +
+[]string
+|
+
+
+
+
+|`eventSources` +
+[]string
+|
+
+
+
+
+|`eventSinks` +
+[]string
+|
+
+
+
+
+|`filterSourceChannels` +
+bool
+|
+
+
+
+
+|`sinkBinding` +
+bool
+|
+
+
+
+
+|`auto` +
+bool
+|
+
+
+
+
+|`namespaceLabel` +
+bool
+|
+
+
+
+
+|`filters` +
+[]string
+|
+
+
+
+
+|`filterEventType` +
+bool
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedLoggingTrait]
+=== DeprecatedLoggingTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`color` +
+bool
+|
+
+
+
+
+|`format` +
+string
+|
+
+
+
+
+|`level` +
+string
+|
+
+
+
+
+|`json` +
+bool
+|
+
+
+
+
+|`jsonPrettyPrint` +
+bool
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedMasterTrait]
+=== DeprecatedMasterTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`auto` +
+bool
+|
+
+
+
+
+|`includeDelegateDependencies` +
+bool
+|
+
+
+
+
+|`resourceName` +
+string
+|
+
+
+
+
+|`resourceType` +
+string
+|
+
+
+
+
+|`labelKey` +
+string
+|
+
+
+
+
+|`labelValue` +
+string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedOpenAPITrait]
+=== DeprecatedOpenAPITrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`configmaps` +
+[]string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedPlatformTrait]
+=== DeprecatedPlatformTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`createDefault` +
+bool
+|
+
+
+
+
+|`global` +
+bool
+|
+
+
+
+
+|`auto` +
+bool
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedPrometheusTrait]
+=== DeprecatedPrometheusTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`podMonitor` +
+bool
+|
+
+
+
+
+|`podMonitorLabels` +
+[]string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait]
+=== DeprecatedQuarkusTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`PlatformBaseTrait` +
+*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
+|(Members of `PlatformBaseTrait` are embedded into this type.)
+
+
+
+
+|`packageTypes` +
+*xref:#_camel_apache_org_v1_trait_QuarkusPackageType[[\]QuarkusPackageType]*
+|
+
+
+
+
+|`buildMode` +
+*xref:#_camel_apache_org_v1_trait_QuarkusMode[[\]QuarkusMode]*
+|
+
+
+
+
+|`nativeBaseImage` +
+string
+|
+
+
+
+
+|`nativeBuilderImage` +
+string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedRegistryTrait]
+=== DeprecatedRegistryTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedRouteTrait]
+=== DeprecatedRouteTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`annotations` +
+map[string]string
+|
+
+
+
+
+|`host` +
+string
+|
+
+
+
+
+|`tlsTermination` +
+string
+|
+
+
+
+
+|`tlsCertificate` +
+string
+|
+
+
+
+
+|`tlsCertificateSecret` +
+string
+|
+
+
+
+
+|`tlsKey` +
+string
+|
+
+
+
+
+|`tlsKeySecret` +
+string
+|
+
+
+
+
+|`tlsCACertificate` +
+string
+|
+
+
+
+
+|`tlsCACertificateSecret` +
+string
+|
+
+
+
+
+|`tlsDestinationCACertificate` +
+string
+|
+
+
+
+
+|`tlsDestinationCACertificateSecret` +
+string
+|
+
+
+
+
+|`tlsInsecureEdgeTerminationPolicy` +
+string
+|
+
+
+
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedServiceBindingTrait]
+=== DeprecatedServiceBindingTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`services` +
+[]string
+|
+
+
+List of Services in the form [[apigroup/]version:]kind:[namespace/]name
+
+
+|===
+
+[#_camel_apache_org_v1_trait_DeprecatedTelemetryTrait]
+=== DeprecatedTelemetryTrait
+
+*Appears on:*
+
+* <<#_camel_apache_org_v1_Traits, Traits>>
+
+No longer in use.
+
+
+[cols="2,2a",options="header"]
+|===
+|Field
+|Description
+
+|`Trait` +
+*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
+|(Members of `Trait` are embedded into this type.)
+
+
+
+
+|`auto` +
+bool
+|
+
+
+
+
+|`serviceName` +
+string
+|
+
+
+
+
+|`endpoint` +
+string
+|
+
+
+
+
+|`sampler` +
+string
+|
+
+
+
+
+|`sampler-ratio` +
+string
+|
+
+
+
+
+|`sampler-parent-based` +
+bool
+|
+
+
+
+
+
+|===
+
 [#_camel_apache_org_v1_trait_DiscoveryCacheType]
 === DiscoveryCacheType(`string` alias)
 
@@ -7265,40 +8287,6 @@ A list of environment variables to be added to the integration container.
 The syntax is either VAR=VALUE or VAR=[configmap{vbar}secret]:name/key, where name represents the resource name,
 and key represents the resource key to be mapped as and environment variable.
 These take precedence over any previously defined environment variables.
-
-
-|===
-
-[#_camel_apache_org_v1_trait_ErrorHandlerTrait]
-=== ErrorHandlerTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The error-handler is a platform trait used to inject Error Handler source into the integration runtime.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-|`ref` +
-string
-|
-
-
-The error handler ref name provided or found in application properties
 
 
 |===
@@ -8044,171 +9032,6 @@ Deprecated: no longer in use.
 
 |===
 
-[#_camel_apache_org_v1_trait_JolokiaTrait]
-=== JolokiaTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The Jolokia trait activates and configures the Jolokia Java agent.
-This trait is useful to enable JMX access to Camel application.
-Make sure you have the right privileges to perform such an action on the cluster.
-
-See https://jolokia.org/reference/html/manual/agents.html
-
-WARNING: The Jolokia trait is **deprecated** and will removed in future release versions:
-use `jvm.agents` configuration instead.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`CACert` +
-string
-|
-
-
-The PEM encoded CA certification file path, used to verify client certificates,
-applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-(default `/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt` for OpenShift).
-
-|`clientPrincipal` +
-[]string
-|
-
-
-The principal(s) which must be given in a client certificate to allow access to the Jolokia endpoint,
-applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-(default `clientPrincipal=cn=system:master-proxy`, `cn=hawtio-online.hawtio.svc` and `cn=fuse-console.fuse.svc` for OpenShift).
-
-|`discoveryEnabled` +
-bool
-|
-
-
-Listen for multicast requests (default `false`)
-
-|`extendedClientCheck` +
-bool
-|
-
-
-Mandate the client certificate contains a client flag in the extended key usage section,
-applicable when `protocol` is `https` and `use-ssl-client-authentication` is `true`
-(default `true` for OpenShift).
-
-|`host` +
-string
-|
-
-
-The Host address to which the Jolokia agent should bind to. If `"\*"` or `"0.0.0.0"` is given,
-the servers binds to every network interface (default `"*"`).
-
-|`password` +
-string
-|
-
-
-The password used for authentication, applicable when the `user` option is set.
-
-|`port` +
-int32
-|
-
-
-The Jolokia endpoint port (default `8778`).
-
-|`protocol` +
-string
-|
-
-
-The protocol to use, either `http` or `https` (default `https` for OpenShift)
-
-|`user` +
-string
-|
-
-
-The user to be used for authentication
-
-|`useSSLClientAuthentication` +
-bool
-|
-
-
-Whether client certificates should be used for authentication (default `true` for OpenShift).
-
-|`options` +
-[]string
-|
-
-
-A list of additional Jolokia options as defined
-in https://jolokia.org/reference/html/agents.html#agent-jvm-config[JVM agent configuration options]
-
-
-|===
-
-[#_camel_apache_org_v1_trait_KameletsTrait]
-=== KameletsTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The kamelets trait is a platform trait used to inject Kamelets into the integration runtime.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`auto` +
-bool
-|
-
-
-Automatically inject all referenced Kamelets and their default configuration (enabled by default)
-
-|`list` +
-string
-|
-
-
-Comma separated list of Kamelet names to load into the current integration
-
-|`mountPoint` +
-string
-|
-
-
-The directory where the application mounts and reads Kamelet spec (default `/etc/camel/kamelets`)
-
-
-|===
-
 [#_camel_apache_org_v1_trait_KedaSecret]
 === KedaSecret
 
@@ -8494,303 +9317,6 @@ Refer to the Knative documentation for more information.
 
 |===
 
-[#_camel_apache_org_v1_trait_KnativeTrait]
-=== KnativeTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The Knative trait automatically discovers addresses of Knative resources and inject them into the
-running integration.
-
-The Camel Knative component will then use the full configuration to configure the routes.
-
-WARNING: The Knative trait is **deprecated** and will be removed in future release versions:
-use Camel (Quarkus) Knative component instead.
-
-The trait is enabled by default when the Knative profile is active.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`config` +
-string
-|
-
-
-Can be used to inject a Knative complete configuration in JSON format.
-
-|`channelSources` +
-[]string
-|
-
-
-List of channels used as source of integration routes.
-Can contain simple channel names or full Camel URIs.
-
-|`channelSinks` +
-[]string
-|
-
-
-List of channels used as destination of integration routes.
-Can contain simple channel names or full Camel URIs.
-
-|`endpointSources` +
-[]string
-|
-
-
-List of channels used as source of integration routes.
-
-|`endpointSinks` +
-[]string
-|
-
-
-List of endpoints used as destination of integration routes.
-Can contain simple endpoint names or full Camel URIs.
-
-|`eventSources` +
-[]string
-|
-
-
-List of event types that the integration will be subscribed to.
-Can contain simple event types or full Camel URIs (to use a specific broker different from "default").
-
-|`eventSinks` +
-[]string
-|
-
-
-List of event types that the integration will produce.
-Can contain simple event types or full Camel URIs (to use a specific broker).
-
-|`filterSourceChannels` +
-bool
-|
-
-
-Enables filtering on events based on the header "ce-knativehistory". Since this header has been removed in newer versions of
-Knative, filtering is disabled by default.
-
-|`sinkBinding` +
-bool
-|
-
-
-Allows binding the integration to a sink via a Knative SinkBinding resource.
-This can be used when the integration targets a single sink.
-It's enabled by default when the integration targets a single sink
-(except when the integration is owned by a Knative source).
-
-|`auto` +
-bool
-|
-
-
-Enable automatic discovery of all trait properties.
-
-|`namespaceLabel` +
-bool
-|
-
-
-Enables the camel-k-operator to set the "bindings.knative.dev/include=true" label to the namespace
-As Knative requires this label to perform injection of K_SINK URL into the service.
-If this is false, the integration pod may start and fail, read the SinkBinding Knative documentation. (default: true)
-
-|`filters` +
-[]string
-|
-
-
-Sets filter attributes on the event stream (such as event type, source, subject and so on).
-A list of key-value pairs that represent filter attributes and its values.
-The syntax is KEY=VALUE, e.g., `source="my.source"`.
-Filter attributes get set on the Knative trigger that is being created as part of this integration.
-
-|`filterEventType` +
-bool
-|
-
-
-Enables the default filtering for the Knative trigger using the event type
-If this is true, the created Knative trigger uses the event type as a filter on the event stream when no other filter criteria is given. (default: true)
-
-
-|===
-
-[#_camel_apache_org_v1_trait_LoggingTrait]
-=== LoggingTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The Logging trait is used to configure Integration runtime logging options (such as color and format).
-The logging backend is provided by Quarkus, whose configuration is documented at https://quarkus.io/guides/logging.
-
-The Logging trait was removed: use Quarkus logging properties directly instead.
-
-Migration example:
-
-	Before: traits.logging.level=DEBUG
-	After:  -p quarkus.log.level=DEBUG
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`color` +
-bool
-|
-
-
-Colorize the log output
-
-|`format` +
-string
-|
-
-
-Logs message format
-
-|`level` +
-string
-|
-
-
-Adjust the logging level (defaults to `INFO`)
-
-|`json` +
-bool
-|
-
-
-Output the logs in JSON
-
-|`jsonPrettyPrint` +
-bool
-|
-
-
-Enable "pretty printing" of the JSON logs
-
-
-|===
-
-[#_camel_apache_org_v1_trait_MasterTrait]
-=== MasterTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The Master trait allows to configure the integration to automatically leverage Kubernetes resources for doing
-leader election and starting *master* routes only on certain instances.
-
-It's activated automatically when using the master endpoint in a route, e.g. `from("master:lockname:telegram:bots")...`.
-
-NOTE: this trait adds special permissions to the integration service account in order to read/write configmaps and read pods.
-It's recommended to use a different service account than "default" when running the integration.
-
-The Master trait was removed: it required the operator to manage RBAC explicitly, which should be
-avoided for security and simplicity reasons. Users should manually create the required Role and
-RoleBinding, then configure Quarkus properties directly:
-
-	-p quarkus.camel.cluster.kubernetes.resource-name=<integration>-lock
-	-p quarkus.camel.cluster.kubernetes.resource-type=Lease
-	-p quarkus.camel.cluster.kubernetes.labels."camel.apache.org/integration"=<integration-name>
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`auto` +
-bool
-|
-
-
-Enables automatic configuration of the trait.
-
-|`includeDelegateDependencies` +
-bool
-|
-
-
-When this flag is active, the operator analyzes the source code to add dependencies required by delegate endpoints.
-E.g. when using `master:lockname:timer`, then `camel:timer` is automatically added to the set of dependencies.
-It's enabled by default.
-
-|`resourceName` +
-string
-|
-
-
-Name of the configmap that will be used to store the lock. Defaults to "<integration-name>-lock".
-Name of the configmap/lease resource that will be used to store the lock. Defaults to "<integration-name>-lock".
-
-|`resourceType` +
-string
-|
-
-
-Type of Kubernetes resource to use for locking ("ConfigMap" or "Lease"). Defaults to "Lease".
-
-|`labelKey` +
-string
-|
-
-
-Label that will be used to identify all pods contending the lock. Defaults to "camel.apache.org/integration".
-
-|`labelValue` +
-string
-|
-
-
-Label value that will be used to identify all pods contending the lock. Defaults to the integration name.
-
-
-|===
-
 [#_camel_apache_org_v1_trait_MountTrait]
 === MountTrait
 
@@ -8872,43 +9398,6 @@ bool
 
 
 Deprecated: no longer in use.
-
-
-|===
-
-[#_camel_apache_org_v1_trait_OpenAPITrait]
-=== OpenAPITrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: The OpenAPI trait was deprecated in version 2.5.0 and is no longer active since version 2.9.0.
-
-The OpenAPI DSL trait is internally used to allow creating integrations from a OpenAPI specs.
-
-WARNING: The Openapi trait is **deprecated** and will removed in future release versions:
-use Camel REST contract first instead (see Camel core documentation).
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-|`configmaps` +
-[]string
-|
-
-
-The configmaps holding the spec of the OpenAPI (compatible with > 3.0 spec only).
 
 
 |===
@@ -9001,19 +9490,19 @@ Only one of `max-unavailable` and `min-available` can be specified.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_trait_BuilderTrait, BuilderTrait>>
-* <<#_camel_apache_org_v1_trait_CamelTrait, CamelTrait>>
 * <<#_camel_apache_org_v1_trait_ContainerTrait, ContainerTrait>>
-* <<#_camel_apache_org_v1_trait_DependenciesTrait, DependenciesTrait>>
 * <<#_camel_apache_org_v1_trait_DeployerTrait, DeployerTrait>>
 * <<#_camel_apache_org_v1_trait_DeploymentTrait, DeploymentTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedBuilderTrait, DeprecatedBuilderTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedCamelTrait, DeprecatedCamelTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedDependenciesTrait, DeprecatedDependenciesTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedErrorHandlerTrait, DeprecatedErrorHandlerTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedOpenAPITrait, DeprecatedOpenAPITrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedPlatformTrait, DeprecatedPlatformTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait, DeprecatedQuarkusTrait>>
 * <<#_camel_apache_org_v1_trait_EnvironmentTrait, EnvironmentTrait>>
-* <<#_camel_apache_org_v1_trait_ErrorHandlerTrait, ErrorHandlerTrait>>
 * <<#_camel_apache_org_v1_trait_MountTrait, MountTrait>>
-* <<#_camel_apache_org_v1_trait_OpenAPITrait, OpenAPITrait>>
-* <<#_camel_apache_org_v1_trait_PlatformTrait, PlatformTrait>>
 * <<#_camel_apache_org_v1_trait_PodTrait, PodTrait>>
-* <<#_camel_apache_org_v1_trait_QuarkusTrait, QuarkusTrait>>
 * <<#_camel_apache_org_v1_trait_SecurityContextTrait, SecurityContextTrait>>
 
 PlatformBaseTrait is the base type for platform traits. It cannot be disabled by the user.
@@ -9042,52 +9531,6 @@ Deprecated: for backward compatibility.
 
 |===
 
-[#_camel_apache_org_v1_trait_PlatformTrait]
-=== PlatformTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The platform trait is a base trait that is used to assign an integration platform to an integration.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
-
-
-
-
-|`createDefault` +
-bool
-|
-
-
-Deprecated: no longer in use.
-
-|`global` +
-bool
-|
-
-
-Deprecated: no longer in use.
-
-|`auto` +
-bool
-|
-
-
-Deprecated: no longer in use.
-
-
-|===
-
 [#_camel_apache_org_v1_trait_PodTrait]
 === PodTrait
 
@@ -9111,59 +9554,6 @@ into the Integration deployment Pods template, using strategic merge patch.
 
 
 
-
-
-|===
-
-[#_camel_apache_org_v1_trait_PrometheusTrait]
-=== PrometheusTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: The Prometheus trait is **deprecated** and will removed in future release versions:
-use Camel Monitor operator (https://camel-tooling.github.io/camel-dashboard/docs/installation-guide/advanced/operator/) instead.
-
-The Prometheus trait configures a Prometheus-compatible endpoint. It also creates a `PodMonitor` resource,
-so that the endpoint can be scraped automatically, when using the Prometheus operator.
-
-The metrics are exposed using Micrometer Metrics.
-
-WARNING: The creation of the `PodMonitor` resource requires the https://github.com/coreos/prometheus-operator[Prometheus Operator]
-custom resource definition to be installed.
-You can set `pod-monitor` to `false` for the Prometheus trait to work without the Prometheus Operator.
-
-WARNING: By default the metrics API is not available in JSON
-
-The Prometheus trait is disabled by default.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`podMonitor` +
-bool
-|
-
-
-Whether a `PodMonitor` resource is created (default `true`).
-
-|`podMonitorLabels` +
-[]string
-|
-
-
-The `PodMonitor` resource labels, applicable when `pod-monitor` is `true`.
 
 
 |===
@@ -9223,9 +9613,9 @@ Deprecated: no longer in use.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_trait_QuarkusTrait, QuarkusTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait, DeprecatedQuarkusTrait>>
 
-QuarkusMode is the type of Quarkus build packaging.
+
 
 
 [#_camel_apache_org_v1_trait_QuarkusPackageType]
@@ -9233,74 +9623,10 @@ QuarkusMode is the type of Quarkus build packaging.
 
 *Appears on:*
 
-* <<#_camel_apache_org_v1_trait_QuarkusTrait, QuarkusTrait>>
-
-QuarkusPackageType is the type of Quarkus build packaging.
-
-Deprecated: use `QuarkusMode` instead.
-
-
-[#_camel_apache_org_v1_trait_QuarkusTrait]
-=== QuarkusTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The Quarkus trait configures the Quarkus runtime.
-
-It's enabled by default.
-
-NOTE: A native based compilation will be forced to use a `pod` build strategy.
-Compiling to a native executable, i.e. when using `build-mode=native`, requires at least
-4GiB of memory, so the Pod running the native build, must have enough memory available.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`PlatformBaseTrait` +
-*xref:#_camel_apache_org_v1_trait_PlatformBaseTrait[PlatformBaseTrait]*
-|(Members of `PlatformBaseTrait` are embedded into this type.)
+* <<#_camel_apache_org_v1_trait_DeprecatedQuarkusTrait, DeprecatedQuarkusTrait>>
 
 
 
-
-|`packageTypes` +
-*xref:#_camel_apache_org_v1_trait_QuarkusPackageType[[\]QuarkusPackageType]*
-|
-
-
-Deprecated: use `build-mode` instead.
-
-|`buildMode` +
-*xref:#_camel_apache_org_v1_trait_QuarkusMode[[\]QuarkusMode]*
-|
-
-
-The Quarkus mode to run: either `jvm` or `native` (default `jvm`).
-In case both `jvm` and `native` are specified, two `IntegrationKit` resources are created,
-with the `native` kit having precedence over the `jvm` one once ready.
-
-|`nativeBaseImage` +
-string
-|
-
-
-The base image to use when running a native build (default `quay.io/quarkus/quarkus-micro-image:2.0`)
-
-|`nativeBuilderImage` +
-string
-|
-
-
-The image containing the tooling required for a native build (by default it will use the one provided in the runtime catalog)
-
-
-|===
 
 [#_camel_apache_org_v1_trait_RawMessage]
 === RawMessage(`[]byte` alias)
@@ -9313,181 +9639,6 @@ RawMessage defines a binary type for configuration
 
 Deprecated: for backward compatibility.
 
-
-[#_camel_apache_org_v1_trait_RegistryTrait]
-=== RegistryTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_IntegrationKitTraits, IntegrationKitTraits>>
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: The Registry trait was deprecated in version 2.2.0 and is no longer active since version 2.5.0.
-
-The Registry trait sets up Maven to use the Image registry
-as a Maven repository.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-
-|===
-
-[#_camel_apache_org_v1_trait_RouteTrait]
-=== RouteTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: The Route trait is **deprecated** and will removed in future release versions: use Ingress trait instead.
-
-The Route trait can be used to configure the creation of OpenShift routes for the integration.
-
-The certificate and key contents may be sourced either from the local filesystem or in a OpenShift `secret` object.
-The user may use the parameters ending in `-secret` (example: `tls-certificate-secret`) to reference a certificate stored in a `secret`.
-Parameters ending in `-secret` have higher priorities and in case the same route parameter is set, for example: `tls-key-secret` and `tls-key`,
-then `tls-key-secret` is used.
-The recommended approach to set the key and certificates is to use `secrets` to store their contents and use the
-following parameters to reference them: `tls-certificate-secret`, `tls-key-secret`, `tls-ca-certificate-secret`, `tls-destination-ca-certificate-secret`
-See the examples section at the end of this page to see the setup options.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`annotations` +
-map[string]string
-|
-
-
-The annotations added to route.
-This can be used to set route specific annotations
-For annotations options see https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html#route-specific-annotations
-CLI usage example: -t "route.annotations.'haproxy.router.openshift.io/balance'=true"
-
-|`host` +
-string
-|
-
-
-To configure the host exposed by the route.
-
-|`tlsTermination` +
-string
-|
-
-
-The TLS termination type, like `edge`, `passthrough` or `reencrypt`.
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsCertificate` +
-string
-|
-
-
-The TLS certificate contents.
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsCertificateSecret` +
-string
-|
-
-
-The secret name and key reference to the TLS certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsKey` +
-string
-|
-
-
-The TLS certificate key contents.
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsKeySecret` +
-string
-|
-
-
-The secret name and key reference to the TLS certificate key. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsCACertificate` +
-string
-|
-
-
-The TLS CA certificate contents.
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsCACertificateSecret` +
-string
-|
-
-
-The secret name and key reference to the TLS CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsDestinationCACertificate` +
-string
-|
-
-
-The destination CA certificate provides the contents of the ca certificate of the final destination.  When using reencrypt
-termination this file should be provided in order to have routers use it for health checks on the secure connection.
-If this field is not specified, the router may provide its own destination CA and perform hostname validation using
-the short service name (service.namespace.svc), which allows infrastructure generated certificates to automatically
-verify.
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsDestinationCACertificateSecret` +
-string
-|
-
-
-The secret name and key reference to the destination CA certificate. The format is "secret-name[/key-name]", the value represents the secret name, if there is only one key in the secret it will be read, otherwise you can set a key name separated with a "/".
-
-Refer to the OpenShift route documentation for additional information.
-
-|`tlsInsecureEdgeTerminationPolicy` +
-string
-|
-
-
-To configure how to deal with insecure traffic, e.g. `Allow`, `Disable` or `Redirect` traffic.
-
-Refer to the OpenShift route documentation for additional information.
-
-
-|===
 
 [#_camel_apache_org_v1_trait_SecurityContextTrait]
 === SecurityContextTrait
@@ -9531,40 +9682,6 @@ Security Context RunAsNonRoot configuration (default true).
 
 
 Security Context SeccompProfileType configuration (default RuntimeDefault).
-
-
-|===
-
-[#_camel_apache_org_v1_trait_ServiceBindingTrait]
-=== ServiceBindingTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-The Service Binding trait allows users to connect to Services in Kubernetes:
-https://github.com/k8s-service-bindings/spec#service-binding
-As the specification is still evolving this is subject to change.
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`services` +
-[]string
-|
-
-
-List of Services in the form [[apigroup/]version:]kind:[namespace/]name
 
 
 |===
@@ -9677,87 +9794,6 @@ Don't use in Knative based environments.
 
 
 
-[#_camel_apache_org_v1_trait_TelemetryTrait]
-=== TelemetryTrait
-
-*Appears on:*
-
-* <<#_camel_apache_org_v1_Traits, Traits>>
-
-WARNING: This trait is no longer in use.
-
-The Telemetry trait can be used to automatically publish tracing information to an OTLP compatible collector.
-
-The trait is able to automatically discover the telemetry OTLP endpoint available in the namespace (supports **Jaerger** in version 1.35+).
-
-The Telemetry trait is disabled by default.
-
-The Telemetry trait was removed: the same behavior can be achieved via properties and
-dependencies configuration.
-
-Migration example:
-
-	Before: --trait telemetry.endpoint=http://jaeger:4317
-	After:  -p quarkus.otel.exporter.otlp.traces.endpoint=http://jaeger:4317
-
-
-[cols="2,2a",options="header"]
-|===
-|Field
-|Description
-
-|`Trait` +
-*xref:#_camel_apache_org_v1_trait_Trait[Trait]*
-|(Members of `Trait` are embedded into this type.)
-
-
-
-
-|`auto` +
-bool
-|
-
-
-Enables automatic configuration of the trait, including automatic discovery of the telemetry endpoint.
-
-|`serviceName` +
-string
-|
-
-
-The name of the service that publishes telemetry data (defaults to the integration name)
-
-|`endpoint` +
-string
-|
-
-
-The target endpoint of the Telemetry service (automatically discovered by default)
-
-|`sampler` +
-string
-|
-
-
-The sampler of the telemetry used for tracing (default "on")
-
-|`sampler-ratio` +
-string
-|
-
-
-The sampler ratio of the telemetry used for tracing
-
-|`sampler-parent-based` +
-bool
-|
-
-
-The sampler of the telemetry used for tracing is parent based (default "true")
-
-
-|===
-
 [#_camel_apache_org_v1_trait_TolerationTrait]
 === TolerationTrait
 
@@ -9808,6 +9844,16 @@ The list of taints to tolerate, in the form `Key[=Value]:Effect[:Seconds]`
 
 * <<#_camel_apache_org_v1_trait_AffinityTrait, AffinityTrait>>
 * <<#_camel_apache_org_v1_trait_CronTrait, CronTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedJolokiaTrait, DeprecatedJolokiaTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedKameletsTrait, DeprecatedKameletsTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedKnativeTrait, DeprecatedKnativeTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedLoggingTrait, DeprecatedLoggingTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedMasterTrait, DeprecatedMasterTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedPrometheusTrait, DeprecatedPrometheusTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedRegistryTrait, DeprecatedRegistryTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedRouteTrait, DeprecatedRouteTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedServiceBindingTrait, DeprecatedServiceBindingTrait>>
+* <<#_camel_apache_org_v1_trait_DeprecatedTelemetryTrait, DeprecatedTelemetryTrait>>
 * <<#_camel_apache_org_v1_trait_GCTrait, GCTrait>>
 * <<#_camel_apache_org_v1_trait_GatewayTrait, GatewayTrait>>
 * <<#_camel_apache_org_v1_trait_GitOpsTrait, GitOpsTrait>>
@@ -9816,22 +9862,12 @@ The list of taints to tolerate, in the form `Key[=Value]:Effect[:Seconds]`
 * <<#_camel_apache_org_v1_trait_InitContainersTrait, InitContainersTrait>>
 * <<#_camel_apache_org_v1_trait_IstioTrait, IstioTrait>>
 * <<#_camel_apache_org_v1_trait_JVMTrait, JVMTrait>>
-* <<#_camel_apache_org_v1_trait_JolokiaTrait, JolokiaTrait>>
-* <<#_camel_apache_org_v1_trait_KameletsTrait, KameletsTrait>>
 * <<#_camel_apache_org_v1_trait_KedaTrait, KedaTrait>>
 * <<#_camel_apache_org_v1_trait_KnativeServiceTrait, KnativeServiceTrait>>
-* <<#_camel_apache_org_v1_trait_KnativeTrait, KnativeTrait>>
-* <<#_camel_apache_org_v1_trait_LoggingTrait, LoggingTrait>>
-* <<#_camel_apache_org_v1_trait_MasterTrait, MasterTrait>>
 * <<#_camel_apache_org_v1_trait_OwnerTrait, OwnerTrait>>
 * <<#_camel_apache_org_v1_trait_PDBTrait, PDBTrait>>
-* <<#_camel_apache_org_v1_trait_PrometheusTrait, PrometheusTrait>>
 * <<#_camel_apache_org_v1_trait_PullSecretTrait, PullSecretTrait>>
-* <<#_camel_apache_org_v1_trait_RegistryTrait, RegistryTrait>>
-* <<#_camel_apache_org_v1_trait_RouteTrait, RouteTrait>>
-* <<#_camel_apache_org_v1_trait_ServiceBindingTrait, ServiceBindingTrait>>
 * <<#_camel_apache_org_v1_trait_ServiceTrait, ServiceTrait>>
-* <<#_camel_apache_org_v1_trait_TelemetryTrait, TelemetryTrait>>
 * <<#_camel_apache_org_v1_trait_TolerationTrait, TolerationTrait>>
 
 Trait is the base type for all traits. It could be disabled by the user.

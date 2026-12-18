@@ -59,7 +59,7 @@ func (t *affinityTrait) Configure(e *Environment) (bool, *TraitCondition, error)
 		return false, nil, errors.New("both pod affinity and pod anti-affinity can't be set simultaneously")
 	}
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *affinityTrait) Apply(e *Environment) error {

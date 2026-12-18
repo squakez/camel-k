@@ -123,24 +123,16 @@ type DeprecatedTraitProfile string
 type Traits struct {
 	// The configuration of Affinity trait
 	Affinity *trait.AffinityTrait `json:"affinity,omitempty" property:"affinity"`
-	// The configuration of Builder trait
-	Builder *trait.BuilderTrait `json:"builder,omitempty" property:"builder"`
-	// The configuration of Camel trait
-	Camel *trait.CamelTrait `json:"camel,omitempty" property:"camel"`
 	// The configuration of Container trait
 	Container *trait.ContainerTrait `json:"container,omitempty" property:"container"`
 	// The configuration of Cron trait
 	Cron *trait.CronTrait `json:"cron,omitempty" property:"cron"`
-	// The configuration of Dependencies trait
-	Dependencies *trait.DependenciesTrait `json:"dependencies,omitempty" property:"dependencies"`
 	// The configuration of Deployer trait
 	Deployer *trait.DeployerTrait `json:"deployer,omitempty" property:"deployer"`
 	// The configuration of Deployment trait
 	Deployment *trait.DeploymentTrait `json:"deployment,omitempty" property:"deployment"`
 	// The configuration of Environment trait
 	Environment *trait.EnvironmentTrait `json:"environment,omitempty" property:"environment"`
-	// Deprecated: no longer in use.
-	DeprecatedErrorHandler *trait.ErrorHandlerTrait `json:"error-handler,omitempty" property:"error-handler"`
 	// The configuration of Istio trait
 	Gateway *trait.GatewayTrait `json:"gateway,omitempty" property:"gateway"`
 	// The configuration of GC trait
@@ -155,63 +147,70 @@ type Traits struct {
 	InitContainers *trait.InitContainersTrait `json:"init-containers,omitempty" property:"init-containers"`
 	// The configuration of Istio trait
 	Istio *trait.IstioTrait `json:"istio,omitempty" property:"istio"`
-	// Deprecated: no longer in use.
-	DeprecatedJolokia *trait.JolokiaTrait `json:"jolokia,omitempty" property:"jolokia"`
 	// The configuration of JVM trait
 	JVM *trait.JVMTrait `json:"jvm,omitempty" property:"jvm"`
-	// The configuration of Kamelets trait
-	Kamelets *trait.KameletsTrait `json:"kamelets,omitempty" property:"kamelets"`
 	// The configuration of Keda trait
 	Keda *trait.KedaTrait `json:"keda,omitempty" property:"keda"`
-	// Deprecated: no longer in use.
-	DeprecatedKnative *trait.KnativeTrait `json:"knative,omitempty" property:"knative"`
 	// The configuration of Knative Service trait
 	KnativeService *trait.KnativeServiceTrait `json:"knative-service,omitempty" property:"knative-service"`
-	// Deprecated: no longer in use.
-	DeprecatedLogging *trait.LoggingTrait `json:"logging,omitempty" property:"logging"`
-	// Deprecated: no longer in use.
-	DeprecatedMaster *trait.MasterTrait `json:"master,omitempty" property:"master"`
 	// The configuration of Mount trait
 	Mount *trait.MountTrait `json:"mount,omitempty" property:"mount"`
-	// Deprecated: no longer in use.
-	DeprecatedOpenAPI *trait.OpenAPITrait `json:"openapi,omitempty" property:"openapi"`
 	// The configuration of Owner trait
 	Owner *trait.OwnerTrait `json:"owner,omitempty" property:"owner"`
 	// The configuration of PDB trait
 	PDB *trait.PDBTrait `json:"pdb,omitempty" property:"pdb"`
-	// The configuration of Platform trait
-	Platform *trait.PlatformTrait `json:"platform,omitempty" property:"platform"`
 	// The configuration of Pod trait.
 	Pod *trait.PodTrait `json:"pod,omitempty" property:"pod"`
-	// The configuration of Prometheus trait
-	Prometheus *trait.PrometheusTrait `json:"prometheus,omitempty" property:"prometheus"`
 	// The configuration of Pull Secret trait
 	PullSecret *trait.PullSecretTrait `json:"pull-secret,omitempty" property:"pull-secret"`
-	// The configuration of Quarkus trait
-	Quarkus *trait.QuarkusTrait `json:"quarkus,omitempty" property:"quarkus"`
-	// Deprecated: no longer in use.
-	DeprecatedRegistry *trait.RegistryTrait `json:"registry,omitempty" property:"registry"`
-	// Deprecated: use ingress instead.
-	Route *trait.RouteTrait `json:"route,omitempty" property:"route"`
 	// The configuration of Security Context trait
 	SecurityContext *trait.SecurityContextTrait `json:"security-context,omitempty" property:"security-context"`
 	// The configuration of Service trait
 	Service *trait.ServiceTrait `json:"service,omitempty" property:"service"`
-	// Deprecated: no longer in use.
-	DeprecatedServiceBinding *trait.ServiceBindingTrait `json:"service-binding,omitempty" property:"service-binding"`
-	// Deprecated: no longer in use.
-	DeprecatedTelemetry *trait.TelemetryTrait `json:"telemetry,omitempty" property:"telemetry"`
 	// The configuration of Toleration trait
 	Toleration *trait.TolerationTrait `json:"toleration,omitempty" property:"toleration"`
 
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedAddons map[string]AddonTrait `json:"addons,omitempty"`
-
-	// Deprecated: no longer in use.
+	// No longer in use
+	DeprecatedBuilder *trait.DeprecatedBuilderTrait `json:"builder,omitempty" property:"builder"`
+	// No longer in use
+	DeprecatedCamel *trait.DeprecatedCamelTrait `json:"camel,omitempty" property:"camel"`
+	// No longer in use
+	DeprecatedDependencies *trait.DeprecatedDependenciesTrait `json:"dependencies,omitempty" property:"dependencies"`
+	// No longer in use.
+	DeprecatedErrorHandler *trait.DeprecatedErrorHandlerTrait `json:"error-handler,omitempty" property:"error-handler"`
+	// No longer in use.
+	DeprecatedJolokia *trait.DeprecatedJolokiaTrait `json:"jolokia,omitempty" property:"jolokia"`
+	// // No longer in use.
+	DeprecatedKamelets *trait.DeprecatedKameletsTrait `json:"kamelets,omitempty" property:"kamelets"`
+	// No longer in use.
+	DeprecatedKnative *trait.DeprecatedKnativeTrait `json:"knative,omitempty" property:"knative"`
+	// No longer in use.
+	DeprecatedLogging *trait.DeprecatedLoggingTrait `json:"logging,omitempty" property:"logging"`
+	// No longer in use.
+	DeprecatedMaster *trait.DeprecatedMasterTrait `json:"master,omitempty" property:"master"`
+	// No longer in use.
+	DeprecatedOpenAPI *trait.DeprecatedOpenAPITrait `json:"openapi,omitempty" property:"openapi"`
+	// No longer in use
+	DeprecatedPlatform *trait.DeprecatedPlatformTrait `json:"platform,omitempty" property:"platform"`
+	// No longer in use
+	DeprecatedPrometheus *trait.DeprecatedPrometheusTrait `json:"prometheus,omitempty" property:"prometheus"`
+	// No longer in use
+	DeprecatedQuarkus *trait.DeprecatedQuarkusTrait `json:"quarkus,omitempty" property:"quarkus"`
+	// No longer in use
+	DeprecatedRegistry *trait.DeprecatedRegistryTrait `json:"registry,omitempty" property:"registry"`
+	// No longer in use
+	DeprecatedRoute *trait.DeprecatedRouteTrait `json:"route,omitempty" property:"route"`
+	// No longer in use
+	DeprecatedServiceBinding *trait.DeprecatedServiceBindingTrait `json:"service-binding,omitempty" property:"service-binding"`
+	// No longer in use
+	DeprecatedTelemetry *trait.DeprecatedTelemetryTrait `json:"telemetry,omitempty" property:"telemetry"`
+	// No longer in use
 	DeprecatedStrimzi *TraitSpec `json:"strimzi,omitempty" property:"strimzi"`
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedThreeScale *TraitSpec `json:"3scale,omitempty" property:"3scale"`
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedTracing *TraitSpec `json:"tracing,omitempty" property:"tracing"`
 }
 

@@ -117,8 +117,8 @@ func TestDigestMatchingTraitsUpdated(t *testing.T) {
 	it := v1.Integration{
 		Spec: v1.IntegrationSpec{
 			Traits: v1.Traits{
-				Camel: &trait.CamelTrait{
-					Properties: []string{"hello=world"},
+				Container: &trait.ContainerTrait{
+					Name: "my-name",
 				},
 			},
 		},
@@ -127,8 +127,8 @@ func TestDigestMatchingTraitsUpdated(t *testing.T) {
 	itSpecOnlyTraitUpdated := v1.Integration{
 		Spec: v1.IntegrationSpec{
 			Traits: v1.Traits{
-				Camel: &trait.CamelTrait{
-					Properties: []string{"hello=world2"},
+				Container: &trait.ContainerTrait{
+					Name: "my-name-2",
 				},
 			},
 		},

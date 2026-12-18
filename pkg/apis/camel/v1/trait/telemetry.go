@@ -17,40 +17,18 @@ limitations under the License.
 
 package trait
 
-// WARNING: This trait is no longer in use.
-//
-// The Telemetry trait can be used to automatically publish tracing information to an OTLP compatible collector.
-//
-// The trait is able to automatically discover the telemetry OTLP endpoint available in the namespace (supports **Jaerger** in version 1.35+).
-//
-// The Telemetry trait is disabled by default.
-//
-// The Telemetry trait was removed: the same behavior can be achieved via properties and
-// dependencies configuration.
-//
-// Migration example:
-//
-//	Before: --trait telemetry.endpoint=http://jaeger:4317
-//	After:  -p quarkus.otel.exporter.otlp.traces.endpoint=http://jaeger:4317
+// No longer in use.
 //
 // +camel-k:trait=telemetry.
-// +camel-k:deprecated=2.9.0.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type TelemetryTrait struct {
-	Trait `json:",inline" property:",squash"`
-
-	// Enables automatic configuration of the trait, including automatic discovery of the telemetry endpoint.
-	Auto *bool `json:"auto,omitempty" property:"auto"`
-	// The name of the service that publishes telemetry data (defaults to the integration name)
-	ServiceName string `json:"serviceName,omitempty" property:"service-name"`
-	// The target endpoint of the Telemetry service (automatically discovered by default)
-	Endpoint string `json:"endpoint,omitempty" property:"endpoint"`
-	// The sampler of the telemetry used for tracing (default "on")
-	Sampler string `json:"sampler,omitempty" property:"sampler"`
-	// The sampler ratio of the telemetry used for tracing
-	SamplerRatio string `json:"sampler-ratio,omitempty" property:"sampler-ratio"`
-	// The sampler of the telemetry used for tracing is parent based (default "true")
-	SamplerParentBased *bool `json:"sampler-parent-based,omitempty" property:"sampler-parent-based"`
+type DeprecatedTelemetryTrait struct {
+	Trait              `json:",inline" property:",squash"`
+	Auto               *bool  `json:"auto,omitempty" property:"auto"`
+	ServiceName        string `json:"serviceName,omitempty" property:"service-name"`
+	Endpoint           string `json:"endpoint,omitempty" property:"endpoint"`
+	Sampler            string `json:"sampler,omitempty" property:"sampler"`
+	SamplerRatio       string `json:"sampler-ratio,omitempty" property:"sampler-ratio"`
+	SamplerParentBased *bool  `json:"sampler-parent-based,omitempty" property:"sampler-parent-based"`
 }

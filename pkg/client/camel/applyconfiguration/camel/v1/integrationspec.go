@@ -59,6 +59,10 @@ type IntegrationSpecApplyConfiguration struct {
 	Repositories []string `json:"repositories,omitempty"`
 	// custom SA to use for the Integration
 	ServiceAccountName *string `json:"serviceAccountName,omitempty"`
+	// refers to which build image to deploy
+	Deploy *IntegrationSpecDeployApplyConfiguration `json:"deploy,omitempty"`
+	// Camel configuration
+	Camel *IntegrationSpecCamelApplyConfiguration `json:"camel,omitempty"`
 }
 
 // IntegrationSpecApplyConfiguration constructs a declarative configuration of the IntegrationSpec type for use with
@@ -179,5 +183,21 @@ func (b *IntegrationSpecApplyConfiguration) WithRepositories(values ...string) *
 // If called multiple times, the ServiceAccountName field is set to the value of the last call.
 func (b *IntegrationSpecApplyConfiguration) WithServiceAccountName(value string) *IntegrationSpecApplyConfiguration {
 	b.ServiceAccountName = &value
+	return b
+}
+
+// WithDeploy sets the Deploy field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Deploy field is set to the value of the last call.
+func (b *IntegrationSpecApplyConfiguration) WithDeploy(value *IntegrationSpecDeployApplyConfiguration) *IntegrationSpecApplyConfiguration {
+	b.Deploy = value
+	return b
+}
+
+// WithCamel sets the Camel field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Camel field is set to the value of the last call.
+func (b *IntegrationSpecApplyConfiguration) WithCamel(value *IntegrationSpecCamelApplyConfiguration) *IntegrationSpecApplyConfiguration {
+	b.Camel = value
 	return b
 }

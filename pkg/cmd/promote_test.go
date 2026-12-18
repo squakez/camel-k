@@ -25,7 +25,6 @@ import (
 	v1 "github.com/apache/camel-k/v2/pkg/apis/camel/v1"
 	"github.com/apache/camel-k/v2/pkg/apis/camel/v1/trait"
 	"github.com/apache/camel-k/v2/pkg/internal"
-	"github.com/apache/camel-k/v2/pkg/util/defaults"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -57,10 +56,8 @@ func addTestPromoteCmd(options RootCmdOptions, rootCmd *cobra.Command) *promoteC
 
 func TestIntegrationDryRun(t *testing.T) {
 	defaultIntegration, defaultKit := nominalIntegration("my-it-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-it-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -104,10 +101,8 @@ func nominalIntegration(name string) (v1.Integration, v1.IntegrationKit) {
 func TestPipeDryRun(t *testing.T) {
 	defaultKB := nominalPipe("my-pipe-test")
 	defaultIntegration, defaultKit := nominalIntegration("my-pipe-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-pipe-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -136,12 +131,6 @@ func nominalPipe(name string) v1.Pipe {
 	return kb
 }
 
-func createTestCamelCatalog(ns string, runtimeProvider v1.RuntimeProvider, version string) v1.CamelCatalog {
-	c := v1.NewCamelCatalog(ns, defaults.DefaultRuntimeVersion)
-	c.Spec = v1.CamelCatalogSpec{Runtime: v1.RuntimeSpec{Provider: runtimeProvider, Version: version}}
-	return c
-}
-
 func TestIntegrationWithMetadataDryRun(t *testing.T) {
 	defaultIntegration, defaultKit := nominalIntegration("my-it-test")
 	defaultIntegration.Annotations = map[string]string{
@@ -150,10 +139,8 @@ func TestIntegrationWithMetadataDryRun(t *testing.T) {
 	defaultIntegration.Labels = map[string]string{
 		"my-label": "my-value",
 	}
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-it-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -187,10 +174,8 @@ func TestPipeWithMetadataDryRun(t *testing.T) {
 		"my-label": "my-value",
 	}
 	defaultIntegration, defaultKit := nominalIntegration("my-pipe-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-pipe-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -219,10 +204,8 @@ status: {}
 
 func TestItImageOnly(t *testing.T) {
 	defaultIntegration, defaultKit := nominalIntegration("my-it-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-it-test", "--to", "prod-namespace", "-i", "-n", "default")
 	require.NoError(t, err)
 	assert.Equal(t, "my-special-image\n", output)
@@ -231,10 +214,8 @@ func TestItImageOnly(t *testing.T) {
 func TestPipeImageOnly(t *testing.T) {
 	defaultKB := nominalPipe("my-pipe-test")
 	defaultIntegration, defaultKit := nominalIntegration("my-pipe-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-pipe-test", "--to", "prod-namespace", "-i", "-n", "default")
 	require.NoError(t, err)
 	assert.Equal(t, "my-special-image\n", output)
@@ -249,10 +230,8 @@ func TestIntegrationWithSavedTraitsDryRun(t *testing.T) {
 			},
 		},
 	}
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-it-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -284,10 +263,8 @@ func TestPipeWithSavedTraitsDryRun(t *testing.T) {
 		"my-label": "my-value",
 	}
 	defaultIntegration, defaultKit := nominalIntegration("my-pipe-test")
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
-	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	promoteCmdOptions, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultKB, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-pipe-test", "--to", "prod-namespace", "-o", "yaml", "-n", "default")
 	assert.Equal(t, "yaml", promoteCmdOptions.OutputFormat)
 	require.NoError(t, err)
@@ -404,9 +381,6 @@ func TestIntegrationGitOps(t *testing.T) {
 		Affinity: &trait.AffinityTrait{
 			NodeAffinityLabels: []string{"my-node"},
 		},
-		Camel: &trait.CamelTrait{
-			Properties: []string{"my.property=val"},
-		},
 		Container: &trait.ContainerTrait{
 			LimitCPU:        "1",
 			LimitMemory:     "1024Mi",
@@ -438,12 +412,10 @@ func TestIntegrationGitOps(t *testing.T) {
 			Taints: []string{"taint1:true"},
 		},
 	}
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
 
 	tmpDir := t.TempDir()
 
-	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-it-test", "--to", "prod-namespace", "--export-gitops-dir", tmpDir, "-n", "default")
 	require.NoError(t, err)
 	assert.Contains(t, output, `Exported a Kustomize based Gitops directory`)
@@ -567,9 +539,6 @@ func TestPipeGitOps(t *testing.T) {
 		Affinity: &trait.AffinityTrait{
 			NodeAffinityLabels: []string{"my-node"},
 		},
-		Camel: &trait.CamelTrait{
-			Properties: []string{"my.property=val"},
-		},
 		Container: &trait.ContainerTrait{
 			LimitCPU:        "1",
 			LimitMemory:     "1024Mi",
@@ -601,12 +570,9 @@ func TestPipeGitOps(t *testing.T) {
 			Taints: []string{"taint1:true"},
 		},
 	}
-	srcCatalog := createTestCamelCatalog("default", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-	dstCatalog := createTestCamelCatalog("prod-namespace", v1.RuntimeProviderQuarkus, defaults.DefaultRuntimeVersion)
-
 	tmpDir := t.TempDir()
 
-	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultPipe, &defaultIntegration, &defaultKit, &srcCatalog, &dstCatalog)
+	_, promoteCmd, _ := initializePromoteCmdOptions(t, &defaultPipe, &defaultIntegration, &defaultKit)
 	output, err := ExecuteCommand(promoteCmd, cmdPromote, "my-pipe-test", "--to", "prod-namespace", "--export-gitops-dir", tmpDir, "-n", "default")
 	require.NoError(t, err)
 	assert.Contains(t, output, `Exported a Kustomize based Gitops directory`)

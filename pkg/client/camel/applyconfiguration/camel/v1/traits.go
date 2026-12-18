@@ -30,24 +30,16 @@ import (
 type TraitsApplyConfiguration struct {
 	// The configuration of Affinity trait
 	Affinity *trait.AffinityTrait `json:"affinity,omitempty"`
-	// The configuration of Builder trait
-	Builder *trait.BuilderTrait `json:"builder,omitempty"`
-	// The configuration of Camel trait
-	Camel *trait.CamelTrait `json:"camel,omitempty"`
 	// The configuration of Container trait
 	Container *trait.ContainerTrait `json:"container,omitempty"`
 	// The configuration of Cron trait
 	Cron *trait.CronTrait `json:"cron,omitempty"`
-	// The configuration of Dependencies trait
-	Dependencies *trait.DependenciesTrait `json:"dependencies,omitempty"`
 	// The configuration of Deployer trait
 	Deployer *trait.DeployerTrait `json:"deployer,omitempty"`
 	// The configuration of Deployment trait
 	Deployment *trait.DeploymentTrait `json:"deployment,omitempty"`
 	// The configuration of Environment trait
 	Environment *trait.EnvironmentTrait `json:"environment,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedErrorHandler *trait.ErrorHandlerTrait `json:"error-handler,omitempty"`
 	// The configuration of Istio trait
 	Gateway *trait.GatewayTrait `json:"gateway,omitempty"`
 	// The configuration of GC trait
@@ -62,61 +54,69 @@ type TraitsApplyConfiguration struct {
 	InitContainers *trait.InitContainersTrait `json:"init-containers,omitempty"`
 	// The configuration of Istio trait
 	Istio *trait.IstioTrait `json:"istio,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedJolokia *trait.JolokiaTrait `json:"jolokia,omitempty"`
 	// The configuration of JVM trait
 	JVM *trait.JVMTrait `json:"jvm,omitempty"`
-	// The configuration of Kamelets trait
-	Kamelets *trait.KameletsTrait `json:"kamelets,omitempty"`
 	// The configuration of Keda trait
 	Keda *trait.KedaTrait `json:"keda,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedKnative *trait.KnativeTrait `json:"knative,omitempty"`
 	// The configuration of Knative Service trait
 	KnativeService *trait.KnativeServiceTrait `json:"knative-service,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedLogging *trait.LoggingTrait `json:"logging,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedMaster *trait.MasterTrait `json:"master,omitempty"`
 	// The configuration of Mount trait
 	Mount *trait.MountTrait `json:"mount,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedOpenAPI *trait.OpenAPITrait `json:"openapi,omitempty"`
 	// The configuration of Owner trait
 	Owner *trait.OwnerTrait `json:"owner,omitempty"`
 	// The configuration of PDB trait
 	PDB *trait.PDBTrait `json:"pdb,omitempty"`
-	// The configuration of Platform trait
-	Platform *trait.PlatformTrait `json:"platform,omitempty"`
 	// The configuration of Pod trait.
 	Pod *trait.PodTrait `json:"pod,omitempty"`
-	// The configuration of Prometheus trait
-	Prometheus *trait.PrometheusTrait `json:"prometheus,omitempty"`
 	// The configuration of Pull Secret trait
 	PullSecret *trait.PullSecretTrait `json:"pull-secret,omitempty"`
-	// The configuration of Quarkus trait
-	Quarkus *trait.QuarkusTrait `json:"quarkus,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedRegistry *trait.RegistryTrait `json:"registry,omitempty"`
-	// Deprecated: use ingress instead.
-	Route *trait.RouteTrait `json:"route,omitempty"`
 	// The configuration of Security Context trait
 	SecurityContext *trait.SecurityContextTrait `json:"security-context,omitempty"`
 	// The configuration of Service trait
 	Service *trait.ServiceTrait `json:"service,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedServiceBinding *trait.ServiceBindingTrait `json:"service-binding,omitempty"`
-	// Deprecated: no longer in use.
-	DeprecatedTelemetry *trait.TelemetryTrait `json:"telemetry,omitempty"`
 	// The configuration of Toleration trait
 	Toleration *trait.TolerationTrait `json:"toleration,omitempty"`
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedAddons map[string]AddonTraitApplyConfiguration `json:"addons,omitempty"`
-	// Deprecated: no longer in use.
+	// No longer in use
+	DeprecatedBuilder *trait.DeprecatedBuilderTrait `json:"builder,omitempty"`
+	// No longer in use
+	DeprecatedCamel *trait.DeprecatedCamelTrait `json:"camel,omitempty"`
+	// No longer in use
+	DeprecatedDependencies *trait.DeprecatedDependenciesTrait `json:"dependencies,omitempty"`
+	// No longer in use.
+	DeprecatedErrorHandler *trait.DeprecatedErrorHandlerTrait `json:"error-handler,omitempty"`
+	// No longer in use.
+	DeprecatedJolokia *trait.DeprecatedJolokiaTrait `json:"jolokia,omitempty"`
+	// // No longer in use.
+	DeprecatedKamelets *trait.DeprecatedKameletsTrait `json:"kamelets,omitempty"`
+	// No longer in use.
+	DeprecatedKnative *trait.DeprecatedKnativeTrait `json:"knative,omitempty"`
+	// No longer in use.
+	DeprecatedLogging *trait.DeprecatedLoggingTrait `json:"logging,omitempty"`
+	// No longer in use.
+	DeprecatedMaster *trait.DeprecatedMasterTrait `json:"master,omitempty"`
+	// No longer in use.
+	DeprecatedOpenAPI *trait.DeprecatedOpenAPITrait `json:"openapi,omitempty"`
+	// No longer in use
+	DeprecatedPlatform *trait.DeprecatedPlatformTrait `json:"platform,omitempty"`
+	// No longer in use
+	DeprecatedPrometheus *trait.DeprecatedPrometheusTrait `json:"prometheus,omitempty"`
+	// No longer in use
+	DeprecatedQuarkus *trait.DeprecatedQuarkusTrait `json:"quarkus,omitempty"`
+	// No longer in use
+	DeprecatedRegistry *trait.DeprecatedRegistryTrait `json:"registry,omitempty"`
+	// No longer in use
+	DeprecatedRoute *trait.DeprecatedRouteTrait `json:"route,omitempty"`
+	// No longer in use
+	DeprecatedServiceBinding *trait.DeprecatedServiceBindingTrait `json:"service-binding,omitempty"`
+	// No longer in use
+	DeprecatedTelemetry *trait.DeprecatedTelemetryTrait `json:"telemetry,omitempty"`
+	// No longer in use
 	DeprecatedStrimzi *TraitSpecApplyConfiguration `json:"strimzi,omitempty"`
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedThreeScale *TraitSpecApplyConfiguration `json:"3scale,omitempty"`
-	// Deprecated: no longer in use.
+	// No longer in use
 	DeprecatedTracing *TraitSpecApplyConfiguration `json:"tracing,omitempty"`
 }
 
@@ -134,22 +134,6 @@ func (b *TraitsApplyConfiguration) WithAffinity(value trait.AffinityTrait) *Trai
 	return b
 }
 
-// WithBuilder sets the Builder field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Builder field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithBuilder(value trait.BuilderTrait) *TraitsApplyConfiguration {
-	b.Builder = &value
-	return b
-}
-
-// WithCamel sets the Camel field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Camel field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithCamel(value trait.CamelTrait) *TraitsApplyConfiguration {
-	b.Camel = &value
-	return b
-}
-
 // WithContainer sets the Container field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Container field is set to the value of the last call.
@@ -163,14 +147,6 @@ func (b *TraitsApplyConfiguration) WithContainer(value trait.ContainerTrait) *Tr
 // If called multiple times, the Cron field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithCron(value trait.CronTrait) *TraitsApplyConfiguration {
 	b.Cron = &value
-	return b
-}
-
-// WithDependencies sets the Dependencies field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Dependencies field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDependencies(value trait.DependenciesTrait) *TraitsApplyConfiguration {
-	b.Dependencies = &value
 	return b
 }
 
@@ -195,14 +171,6 @@ func (b *TraitsApplyConfiguration) WithDeployment(value trait.DeploymentTrait) *
 // If called multiple times, the Environment field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithEnvironment(value trait.EnvironmentTrait) *TraitsApplyConfiguration {
 	b.Environment = &value
-	return b
-}
-
-// WithDeprecatedErrorHandler sets the DeprecatedErrorHandler field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedErrorHandler field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedErrorHandler(value trait.ErrorHandlerTrait) *TraitsApplyConfiguration {
-	b.DeprecatedErrorHandler = &value
 	return b
 }
 
@@ -262,27 +230,11 @@ func (b *TraitsApplyConfiguration) WithIstio(value trait.IstioTrait) *TraitsAppl
 	return b
 }
 
-// WithDeprecatedJolokia sets the DeprecatedJolokia field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedJolokia field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedJolokia(value trait.JolokiaTrait) *TraitsApplyConfiguration {
-	b.DeprecatedJolokia = &value
-	return b
-}
-
 // WithJVM sets the JVM field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the JVM field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithJVM(value trait.JVMTrait) *TraitsApplyConfiguration {
 	b.JVM = &value
-	return b
-}
-
-// WithKamelets sets the Kamelets field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Kamelets field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithKamelets(value trait.KameletsTrait) *TraitsApplyConfiguration {
-	b.Kamelets = &value
 	return b
 }
 
@@ -294,14 +246,6 @@ func (b *TraitsApplyConfiguration) WithKeda(value trait.KedaTrait) *TraitsApplyC
 	return b
 }
 
-// WithDeprecatedKnative sets the DeprecatedKnative field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedKnative field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedKnative(value trait.KnativeTrait) *TraitsApplyConfiguration {
-	b.DeprecatedKnative = &value
-	return b
-}
-
 // WithKnativeService sets the KnativeService field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the KnativeService field is set to the value of the last call.
@@ -310,35 +254,11 @@ func (b *TraitsApplyConfiguration) WithKnativeService(value trait.KnativeService
 	return b
 }
 
-// WithDeprecatedLogging sets the DeprecatedLogging field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedLogging field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedLogging(value trait.LoggingTrait) *TraitsApplyConfiguration {
-	b.DeprecatedLogging = &value
-	return b
-}
-
-// WithDeprecatedMaster sets the DeprecatedMaster field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedMaster field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedMaster(value trait.MasterTrait) *TraitsApplyConfiguration {
-	b.DeprecatedMaster = &value
-	return b
-}
-
 // WithMount sets the Mount field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Mount field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithMount(value trait.MountTrait) *TraitsApplyConfiguration {
 	b.Mount = &value
-	return b
-}
-
-// WithDeprecatedOpenAPI sets the DeprecatedOpenAPI field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedOpenAPI field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedOpenAPI(value trait.OpenAPITrait) *TraitsApplyConfiguration {
-	b.DeprecatedOpenAPI = &value
 	return b
 }
 
@@ -358,14 +278,6 @@ func (b *TraitsApplyConfiguration) WithPDB(value trait.PDBTrait) *TraitsApplyCon
 	return b
 }
 
-// WithPlatform sets the Platform field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Platform field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithPlatform(value trait.PlatformTrait) *TraitsApplyConfiguration {
-	b.Platform = &value
-	return b
-}
-
 // WithPod sets the Pod field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Pod field is set to the value of the last call.
@@ -374,43 +286,11 @@ func (b *TraitsApplyConfiguration) WithPod(value trait.PodTrait) *TraitsApplyCon
 	return b
 }
 
-// WithPrometheus sets the Prometheus field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Prometheus field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithPrometheus(value trait.PrometheusTrait) *TraitsApplyConfiguration {
-	b.Prometheus = &value
-	return b
-}
-
 // WithPullSecret sets the PullSecret field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the PullSecret field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithPullSecret(value trait.PullSecretTrait) *TraitsApplyConfiguration {
 	b.PullSecret = &value
-	return b
-}
-
-// WithQuarkus sets the Quarkus field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Quarkus field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithQuarkus(value trait.QuarkusTrait) *TraitsApplyConfiguration {
-	b.Quarkus = &value
-	return b
-}
-
-// WithDeprecatedRegistry sets the DeprecatedRegistry field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedRegistry field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedRegistry(value trait.RegistryTrait) *TraitsApplyConfiguration {
-	b.DeprecatedRegistry = &value
-	return b
-}
-
-// WithRoute sets the Route field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Route field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithRoute(value trait.RouteTrait) *TraitsApplyConfiguration {
-	b.Route = &value
 	return b
 }
 
@@ -427,22 +307,6 @@ func (b *TraitsApplyConfiguration) WithSecurityContext(value trait.SecurityConte
 // If called multiple times, the Service field is set to the value of the last call.
 func (b *TraitsApplyConfiguration) WithService(value trait.ServiceTrait) *TraitsApplyConfiguration {
 	b.Service = &value
-	return b
-}
-
-// WithDeprecatedServiceBinding sets the DeprecatedServiceBinding field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedServiceBinding field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedServiceBinding(value trait.ServiceBindingTrait) *TraitsApplyConfiguration {
-	b.DeprecatedServiceBinding = &value
-	return b
-}
-
-// WithDeprecatedTelemetry sets the DeprecatedTelemetry field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the DeprecatedTelemetry field is set to the value of the last call.
-func (b *TraitsApplyConfiguration) WithDeprecatedTelemetry(value trait.TelemetryTrait) *TraitsApplyConfiguration {
-	b.DeprecatedTelemetry = &value
 	return b
 }
 
@@ -465,6 +329,142 @@ func (b *TraitsApplyConfiguration) WithDeprecatedAddons(entries map[string]Addon
 	for k, v := range entries {
 		b.DeprecatedAddons[k] = v
 	}
+	return b
+}
+
+// WithDeprecatedBuilder sets the DeprecatedBuilder field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedBuilder field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedBuilder(value trait.DeprecatedBuilderTrait) *TraitsApplyConfiguration {
+	b.DeprecatedBuilder = &value
+	return b
+}
+
+// WithDeprecatedCamel sets the DeprecatedCamel field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedCamel field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedCamel(value trait.DeprecatedCamelTrait) *TraitsApplyConfiguration {
+	b.DeprecatedCamel = &value
+	return b
+}
+
+// WithDeprecatedDependencies sets the DeprecatedDependencies field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedDependencies field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedDependencies(value trait.DeprecatedDependenciesTrait) *TraitsApplyConfiguration {
+	b.DeprecatedDependencies = &value
+	return b
+}
+
+// WithDeprecatedErrorHandler sets the DeprecatedErrorHandler field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedErrorHandler field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedErrorHandler(value trait.DeprecatedErrorHandlerTrait) *TraitsApplyConfiguration {
+	b.DeprecatedErrorHandler = &value
+	return b
+}
+
+// WithDeprecatedJolokia sets the DeprecatedJolokia field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedJolokia field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedJolokia(value trait.DeprecatedJolokiaTrait) *TraitsApplyConfiguration {
+	b.DeprecatedJolokia = &value
+	return b
+}
+
+// WithDeprecatedKamelets sets the DeprecatedKamelets field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedKamelets field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedKamelets(value trait.DeprecatedKameletsTrait) *TraitsApplyConfiguration {
+	b.DeprecatedKamelets = &value
+	return b
+}
+
+// WithDeprecatedKnative sets the DeprecatedKnative field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedKnative field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedKnative(value trait.DeprecatedKnativeTrait) *TraitsApplyConfiguration {
+	b.DeprecatedKnative = &value
+	return b
+}
+
+// WithDeprecatedLogging sets the DeprecatedLogging field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedLogging field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedLogging(value trait.DeprecatedLoggingTrait) *TraitsApplyConfiguration {
+	b.DeprecatedLogging = &value
+	return b
+}
+
+// WithDeprecatedMaster sets the DeprecatedMaster field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedMaster field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedMaster(value trait.DeprecatedMasterTrait) *TraitsApplyConfiguration {
+	b.DeprecatedMaster = &value
+	return b
+}
+
+// WithDeprecatedOpenAPI sets the DeprecatedOpenAPI field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedOpenAPI field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedOpenAPI(value trait.DeprecatedOpenAPITrait) *TraitsApplyConfiguration {
+	b.DeprecatedOpenAPI = &value
+	return b
+}
+
+// WithDeprecatedPlatform sets the DeprecatedPlatform field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedPlatform field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedPlatform(value trait.DeprecatedPlatformTrait) *TraitsApplyConfiguration {
+	b.DeprecatedPlatform = &value
+	return b
+}
+
+// WithDeprecatedPrometheus sets the DeprecatedPrometheus field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedPrometheus field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedPrometheus(value trait.DeprecatedPrometheusTrait) *TraitsApplyConfiguration {
+	b.DeprecatedPrometheus = &value
+	return b
+}
+
+// WithDeprecatedQuarkus sets the DeprecatedQuarkus field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedQuarkus field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedQuarkus(value trait.DeprecatedQuarkusTrait) *TraitsApplyConfiguration {
+	b.DeprecatedQuarkus = &value
+	return b
+}
+
+// WithDeprecatedRegistry sets the DeprecatedRegistry field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedRegistry field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedRegistry(value trait.DeprecatedRegistryTrait) *TraitsApplyConfiguration {
+	b.DeprecatedRegistry = &value
+	return b
+}
+
+// WithDeprecatedRoute sets the DeprecatedRoute field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedRoute field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedRoute(value trait.DeprecatedRouteTrait) *TraitsApplyConfiguration {
+	b.DeprecatedRoute = &value
+	return b
+}
+
+// WithDeprecatedServiceBinding sets the DeprecatedServiceBinding field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedServiceBinding field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedServiceBinding(value trait.DeprecatedServiceBindingTrait) *TraitsApplyConfiguration {
+	b.DeprecatedServiceBinding = &value
+	return b
+}
+
+// WithDeprecatedTelemetry sets the DeprecatedTelemetry field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the DeprecatedTelemetry field is set to the value of the last call.
+func (b *TraitsApplyConfiguration) WithDeprecatedTelemetry(value trait.DeprecatedTelemetryTrait) *TraitsApplyConfiguration {
+	b.DeprecatedTelemetry = &value
 	return b
 }
 

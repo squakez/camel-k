@@ -164,7 +164,6 @@ func TestNonFatalPostActionErrorDoesNotStopSubsequentActions(t *testing.T) {
 	assert.True(t, subsequentActionCalled)
 }
 
-
 func TestRollbackResourcesContinuesAfterDeleteFailure(t *testing.T) {
 	ctx := context.Background()
 	namespace := "namespace"

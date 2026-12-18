@@ -17,24 +17,16 @@ limitations under the License.
 
 package trait
 
-// The Camel trait can be used to configure versions of Camel runtime and related libraries, it cannot be disabled.
+// No longer in use.
 //
 // +camel-k:trait=camel.
+// +camel-k:internal.
 //
 //nolint:godoclint
-type CamelTrait struct {
-	PlatformBaseTrait `json:",inline" property:",squash"`
-
-	// The runtime provider to use for the integration. (Default, plain Quarkus).
-	// +kubebuilder:validation:Enum=quarkus;plain-quarkus
-	RuntimeProvider string `json:"runtimeProvider,omitempty" property:"runtime-provider"`
-	// The runtime version to use for the integration. It overrides the default version set in the Integration Platform.
-	// You can use a fixed version (for example "3.2.3") or a semantic version (for example "3.x") which will try to resolve
-	// to the best matching Catalog existing on the cluster (Default, the one provided by the operator version).
-	RuntimeVersion string `json:"runtimeVersion,omitempty" property:"runtime-version"`
-	// A list of properties to be provided to the Integration runtime
-	Properties []string `json:"properties,omitempty" property:"properties"`
-
-	// Whether to skip the default Camel Observability Services dependency
-	SkipObservabilityServices *bool `json:"skipObservabilityServices,omitempty" property:"skip-observability-services"`
+type DeprecatedCamelTrait struct {
+	PlatformBaseTrait         `json:",inline" property:",squash"`
+	RuntimeProvider           string   `json:"runtimeProvider,omitempty" property:"runtime-provider"`
+	RuntimeVersion            string   `json:"runtimeVersion,omitempty" property:"runtime-version"`
+	Properties                []string `json:"properties,omitempty" property:"properties"`
+	SkipObservabilityServices *bool    `json:"skipObservabilityServices,omitempty" property:"skip-observability-services"`
 }

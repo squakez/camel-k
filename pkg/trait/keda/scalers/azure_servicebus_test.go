@@ -140,8 +140,8 @@ func TestAzureServiceBusScalerMap(t *testing.T) {
 			pathValue: "orders",
 			params:    map[string]string{"serviceBusType": "queue"},
 			props: map[string]string{
-				"camel.component.azure-servicebus.service-bus-type":          "topic",
-				"camel.component.azure-servicebus.subscription-name":         "audit",
+				"camel.component.azure-servicebus.service-bus-type":  "topic",
+				"camel.component.azure-servicebus.subscription-name": "audit",
 			},
 			expectedType: "azure-servicebus",
 			expectedMeta: map[string]string{"queueName": "orders"},

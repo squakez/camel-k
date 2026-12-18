@@ -5,6 +5,10 @@
 # Binary files
 /kamel
 /kamel.*
+/git-clone
+/git-clone.*
+/jib-profiler
+/jib-profiler.*
 /license-check
 /**/platform-check
 bin/
@@ -47,6 +51,7 @@ build/_maven_output
 build/_kamelets
 build/maven/target/
 build/maven
+build/_mvnw
 build/m2
 build/_mvnw
 _scratch/
@@ -185,4 +190,3 @@ pkg/resources/resources.go
 
 # MAC OS files
 .DS_Store
-

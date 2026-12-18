@@ -17,12 +17,13 @@ limitations under the License.
 
 package trait
 
-// The kamelets trait is a platform trait used to inject Kamelets into the integration runtime.
+// No longer in use.
 //
 // +camel-k:trait=kamelets.
+// +camel-k:internal.
 //
 //nolint:godoclint
-type KameletsTrait struct {
+type DeprecatedKameletsTrait struct {
 	Trait `json:",inline" property:",squash"`
 
 	// Automatically inject all referenced Kamelets and their default configuration (enabled by default)

@@ -19,9 +19,9 @@ limitations under the License.
 
 package v1
 
-type BuildExpansion interface{}
+type DeprecatedBuildExpansion interface{}
 
-type CamelCatalogExpansion interface{}
+type DeprecatedCamelCatalogExpansion interface{}
 
 type IntegrationExpansion interface{}
 

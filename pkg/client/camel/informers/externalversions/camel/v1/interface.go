@@ -25,10 +25,10 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// Builds returns a BuildInformer.
-	Builds() TypedBuildInformer
-	// CamelCatalogs returns a CamelCatalogInformer.
-	CamelCatalogs() TypedCamelCatalogInformer
+	// DeprecatedBuilds returns a DeprecatedBuildInformer.
+	DeprecatedBuilds() TypedDeprecatedBuildInformer
+	// DeprecatedCamelCatalogs returns a DeprecatedCamelCatalogInformer.
+	DeprecatedCamelCatalogs() TypedDeprecatedCamelCatalogInformer
 	// Integrations returns a IntegrationInformer.
 	Integrations() TypedIntegrationInformer
 	// IntegrationKits returns a IntegrationKitInformer.
@@ -54,14 +54,14 @@ func New(f internalinterfaces.SharedInformerFactory, namespace string, tweakList
 	return &version{factory: f, namespace: namespace, tweakListOptions: tweakListOptions}
 }
 
-// Builds returns a TypedBuildInformer.
-func (v *version) Builds() TypedBuildInformer {
-	return &buildInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+// DeprecatedBuilds returns a TypedDeprecatedBuildInformer.
+func (v *version) DeprecatedBuilds() TypedDeprecatedBuildInformer {
+	return &deprecatedBuildInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// CamelCatalogs returns a TypedCamelCatalogInformer.
-func (v *version) CamelCatalogs() TypedCamelCatalogInformer {
-	return &camelCatalogInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+// DeprecatedCamelCatalogs returns a TypedDeprecatedCamelCatalogInformer.
+func (v *version) DeprecatedCamelCatalogs() TypedDeprecatedCamelCatalogInformer {
+	return &deprecatedCamelCatalogInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
 // Integrations returns a TypedIntegrationInformer.

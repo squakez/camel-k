@@ -33,13 +33,8 @@ import (
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 // +kubebuilder:subresource:scale:specpath=.spec.replicas,statuspath=.status.replicas,selectorpath=.status.selector
-// +kubebuilder:printcolumn:name="Phase",type=string,JSONPath=`.status.phase`,description="The integration phase"
-// +kubebuilder:printcolumn:name="Ready",type=string,JSONPath=`.status.conditions[?(@.type=="Ready")].status`,description="The integration readiness"
-// +kubebuilder:printcolumn:name="Runtime Provider",type=string,JSONPath=`.status.runtimeProvider`,description="The runtime version"
-// +kubebuilder:printcolumn:name="Runtime Version",type=string,JSONPath=`.status.runtimeVersion`,description="The runtime provider"
-// +kubebuilder:printcolumn:name="Catalog Version",type=string,JSONPath=`.status.catalog.version`,description="The catalog version"
-// +kubebuilder:printcolumn:name="Kit",type=string,JSONPath=`.status.integrationKit.name`,description="The integration kit"
-// +kubebuilder:printcolumn:name="Replicas",type=integer,JSONPath=`.status.replicas`,description="The number of pods"
+// +kubebuilder:printcolumn:name="Build Phase",type=string,JSONPath=`.status.build.phase`,description="The last build phase"
+// +kubebuilder:printcolumn:name="Deploy Phase",type=string,JSONPath=`.status.deploy.phase`,description="The last deploy phase"
 // +kubebuilder:printcolumn:name="Camel Monitor",type=string,JSONPath=`.status.conditions[?(@.type=="CamelMonitorAvailable")].status`,description="Whether an associated CamelMonitor resource is available"
 
 // Integration is the Schema for the integrations API.
@@ -86,12 +81,20 @@ type IntegrationSpec struct {
 	Repositories []string `json:"repositories,omitempty"`
 	// custom SA to use for the Integration
 	ServiceAccountName string `json:"serviceAccountName,omitempty"`
+	// refers to which build image to deploy
+	Deploy *IntegrationSpecDeploy `json:"deploy,omitempty"`
+	// Camel configuration
+	Camel *IntegrationSpecCamel `json:"camel,omitempty"`
 }
 
 // IntegrationStatus defines the observed state of Integration.
 type IntegrationStatus struct {
 	// ObservedGeneration is the most recent generation observed for this Integration.
 	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
+	// the last build ref
+	Build IntegrationStatusBuild `json:"build,omitempty"`
+	// the actual build ref deployed
+	Deploy IntegrationStatusDeployment `json:"deploy,omitempty"`
 	// the actual phase
 	Phase IntegrationPhase `json:"phase,omitempty"`
 	// the digest calculated for this Integration
@@ -140,6 +143,60 @@ type IntegrationStatus struct {
 	BuildTimestamp *metav1.Time `json:"lastBuildTimestamp,omitempty"`
 }
 
+// IntegrationSpecDeploy represent the desired IntegrationBuild ref or hash to deploy.
+type IntegrationSpecDeploy struct {
+	// Which build ref image to use
+	Ref string `json:"ref,omitempty"`
+	// Automatically use the latest available build ref
+	Auto *bool `json:"auto,omitempty"`
+}
+
+// IntegrationSpecCamel represent the desired Camel export configuration.
+type IntegrationSpecCamel struct {
+	// The Camel runtime provider to export to (quarkus, spring-boot or main).
+	// +kubebuilder:validation:Enum=quarkus;spring-boot;main
+	RuntimeProvider *string `json:"runtimeProvider,omitempty"`
+	// The Camel runtime version.
+	RuntimeVersion *string `json:"runtimeVersion,omitempty"`
+	// The Camel core version to use. This may be only required by Spring Boot runtime where we
+	// need to provide both the runtime version and the Camel version to use.
+	CoreVersion *string `json:"camelVersion,omitempty"`
+	// A list of application.properties to be exported within the build.
+	Properties []string `json:"properties,omitempty"`
+	// Whether to skip the default Camel Observability Services dependency
+	SkipObservabilityServices *bool `json:"skipObservabilityServices,omitempty"`
+}
+
+// IntegrationStatusBuild represent the latest build and related phase.
+type IntegrationStatusBuild struct {
+	// The integration hash calculated for this build
+	Hash string `json:"hash,omitempty"`
+	// The build ref
+	Ref string `json:"ref,omitempty"`
+	// The phase of this build
+	Phase IntegrationStatusBuildPhase `json:"phase,omitempty"`
+}
+
+// IntegrationStatusBuildPhase --.
+type IntegrationStatusBuildPhase string
+
+const (
+	// IntegrationStatusBuildPhaseSuceeded --.
+	IntegrationStatusBuildPhaseSuceeded IntegrationStatusBuildPhase = "Succeeded"
+	// IntegrationStatusBuildPhaseFailed --.
+	IntegrationStatusBuildPhaseFailed IntegrationStatusBuildPhase = "Failed"
+	// IntegrationStatusBuildPhaseRunning --.
+	IntegrationStatusBuildPhaseRunning IntegrationStatusBuildPhase = "Running"
+)
+
+// IntegrationStatusDeployment represent the active deployment and related phase.
+type IntegrationStatusDeployment struct {
+	// The build ref
+	Ref string `json:"ref,omitempty"`
+	// The phase of the deployment
+	Phase string `json:"phase,omitempty"`
+}
+
 // +kubebuilder:object:root=true
 
 // IntegrationList contains a list of Integration.
@@ -162,6 +219,9 @@ const (
 
 	// IntegrationPhaseNone --.
 	IntegrationPhaseNone IntegrationPhase = ""
+	// IntegrationPhaseBuilding --.
+	IntegrationPhaseBuilding IntegrationPhase = "Building"
+
 	// IntegrationPhaseWaitingForPlatform --.
 	IntegrationPhaseWaitingForPlatform IntegrationPhase = "Waiting For Platform"
 	// IntegrationPhaseInitialization --.

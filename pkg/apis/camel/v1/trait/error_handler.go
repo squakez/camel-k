@@ -25,9 +25,7 @@ package trait
 // +camel-k:internal.
 //
 //nolint:godoclint
-type ErrorHandlerTrait struct {
+type DeprecatedErrorHandlerTrait struct {
 	PlatformBaseTrait `json:",inline" property:",squash"`
-
-	// The error handler ref name provided or found in application properties
-	ErrorHandlerRef string `json:"ref,omitempty" property:"ref"`
+	ErrorHandlerRef   string `json:"ref,omitempty" property:"ref"`
 }

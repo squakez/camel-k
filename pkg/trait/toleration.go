@@ -58,7 +58,7 @@ func (t *tolerationTrait) Configure(e *Environment) (bool, *TraitCondition, erro
 
 	t.filterTaints()
 
-	return e.IntegrationInRunningPhases(), nil, nil
+	return true, nil, nil
 }
 
 func (t *tolerationTrait) Apply(e *Environment) error {

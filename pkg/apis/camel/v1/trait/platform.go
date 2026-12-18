@@ -17,19 +17,15 @@ limitations under the License.
 
 package trait
 
-// The platform trait is a base trait that is used to assign an integration platform to an integration.
+// No longer in use.
 //
 // +camel-k:trait=platform.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type PlatformTrait struct {
+type DeprecatedPlatformTrait struct {
 	PlatformBaseTrait `json:",inline" property:",squash"`
-
-	// Deprecated: no longer in use.
-	CreateDefault *bool `json:"createDefault,omitempty" property:"create-default"`
-	// Deprecated: no longer in use.
-	Global *bool `json:"global,omitempty" property:"global"`
-	// Deprecated: no longer in use.
-	Auto *bool `json:"auto,omitempty" property:"auto"`
+	CreateDefault     *bool `json:"createDefault,omitempty" property:"create-default"`
+	Global            *bool `json:"global,omitempty" property:"global"`
+	Auto              *bool `json:"auto,omitempty" property:"auto"`
 }

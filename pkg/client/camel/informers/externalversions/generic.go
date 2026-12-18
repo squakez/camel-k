@@ -54,10 +54,10 @@ func (f *genericInformer) Lister() cache.GenericLister {
 func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource) (GenericInformer, error) {
 	switch resource {
 	// Group=camel.apache.org, Version=v1
-	case v1.SchemeGroupVersion.WithResource("builds"):
-		return &genericInformer{resource: resource.GroupResource(), informer: f.Camel().V1().Builds().Informer()}, nil
-	case v1.SchemeGroupVersion.WithResource("camelcatalogs"):
-		return &genericInformer{resource: resource.GroupResource(), informer: f.Camel().V1().CamelCatalogs().Informer()}, nil
+	case v1.SchemeGroupVersion.WithResource("deprecatedbuilds"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Camel().V1().DeprecatedBuilds().Informer()}, nil
+	case v1.SchemeGroupVersion.WithResource("deprecatedcamelcatalogs"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Camel().V1().DeprecatedCamelCatalogs().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("integrations"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Camel().V1().Integrations().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("integrationkits"):

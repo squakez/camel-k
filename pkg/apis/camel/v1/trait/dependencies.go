@@ -17,13 +17,12 @@ limitations under the License.
 
 package trait
 
-// The Dependencies trait is internally used to automatically add runtime dependencies based on the
-// integration that the user wants to run.
+// No longer in use.
 //
 // +camel-k:trait=dependencies.
 // +camel-k:internal.
 //
 //nolint:godoclint
-type DependenciesTrait struct {
+type DeprecatedDependenciesTrait struct {
 	PlatformBaseTrait `json:",inline" property:",squash"`
 }
